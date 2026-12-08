@@ -147,6 +147,7 @@ footer a:hover{text-decoration:underline}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none}.card,.cta a,.thumb svg{transition:none}}
 /* Section « Pour les pros » masquée pour l'instant : supprimer cette ligne pour la réafficher */
 #pme,nav li:has(a[href="#pme"]){display:none!important}
+#grid{grid-auto-flow:dense}@media(min-width:700px){.card.parcours{grid-column:span 2}}.etapes{list-style:none;counter-reset:e;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:4px 0 18px;padding:0}.etapes li{counter-increment:e}.etapes a{display:flex;gap:12px;align-items:flex-start;height:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--text);text-decoration:none;background:color-mix(in srgb,var(--a) 5%,transparent);transition:border-color .2s,transform .2s}.etapes a::before{content:counter(e);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;background:var(--a)}.etapes a:hover{border-color:var(--a);transform:translateY(-2px)}.etapes b{display:block;font-size:14px;line-height:1.3}.etapes small{color:var(--muted);font-size:12px}.parcours .go{color:var(--a);text-decoration:none}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:image" content="https://labo.endam-digital.com/og-image.png"><link rel="canonical" href="https://labo.endam-digital.com/en/">
 </head>
@@ -318,18 +319,10 @@ footer a:hover{text-decoration:underline}
     {titre:"Discover the Raspberry Pi: what is it, and what can you do with it?", type:"Course", niveau:"Beginner", duree:"About 1 hour", statut:"Online", accent:"cyan", icone:"intro", lien:"course-discover-raspberry-pi.html",
      resume:"The starting point: what a Raspberry Pi is, its history, the models, what it can do, the hardware and the first installation.",
      tags:["Raspberry Pi","Raspberry Pi OS","Imager"]},
-    {titre:"Build a self-hosted AI agent on a Raspberry Pi", type:"Course", niveau:"Beginner", duree:"One weekend", statut:"Online", accent:"cyan", icone:"puce",
-     resume:"EndamAgent from A to Z: Telegram, local Ollama, SQLite memory, morning briefing and Sunday summary.",
-     tags:["Raspberry Pi","Local AI","Telegram","Python"], lien:"course-endamagent.html"},
-    {titre:"Add modules to the morning briefing", type:"Course", niveau:"Intermediate", duree:"About 2 h", statut:"Online", accent:"blue", icone:"blocs", lien:"course-briefing-modules.html",
-     resume:"Turn the briefing into a multi-project dashboard: one function per project, one line per module.",
-     tags:["Python","Automation"]},
-    {titre:"Protect your tokens and API keys", type:"Procedure", niveau:"Beginner", duree:"15 min", statut:"Online", accent:"violet", icone:"cadenas", lien:"procedure-tokens.html",
-     resume:"The right .gitignore, a separate config file, and what to do if a key has leaked.",
-     tags:["Security","Git"]},
-    {titre:"A status screen for your agent on a Pi 5", type:"Course", niveau:"Intermediate", duree:"About 3 h", statut:"Online", accent:"cyan", icone:"ecran", lien:"course-status-screen.html",
-     resume:"A second Raspberry Pi that queries the agent over the network and shows its alerts.",
-     tags:["Raspberry Pi","Network"]},
+    {titre:"EndamAgent path: your AI agent at home", type:"Path", niveau:"Beginner to intermediate", duree:"4 steps", statut:"Online", accent:"cyan", icone:"puce", lien:"course-endamagent.html",
+     resume:"Everything about the AI agent, in order: you build it, protect its keys, enrich its briefing, then give it a screen.",
+     tags:["Raspberry Pi","Local AI","Telegram","Python"],
+     etapes:[{titre:"Build a self-hosted AI agent on a Raspberry Pi", type:"Course", duree:"A weekend", lien:"course-endamagent.html"},{titre:"Protect your tokens and API keys", type:"Procedure", duree:"15 min", lien:"procedure-tokens.html"},{titre:"Add modules to the morning briefing", type:"Course", duree:"About 2 h", lien:"course-briefing-modules.html"},{titre:"A status screen for your agent on a Pi 5", type:"Course", duree:"About 3 h", lien:"course-status-screen.html"}]},
     {titre:"Flipper Zero: myths and reality", type:"Course", niveau:"Beginner", duree:"About 1 hour", statut:"Online", accent:"violet", icone:"flipper", lien:"course-flipper-zero.html",
      resume:"What the Flipper Zero can't do (cars, bank cards, Wi-Fi) and what it really does, on your own hardware. Educational only.",
      tags:["Flipper Zero","Radio","NFC"]},
@@ -396,7 +389,19 @@ footer a:hover{text-decoration:underline}
   const chips = [...document.querySelectorAll(".chip")];
   let filtre = "tout";
 
+  const carteParcours = c => `<div class="card parcours" style="--a:var(--${esc(c.accent || "cyan")})">
+      <div class="thumb">${THUMBS[c.icone] || THUMBS.puce}</div>
+      <div class="top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[c.icone] || ICONES.puce}</svg></div>
+      <span class="status">${esc(c.statut)}</span></div>
+      <h3>${esc(c.titre)}</h3>
+      <div class="kind">${esc(c.type)} · ${esc(c.niveau)} · ${esc(c.duree)}</div>
+      <p>${esc(c.resume)}</p>
+      <div class="chips">${c.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
+      <ol class="etapes" aria-label="Steps of the path">${c.etapes.map(e => `<li><a href="${esc(e.lien)}"><span><b>${esc(e.titre)}</b><small>${esc(e.type)} · ${esc(e.duree)}</small></span></a></li>`).join("")}</ol>
+      <a class="go" href="${esc(c.lien)}">Start the path <span class="arrow">→</span></a>
+    </div>`;
   const carte = c => {
+    if (c.etapes) return carteParcours(c);
     const ok = c.statut === "Online" && c.lien;
     const el = ok ? "a" : "div";
     return `<${el} class="card"${ok ? ` href="${esc(c.lien)}"` : ""} style="--a:var(--${esc(c.accent || "cyan")})">
@@ -413,8 +418,8 @@ footer a:hover{text-decoration:underline}
 
   const rendre = () => {
     const mot = q.value.trim().toLowerCase();
-    const liste = COURS.filter(c => (filtre === "tout" || c.type === filtre) &&
-      (!mot || [c.titre, c.resume, ...c.tags].join(" ").toLowerCase().includes(mot)));
+    const liste = COURS.filter(c => (filtre === "tout" || c.type === filtre || (c.etapes || []).some(e => e.type === filtre)) &&
+      (!mot || [c.titre, c.resume, ...c.tags, ...(c.etapes || []).map(e => e.titre)].join(" ").toLowerCase().includes(mot)));
     grid.innerHTML = liste.length ? liste.map(carte).join("") :
       `<div class="empty">Nothing matches. Try another word, or show all.</div>`;
   };
@@ -426,9 +431,10 @@ footer a:hover{text-decoration:underline}
   }));
   q.addEventListener("input", rendre);
 
-  const enLigne = COURS.filter(c => c.statut === "Online").length;
+  const nb = c => c.etapes ? c.etapes.length : 1;
+  const enLigne = COURS.filter(c => c.statut === "Online").reduce((n, c) => n + nb(c), 0);
   document.getElementById("stats").innerHTML =
-    `<span><b>${enLigne}</b>online</span>${COURS.length - enLigne ? `<span><b>${COURS.length - enLigne}</b>in preparation</span>` : ""}<span><b>100 %</b>free</span>`;
+    `<span><b>${enLigne}</b>online</span>${COURS.reduce((n, c) => n + nb(c), 0) - enLigne ? `<span><b>${COURS.reduce((n, c) => n + nb(c), 0) - enLigne}</b>in preparation</span>` : ""}<span><b>100 %</b>free</span>`;
   document.getElementById("files").innerHTML = FICHIERS.map(([f, r]) => `<tr><td><code>${esc(f)}</code></td><td>${esc(r)}</td></tr>`).join("");
   rendre();
 }
