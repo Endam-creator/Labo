@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e3120b">
+<title>Sense HAT en Python</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<style>
+/* VOICE celle du labo : tutoiement, pas à pas, rassurant pour un débutant
+   IDEA un carnet d'atelier du labo Endam Digital : sommaire collé à gauche, étapes à cocher, code prêt à copier
+   PICTURE le Raspberry Pi 5 reliée au téléphone en tête, puis le schéma des 6 briques au moment d'expliquer
+   COLOUR première version : blanc, encre, rouge #e3120b, ardoise #2e6f8e, vert pour "fait"
+   TYPE Source Serif 4 titres + Inter texte + JetBrains Mono pour le code
+   LAYOUT laptop : sommaire sticky à gauche, article 760px ; téléphone : sommaire replié en haut, article seul */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--bg2:light-dark(#e3ecf0,#1a2a32);--card:light-dark(#e3ecf0,#1a2a32);--line:light-dark(#c9d6dc,#2c3f49);--text:light-dark(#121212,#eef3f5);--muted:light-dark(#4a5560,#a9b7bf);--dim:light-dark(#66727c,#7f8f98);--cyan:light-dark(#2e6f8e,#6fb3d2);--blue:light-dark(#24577a,#8cc4e0);--violet:light-dark(#e3120b,#ff5a4f);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#1d4b61);--green:light-dark(#1e8a52,#5ee6a0);--amber:light-dark(#9a5b00,#ffc46b);--grad:var(--red);--r:6px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--cyan)}
+svg{max-width:100%}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:700;margin:0;text-wrap:balance}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:20}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid color-mix(in srgb,var(--text) 5%,transparent)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;min-height:62px;flex-wrap:wrap}
+.brand{font-family:"Source Serif 4",Georgia,serif;font-weight:700;letter-spacing:.14em;font-size:15px;white-space:nowrap;color:var(--text);text-decoration:none}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.logo{width:46px;height:auto;display:block}
+.brand span{color:var(--red)}
+.brand small{letter-spacing:.04em;font-size:14px;color:var(--muted);font-weight:500;margin-left:8px;padding-left:10px;border-left:1px solid var(--line)}
+nav ul{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0;padding:0;font-size:14px}
+nav ul a{color:var(--muted);text-decoration:none;display:inline-block;padding:8px 0}
+nav ul a:hover{color:var(--text)}
+nav .back{color:var(--cyan);padding:6px 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--cyan) 30%,transparent);background:color-mix(in srgb,var(--cyan) 7%,transparent)}
+.hero{border-top:6px solid var(--red);padding-top:44px;padding-bottom:24px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);border:1px solid color-mix(in srgb,var(--cyan) 25%,transparent);border-radius:99px;padding:6px 14px;margin-bottom:20px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:none}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.08;letter-spacing:-.02em;max-width:900px;margin:0 auto}
+.hero h1 em{font-style:normal;color:var(--red)}
+.lead{color:var(--muted);font-size:17px;max-width:660px;margin:16px auto 0}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.chips span{font-size:13px;color:var(--muted);background:color-mix(in srgb,var(--text) 4%,transparent);border:1px solid var(--line);border-radius:8px;padding:4px 10px;white-space:nowrap}
+.scene{margin:26px 0 0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg2)}
+.scene svg{display:block;width:100%;height:auto}
+.scene p{padding:12px 22px 16px;color:#e6f0f4;background:#1d4b61;font-size:14px;margin:0}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;padding-top:36px;padding-bottom:60px}
+.toc{position:sticky;top:80px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-right:6px}
+.toc h2{font-size:15px;color:var(--muted);margin-bottom:10px}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.meter i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.toc .count{font-size:13px;color:var(--dim);margin-bottom:14px}
+.toc a{display:flex;gap:8px;align-items:baseline;font-size:14px;line-height:1.35;color:var(--muted);text-decoration:none;padding:7px 10px;border-left:2px solid var(--line)}
+.toc a:hover{color:var(--text)}
+.toc a.on{color:var(--text);border-left-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 6%,transparent)}
+.toc a.done::after{content:"✓";color:var(--green);margin-left:auto;font-weight:700}
+details.toc-m{display:none}
+article{max-width:780px}
+article h2{font-size:clamp(24px,3vw,30px);line-height:1.2;margin:56px 0 14px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+article h2:first-child{margin-top:0;border-top:0;padding-top:0}
+article h2.step{background:linear-gradient(90deg,color-mix(in srgb,var(--blue) 12%,transparent),transparent 70%);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+article h3{font-size:20px;margin:34px 0 10px;color:var(--text)}
+article p{margin:0 0 14px;color:var(--muted)}
+article li{margin:4px 0;color:var(--muted)}
+article li p{margin:0 0 6px}
+article ul,article ol{padding-left:1.4em;margin:0 0 16px}
+article strong{color:var(--text)}
+article :not(pre)>code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em;color:var(--cyan);background:color-mix(in srgb,var(--cyan) 8%,transparent);border:1px solid color-mix(in srgb,var(--cyan) 15%,transparent);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+.notice{display:block;margin:0 0 28px;padding:14px 16px;border-radius:var(--r);border:1px solid var(--line);border-left:5px solid var(--cyan);background:var(--card);color:var(--muted);font-size:15px}
+.notice strong{color:var(--text)}
+blockquote.adapt{margin:4px 0 22px;padding:14px 18px;border-radius:var(--r);border:1px dashed color-mix(in srgb,var(--cyan) 55%,var(--line));background:color-mix(in srgb,var(--cyan) 6%,transparent)}
+blockquote.adapt p,blockquote.adapt li{color:var(--muted);font-size:15px}
+blockquote.adapt p:first-child strong{color:var(--cyan)}
+blockquote.adapt :last-child{margin-bottom:0}
+blockquote.adapt ul{margin:6px 0 0}
+.flag{width:22px;height:auto;display:block;border-radius:2px;box-shadow:0 0 0 1px var(--line)}
+nav .lang{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--text)}
+nav .kofi{display:inline-flex;align-items:center;gap:6px;color:#fff;background:var(--red);padding:6px 12px;border-radius:99px;font-weight:600}
+nav .kofi svg,.support .btn svg{width:16px;height:16px}
+nav .kofi:hover{filter:brightness(1.08);color:#fff}
+.support{margin-top:22px;padding:22px;border-radius:var(--r);border:1px solid var(--line);border-left:5px solid var(--red);background:var(--card);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;text-align:left}
+.support h3{margin:0 0 4px;font-size:20px}
+.support p{margin:0;color:var(--muted);max-width:60ch}
+.support .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.tip{border:1px solid color-mix(in srgb,var(--red) 35%,transparent);background:color-mix(in srgb,var(--red) 8%,transparent);border-radius:14px;padding:14px 16px}
+.done-btn{margin-left:auto;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--text) 4%,transparent);color:var(--muted);font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.done-btn[aria-pressed=true]{color:#fff;background:var(--green);border-color:var(--green)}
+.code{margin:0 0 18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0d1117}
+.code .bar{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 14px;background:#151b26;border-bottom:1px solid var(--line);font-size:12px;color:var(--dim);text-transform:lowercase}
+.copy{min-height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 13px Inter,sans-serif;cursor:pointer}
+.copy:hover{color:var(--text)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.code pre{margin:0!important;padding:14px 16px!important;background:#0d1117!important;overflow-x:auto;font:13.5px/1.6 "JetBrains Mono",ui-monospace,monospace!important;max-height:620px}
+.code pre code{font:inherit!important;text-shadow:none!important}
+.scroll{overflow-x:auto;margin:0 0 18px;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
+th{background:var(--card);color:var(--text);font-weight:600}
+tr:last-child td{border-bottom:0}
+.arch{margin:4px 0 22px;padding:18px;border:1px solid var(--line);border-radius:var(--r);background:radial-gradient(400px 200px at 100% 0%,color-mix(in srgb,var(--red) 14%,transparent),transparent 70%),var(--card)}
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.node{position:relative;padding:12px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--text) 3%,transparent);font-size:13.5px;color:var(--muted)}
+.node b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:15px;color:var(--text)}
+.node code{color:var(--cyan);font-size:12.5px}
+.node svg{width:26px;height:26px;margin-bottom:6px;color:var(--a,var(--cyan))}
+.lanes .node:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translate(50%,-50%);color:var(--blue);font-weight:700;z-index:1}
+.below{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.below .node{border-style:dashed}
+.arch figcaption{font-size:13px;color:var(--dim);margin-top:10px}
+.end{margin-top:40px;padding:26px;border-radius:var(--r);border:1px solid var(--line);background:radial-gradient(500px 240px at 0% 0%,color-mix(in srgb,var(--cyan) 12%,transparent),transparent 70%),var(--card);text-align:center}
+.end h2{border:0;margin:0 0 8px;padding:0;display:block;font-size:26px}
+.end p{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:14px;font-weight:600;text-decoration:none;background:var(--red);color:#fff;margin-top:8px}
+footer{padding:36px 0 46px;background:var(--text);color:var(--bg);font-size:13px;border-top:1px solid color-mix(in srgb,var(--text) 5%,transparent)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--bg);text-decoration:none}
+footer a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.pulse{animation:pulse 2.4s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.7)}}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr);gap:0;padding-top:20px}.toc{display:none}details.toc-m{display:block;margin-bottom:24px;border:1px solid var(--line);border-radius:14px;background:var(--card)}details.toc-m summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px}details.toc-m nav{position:static;backdrop-filter:none;background:none;border:0;padding:0 8px 10px}details.toc-m a{display:block;padding:8px 10px;color:var(--muted);text-decoration:none;font-size:14.5px}details.toc-m a.done::after{content:" ✓";color:var(--green)}}
+@media(max-width:700px){.lanes{grid-template-columns:repeat(2,minmax(0,1fr))}.lanes .node:nth-child(2)::after{display:none}.brand small{display:none}}
+@media(max-width:460px){.lanes,.below{grid-template-columns:minmax(0,1fr)}.lanes .node:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-12px;transform:translate(50%,50%);display:block}article h2.step{padding:14px}.done-btn{margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none}.meter i{transition:none}}
+.blocksfig{margin:10px 0 24px}.blocksfig svg{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}.blocksfig figcaption{margin-top:8px;color:var(--muted);font-size:14px;text-align:center}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:image" content="https://labo.endam-digital.com/og-image.png"><link rel="canonical" href="https://labo.endam-digital.com/cours-sense-hat-python.html">
+</head>
+<body>
+<div id="prog"></div>
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="brand"><img class="logo" src="data:image/webp;base64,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" alt="Logo Endam Digital" width="46" height="33">ENDAM <span>DIGITAL</span><small>Cours</small></a>
+    <ul>
+      <li><a href="#preparer-python-sur-le-pi-5">Préparer Python</a></li>
+      <li><a href="#etape-6-la-station-meteo-avec-journal-csv">Station météo</a></li>
+      <li><a class="lang" href="en/course-sense-hat-python.html" hreflang="en" lang="en" title="Read in English"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><path d="M0 0h60v30H0z" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2.5"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg><span>EN</span></a></li>
+      <li><a class="kofi" href="https://ko-fi.com/endam_digital"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M7 2v3M11 2v3M15 2v3"/></svg>Soutenir</a></li>
+      <li><a class="back" href="index.html">← Tous les cours</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow"><i></i> Cours · Intermédiaire</div>
+  <h1>Sense HAT en <em>Python</em> : 4 projets et une station météo</h1>
+  <p class="lead">Passe des blocs au vrai code : une bille qui roule, un dé qu'on secoue, un thermomètre qui corrige la chaleur du Pi, une disco au joystick, puis une station météo qui tient son journal dans un fichier CSV.</p>
+  <div class="chips"><span>7 étapes</span><span>2 h environ</span><span>Raspberry Pi 5 ou 4</span><span>Sense HAT</span><span>Python</span><span>Suite du cours Scratch</span></div>
+  <div class="scene">
+    <svg viewBox="0 0 1000 380" role="img" aria-label="Un Sense HAT qui affiche 21 degrés, à côté d'un éditeur de code Python"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a82a5"/><stop offset=".55" stop-color="#2e6f8e"/><stop offset="1" stop-color="#1d4b61"/></linearGradient>
+<linearGradient id="pcb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23503b"/><stop offset="1" stop-color="#143122"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f6f8"/><stop offset="1" stop-color="#a3afb7"/></linearGradient>
+<linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f9fb"/><stop offset="1" stop-color="#dfe8ee"/></linearGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#ffffff" opacity=".12"/></pattern>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="1000" height="380" fill="url(#sky)"/><rect width="1000" height="380" fill="url(#dots)"/>
+<circle cx="260" cy="190" r="170" fill="#ffffff" opacity=".10" filter="url(#glow)"/>
+<circle cx="820" cy="170" r="150" fill="#e3120b" opacity=".16" filter="url(#glow)"/>
+<rect y="330" width="1000" height="50" fill="#0b0e14" opacity=".22"/><g transform="translate(66 82) scale(.92)"><ellipse cx="225" cy="300" rx="245" ry="14" fill="#05070b" opacity=".45"/><rect x="0" y="7" width="430" height="283" rx="14" fill="#0d2418"/><rect x="0" y="0" width="430" height="283" rx="14" fill="url(#pcb)"/><rect x="8" y="0" width="414" height="4" rx="2" fill="#4d8a6c"/><g fill="#0d1d16" stroke="#d4b964" stroke-width="3"><circle cx="18" cy="18" r="7"/><circle cx="311" cy="18" r="7"/><circle cx="18" cy="265" r="7"/><circle cx="311" cy="265" r="7"/></g><rect x="38" y="8" width="256" height="27" rx="3" fill="#111"/><g fill="#d4b964"><rect x="44" y="13" width="244" height="6"/><rect x="44" y="24" width="244" height="6"/></g><rect x="104" y="80" width="104" height="104" rx="7" fill="#0f2019"/><rect x="110" y="86" width="92" height="92" rx="5" fill="url(#metal)"/><rect x="110" y="86" width="92" height="6" rx="3" fill="#fff" opacity=".7"/><rect x="226" y="92" width="72" height="54" rx="3" fill="#0b0f0d"/><rect x="232" y="168" width="54" height="54" rx="3" fill="#0b0f0d"/><rect x="40" y="96" width="34" height="34" rx="3" fill="#0b0f0d"/><rect x="302" y="46" width="22" height="12" rx="2" fill="#e9e4d6"/><rect x="350" y="42" width="102" height="64" rx="3" fill="url(#metal)"/><rect x="368" y="52" width="72" height="14" rx="2" fill="#1a1a1a"/><rect x="368" y="80" width="72" height="14" rx="2" fill="#1a1a1a"/><rect x="350" y="114" width="102" height="64" rx="3" fill="url(#metal)"/><rect x="368" y="124" width="72" height="14" rx="2" fill="#2b5fd9"/><rect x="368" y="152" width="72" height="14" rx="2" fill="#2b5fd9"/><rect x="344" y="188" width="108" height="88" rx="3" fill="url(#metal)"/><rect x="364" y="204" width="72" height="50" rx="2" fill="#2b3338"/><circle cx="374" cy="266" r="5" fill="#5ee6a0"/><circle cx="374" cy="266" r="9" fill="#5ee6a0" opacity=".3" class="pulse"/><circle cx="426" cy="266" r="5" fill="#f2b84b"/><rect x="36" y="258" width="44" height="30" rx="9" fill="url(#metal)"/><rect x="45" y="268" width="26" height="9" rx="4.5" fill="#2b3338"/><rect x="104" y="260" width="34" height="27" rx="4" fill="url(#metal)"/><rect x="111" y="269" width="20" height="9" rx="2" fill="#2b3338"/><rect x="150" y="260" width="34" height="27" rx="4" fill="url(#metal)"/><rect x="157" y="269" width="20" height="9" rx="2" fill="#2b3338"/><rect x="200" y="262" width="46" height="15" rx="2" fill="#e9e4d6"/><rect x="204" y="266" width="38" height="4" fill="#333"/><rect x="256" y="262" width="46" height="15" rx="2" fill="#e9e4d6"/><rect x="260" y="266" width="38" height="4" fill="#333"/><rect x="-5" y="150" width="17" height="80" rx="2" fill="#e9e4d6"/><rect x="0" y="156" width="4" height="68" fill="#333"/><rect x="-9" y="240" width="13" height="16" rx="3" fill="#c9ced3"/></g><g transform="translate(40 40) scale(.95)"><ellipse cx="200" cy="298" rx="220" ry="13" fill="#05070b" opacity=".45"/><rect x="0" y="8" width="400" height="280" rx="14" fill="#0d2418"/><rect x="0" y="0" width="400" height="280" rx="14" fill="url(#pcb)"/><rect x="8" y="0" width="384" height="4" rx="2" fill="#4d8a6c"/><g fill="#0d1d16" stroke="#d4b964" stroke-width="3"><circle cx="18" cy="18" r="7"/><circle cx="382" cy="18" r="7"/><circle cx="18" cy="262" r="7"/><circle cx="382" cy="262" r="7"/></g><rect x="70" y="8" width="256" height="20" rx="3" fill="#111"/><rect x="26" y="44" width="220" height="220" rx="6" fill="#0d0f12"/><rect x="34" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="60" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="86" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="112" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="138" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="164" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="190" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="31" y="75" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="34" y="78" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="57" y="75" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="60" y="78" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="83" y="75" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="86" y="78" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="112" y="78" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="138" y="78" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="161" y="75" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="164" y="78" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="190" y="78" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="78" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="34" y="104" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="60" y="104" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="83" y="101" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="86" y="104" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="112" y="104" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="135" y="101" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="138" y="104" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="161" y="101" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="164" y="104" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="190" y="104" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="104" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="31" y="127" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="34" y="130" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="57" y="127" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="60" y="130" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="83" y="127" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="86" y="130" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="112" y="130" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="138" y="130" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="161" y="127" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="164" y="130" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="190" y="130" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="130" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="31" y="153" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="34" y="156" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="60" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="86" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="112" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="138" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="161" y="153" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="164" y="156" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="190" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="31" y="179" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="34" y="182" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="57" y="179" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="60" y="182" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="83" y="179" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="86" y="182" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="112" y="182" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="135" y="179" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="138" y="182" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="161" y="179" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="164" y="182" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="187" y="179" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="190" y="182" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="216" y="182" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="34" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="60" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="86" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="112" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="138" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="164" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="190" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="31" y="231" width="28" height="28" rx="6" fill="#0a84ff" opacity=".25"/><rect x="34" y="234" width="22" height="22" rx="3" fill="#0a84ff"/><rect x="57" y="231" width="28" height="28" rx="6" fill="#0a84ff" opacity=".25"/><rect x="60" y="234" width="22" height="22" rx="3" fill="#0a84ff"/><rect x="83" y="231" width="28" height="28" rx="6" fill="#5ac8fa" opacity=".25"/><rect x="86" y="234" width="22" height="22" rx="3" fill="#5ac8fa"/><rect x="109" y="231" width="28" height="28" rx="6" fill="#34c759" opacity=".25"/><rect x="112" y="234" width="22" height="22" rx="3" fill="#34c759"/><rect x="135" y="231" width="28" height="28" rx="6" fill="#ffcc00" opacity=".25"/><rect x="138" y="234" width="22" height="22" rx="3" fill="#ffcc00"/><rect x="164" y="234" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="190" y="234" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="234" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="270" y="60" width="34" height="34" rx="3" fill="#0b0f0d"/><rect x="318" y="60" width="26" height="26" rx="3" fill="#0b0f0d"/><rect x="270" y="110" width="26" height="26" rx="3" fill="#0b0f0d"/><rect x="312" y="110" width="40" height="22" rx="3" fill="#0b0f0d"/><rect x="296" y="182" width="56" height="56" rx="6" fill="#20262c"/><circle cx="324" cy="210" r="17" fill="#3b444d"/><circle cx="324" cy="210" r="9" fill="#5b6670"/><text x="270" y="160" font-family="Inter,sans-serif" font-weight="700" font-size="15" fill="#fff" opacity=".92">Sense HAT</text><text x="276" y="262" font-family="Inter,sans-serif" font-size="11" fill="#cfe6d9">joystick</text></g><g transform="translate(520 40)"><ellipse cx="220" cy="300" rx="230" ry="12" fill="#05070b" opacity=".4"/><rect width="440" height="280" rx="14" fill="#1e2128"/><rect width="440" height="34" rx="14" fill="#2b2f38"/><rect y="20" width="440" height="14" fill="#2b2f38"/><circle cx="20" cy="17" r="6" fill="#ff5f57"/><circle cx="40" cy="17" r="6" fill="#febc2e"/><circle cx="60" cy="17" r="6" fill="#28c840"/><text x="220" y="22" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="13" fill="#aab2bf">meteo.py</text><text x="22" y="62" font-family="ui-monospace,Menlo,monospace" font-size="13.5" fill="#e6e6e6" xml:space="preserve"><tspan fill="#c678dd">from</tspan> sense_hat <tspan fill="#c678dd">import</tspan> SenseHat</text><text x="22" y="83" font-family="ui-monospace,Menlo,monospace" font-size="13.5" fill="#e6e6e6" xml:space="preserve"><tspan fill="#c678dd">import</tspan> csv, time</text><text x="22" y="104" font-family="ui-monospace,Menlo,monospace" font-size="13.5" fill="#e6e6e6" xml:space="preserve"></text><text x="22" y="125" font-family="ui-monospace,Menlo,monospace" font-size="13.5" fill="#e6e6e6" xml:space="preserve">sense = SenseHat()</text><text x="22" y="146" font-family="ui-monospace,Menlo,monospace" font-size="13.5" fill="#e6e6e6" xml:space="preserve"><tspan fill="#7f848e"># journal toutes les 60 s</tspan></text><text x="22" y="167" font-family="ui-monospace,Menlo,monospace" font-size="13.5" fill="#e6e6e6" xml:space="preserve"><tspan fill="#c678dd">while</tspan> <tspan fill="#d19a66">True</tspan>:</text><text x="22" y="188" font-family="ui-monospace,Menlo,monospace" font-size="13.5" fill="#e6e6e6" xml:space="preserve">    t = sense.<tspan fill="#61afef">get_temperature</tspan>()</text><text x="22" y="209" font-family="ui-monospace,Menlo,monospace" font-size="13.5" fill="#e6e6e6" xml:space="preserve">    h = sense.<tspan fill="#61afef">get_humidity</tspan>()</text><text x="22" y="230" font-family="ui-monospace,Menlo,monospace" font-size="13.5" fill="#e6e6e6" xml:space="preserve">    sense.<tspan fill="#61afef">show_message</tspan>(<tspan fill="#98c379">f"{t:.0f}C"</tspan>)</text><text x="22" y="251" font-family="ui-monospace,Menlo,monospace" font-size="13.5" fill="#e6e6e6" xml:space="preserve">    time.<tspan fill="#61afef">sleep</tspan>(<tspan fill="#d19a66">60</tspan>)</text></g><g fill="none" stroke="#fff" stroke-linecap="round" stroke-dasharray="2 10" stroke-width="3" opacity=".8"><path d="M488 150 C 500 130 510 130 520 140"/></g></svg>
+    <p>Le Sense HAT affiche la température, le code Python la mesure et la note. Illustration.</p>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <aside class="toc" aria-label="Sommaire">
+    <h2>Ta progression</h2>
+    <div class="meter"><i id="meter"></i></div>
+    <div class="count" id="count">0 étape sur 7 terminée</div>
+    <div id="toc"><a class="t2" href="#introduction">Introduction</a><a class="t2" href="#preparer-python-sur-le-pi-5">Préparer Python sur le Pi 5</a><a class="t2" href="#etape-1-tes-premiers-pixels">Étape 1 : Tes premiers pixels</a><a class="t2" href="#etape-2-projet-1-la-bille-qui-roule">Étape 2 : Projet 1, la bille qui roule</a><a class="t2" href="#etape-3-projet-2-le-de-qu-on-secoue">Étape 3 : Projet 2, le dé qu&#x27;on secoue</a><a class="t2" href="#etape-4-projet-3-le-thermometre-qui-corrige-la-chaleur-du-pi">Étape 4 : Projet 3, le thermomètre qui corrige la chaleur du Pi</a><a class="t2" href="#etape-5-projet-4-la-disco-pilotee-au-joystick">Étape 5 : Projet 4, la disco pilotée au joystick</a><a class="t2" href="#etape-6-la-station-meteo-avec-journal-csv">Étape 6 : La station météo avec journal CSV</a><a class="t2" href="#etape-7-lancer-la-station-au-demarrage">Étape 7 : Lancer la station au démarrage</a></div>
+  </aside>
+  <article id="art">
+    <details class="toc-m"><summary>Sommaire et progression · <span id="count-m">0/7</span></summary><nav id="toc-m"><a class="t2" href="#introduction">Introduction</a><a class="t2" href="#preparer-python-sur-le-pi-5">Préparer Python sur le Pi 5</a><a class="t2" href="#etape-1-tes-premiers-pixels">Étape 1 : Tes premiers pixels</a><a class="t2" href="#etape-2-projet-1-la-bille-qui-roule">Étape 2 : Projet 1, la bille qui roule</a><a class="t2" href="#etape-3-projet-2-le-de-qu-on-secoue">Étape 3 : Projet 2, le dé qu&#x27;on secoue</a><a class="t2" href="#etape-4-projet-3-le-thermometre-qui-corrige-la-chaleur-du-pi">Étape 4 : Projet 3, le thermomètre qui corrige la chaleur du Pi</a><a class="t2" href="#etape-5-projet-4-la-disco-pilotee-au-joystick">Étape 5 : Projet 4, la disco pilotée au joystick</a><a class="t2" href="#etape-6-la-station-meteo-avec-journal-csv">Étape 6 : La station météo avec journal CSV</a><a class="t2" href="#etape-7-lancer-la-station-au-demarrage">Étape 7 : Lancer la station au démarrage</a></nav></details>
+    <aside class="notice" role="note"><strong>À titre informatif.</strong> Ce cours présente un exemple de configuration, celle que j'utilise dans le labo. Ce n'est pas la seule bonne façon de faire : prends-le comme une base à adapter à ton matériel, à tes besoins et à ton niveau, et garde un œil sur la documentation officielle des outils et services cités, qui évolue. Tu restes responsable de ce que tu installes et de la sécurité de tes clés.</aside>
+<h2 id="introduction">Introduction</h2>
+<p>Tu as fait parler le Sense HAT avec <a href="cours-sense-hat-scratch.html">les blocs de Scratch</a> ? Place au vrai code. Dans ce cours, on reprend les quatre projets en <strong>Python</strong>, en les rendant un peu plus malins, puis on construit une <strong>station météo</strong> qui affiche ses mesures sur la matrice et les note dans un fichier que tu peux ouvrir dans un tableur.</p>
+<p>Pas besoin d'avoir suivi le cours Scratch, mais il aide : les idées sont les mêmes, seul l'outil change. Chaque programme est complet, prêt à copier, et commenté ligne par ligne là où c'est utile.</p>
+<h2 id="preparer-python-sur-le-pi-5">Préparer Python sur le Pi 5</h2>
+<p>Le Sense HAT fonctionne sur le Pi 5 comme sur les modèles précédents. Si tu as déjà installé son logiciel pour le cours Scratch, tu n'as rien à refaire. Sinon :</p>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copier</button></div><pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt full-upgrade -y
+sudo apt install sense-hat
+sudo reboot
+</code></pre></div>
+<blockquote class="adapt">
+<p><strong>Pi 5 avec Active Cooler ?</strong> Si ton Pi 5 porte le ventirad Active Cooler (ou un autre dissipateur), n'enfiche pas le Sense HAT directement : il viendrait toucher le radiateur. Première solution : une <strong>rallonge GPIO 40 broches</strong> (stacking header) et des <strong>entretoises plus hautes</strong>, d'environ 15 à 20 mm, pour surélever la carte. Elle a deux inconvénients : le ventilateur respire moins bien, et la chaleur du Pi fausse encore plus la mesure de température. Solution conseillée : un <strong>câble ruban GPIO 40 broches</strong> (une nappe), qui éloigne le Sense HAT du Pi. Le Pi reste bien refroidi et la température mesurée est plus juste. Dans les deux cas, monte tout Pi éteint et respecte le sens : broche 1 sur broche 1.</p>
+</blockquote>
+<p class="tip"><strong>Pourquoi apt et pas pip ?</strong> Depuis Raspberry Pi OS Bookworm, <code>pip install</code> refuse d'installer des modules dans le Python du système (message « externally-managed-environment »). Le paquet apt installe la bibliothèque <code>sense_hat</code> proprement, pour tout le système.</p>
+<p>Si tu préfères travailler dans un environnement virtuel (pour ajouter d'autres modules avec pip sans toucher au système), crée-le en lui laissant voir les paquets installés par apt :</p>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copier</button></div><pre><code class="language-bash">python3 -m venv --system-site-packages ~/sense-env
+source ~/sense-env/bin/activate
+python3 -c &quot;from sense_hat import SenseHat; print('Sense HAT prêt')&quot;
+</code></pre></div>
+<p>Pour écrire et lancer tes programmes, <strong>Thonny</strong> (menu Programmation) est parfait pour débuter : bouton Exécuter, bouton Stop, et les erreurs s'affichent en clair. Dans un terminal, lance un script avec <code>python3 nom_du_fichier.py</code> et arrête-le avec Ctrl+C.</p>
+<blockquote class="adapt">
+<p><strong>À ta façon.</strong> Pas de Sense HAT ? Installe l'émulateur avec <code>sudo apt install sense-emu-tools</code>, puis remplace <code>from sense_hat import SenseHat</code> par <code>from sense_emu import SenseHat</code> dans chaque programme : une carte virtuelle s'affiche à l'écran, avec des curseurs pour simuler la température ou l'inclinaison.</p>
+</blockquote>
+<h2 id="etape-1-tes-premiers-pixels" class=step>Étape 1 : Tes premiers pixels</h2>
+<p>La matrice compte 64 LED, repérées par leurs coordonnées x (colonne) et y (ligne), de 0 à 7, en partant du coin en haut à gauche. Chaque couleur est un trio (rouge, vert, bleu), chaque valeur allant de 0 à 255.</p>
+<p>Ce premier programme fait défiler un message, puis dessine un smiley pixel par pixel à partir d'une liste de 64 couleurs :</p>
+<div class="code"><div class="bar"><span>python</span><button type="button" class="copy">Copier</button></div><pre><code class="language-python">from sense_hat import SenseHat
+from time import sleep
+
+sense = SenseHat()
+sense.low_light = True          # luminosité réduite, moins éblouissant
+sense.set_rotation(0)           # 0, 90, 180 ou 270 selon le sens de ton Pi
+sense.show_message(&quot;Salut !&quot;, scroll_speed=0.08, text_colour=(255, 200, 0))
+
+J = (255, 200, 0)               # jaune
+N = (0, 0, 0)                   # éteint
+smiley = [
+    N, N, J, J, J, J, N, N,
+    N, J, N, N, N, N, J, N,
+    J, N, J, N, N, J, N, J,
+    J, N, N, N, N, N, N, J,
+    J, N, J, N, N, J, N, J,
+    J, N, N, J, J, N, N, J,
+    N, J, N, N, N, N, J, N,
+    N, N, J, J, J, J, N, N,
+]
+sense.set_pixels(smiley)
+sleep(3)
+sense.clear()
+</code></pre></div>
+<p>Si le texte s'affiche à l'envers, change la valeur de <code>set_rotation</code>.</p>
+<blockquote class="adapt">
+<p><strong>À ta façon.</strong> Dessine ton propre sprite 8 × 8 en remplaçant les lettres de la liste : un cœur, un monstre de jeu vidéo, la première lettre de ton prénom. Ajoute d'autres couleurs en créant de nouvelles variables, comme <code>R = (255, 0, 0)</code>.</p>
+</blockquote>
+<h2 id="etape-2-projet-1-la-bille-qui-roule" class=step>Étape 2 : Projet 1, la bille qui roule</h2>
+<p>En Scratch, le sprite suivait l'inclinaison. En Python, on va plus loin : un pixel roule sur la matrice comme une bille sur un plateau. <code>get_orientation()</code> renvoie trois angles en degrés.</p>
+<figure class="blocksfig"><svg viewBox="0 0 1000 340" role="img" aria-label="Les trois angles d'orientation du Sense HAT"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a82a5"/><stop offset=".55" stop-color="#2e6f8e"/><stop offset="1" stop-color="#1d4b61"/></linearGradient>
+<linearGradient id="pcb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23503b"/><stop offset="1" stop-color="#143122"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f6f8"/><stop offset="1" stop-color="#a3afb7"/></linearGradient>
+<linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f9fb"/><stop offset="1" stop-color="#dfe8ee"/></linearGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#ffffff" opacity=".12"/></pattern>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="1000" height="340" fill="url(#sky)"/><rect width="1000" height="340" fill="url(#dots)"/>
+<circle cx="260" cy="190" r="170" fill="#ffffff" opacity=".10" filter="url(#glow)"/>
+<circle cx="820" cy="170" r="150" fill="#e3120b" opacity=".16" filter="url(#glow)"/>
+<rect y="330" width="1000" height="50" fill="#0b0e14" opacity=".22"/><g transform="translate(330 70) skewX(-18) scale(.62 .5)"><ellipse cx="200" cy="298" rx="220" ry="13" fill="#05070b" opacity=".45"/><rect x="0" y="8" width="400" height="280" rx="14" fill="#0d2418"/><rect x="0" y="0" width="400" height="280" rx="14" fill="url(#pcb)"/><rect x="8" y="0" width="384" height="4" rx="2" fill="#4d8a6c"/><g fill="#0d1d16" stroke="#d4b964" stroke-width="3"><circle cx="18" cy="18" r="7"/><circle cx="382" cy="18" r="7"/><circle cx="18" cy="262" r="7"/><circle cx="382" cy="262" r="7"/></g><rect x="70" y="8" width="256" height="20" rx="3" fill="#111"/><rect x="26" y="44" width="220" height="220" rx="6" fill="#0d0f12"/><rect x="34" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="60" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="86" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="112" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="138" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="164" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="190" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="34" y="78" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="60" y="78" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="86" y="78" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="112" y="78" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="138" y="78" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="164" y="78" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="190" y="78" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="78" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="34" y="104" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="60" y="104" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="86" y="104" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="112" y="104" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="138" y="104" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="164" y="104" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="190" y="104" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="104" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="34" y="130" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="60" y="130" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="86" y="130" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="112" y="130" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="138" y="130" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="164" y="130" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="190" y="130" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="130" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="34" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="60" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="86" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="112" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="138" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="164" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="190" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="34" y="182" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="60" y="182" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="86" y="182" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="112" y="182" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="138" y="182" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="164" y="182" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="190" y="182" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="182" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="34" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="60" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="86" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="112" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="138" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="164" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="190" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="31" y="231" width="28" height="28" rx="6" fill="#0a84ff" opacity=".25"/><rect x="34" y="234" width="22" height="22" rx="3" fill="#0a84ff"/><rect x="57" y="231" width="28" height="28" rx="6" fill="#0a84ff" opacity=".25"/><rect x="60" y="234" width="22" height="22" rx="3" fill="#0a84ff"/><rect x="83" y="231" width="28" height="28" rx="6" fill="#5ac8fa" opacity=".25"/><rect x="86" y="234" width="22" height="22" rx="3" fill="#5ac8fa"/><rect x="109" y="231" width="28" height="28" rx="6" fill="#34c759" opacity=".25"/><rect x="112" y="234" width="22" height="22" rx="3" fill="#34c759"/><rect x="135" y="231" width="28" height="28" rx="6" fill="#ffcc00" opacity=".25"/><rect x="138" y="234" width="22" height="22" rx="3" fill="#ffcc00"/><rect x="164" y="234" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="190" y="234" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="234" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="270" y="60" width="34" height="34" rx="3" fill="#0b0f0d"/><rect x="318" y="60" width="26" height="26" rx="3" fill="#0b0f0d"/><rect x="270" y="110" width="26" height="26" rx="3" fill="#0b0f0d"/><rect x="312" y="110" width="40" height="22" rx="3" fill="#0b0f0d"/><rect x="296" y="182" width="56" height="56" rx="6" fill="#20262c"/><circle cx="324" cy="210" r="17" fill="#3b444d"/><circle cx="324" cy="210" r="9" fill="#5b6670"/><text x="270" y="160" font-family="Inter,sans-serif" font-weight="700" font-size="15" fill="#fff" opacity=".92">Sense HAT</text><text x="276" y="262" font-family="Inter,sans-serif" font-size="11" fill="#cfe6d9">joystick</text></g><defs><marker id="ahffcc00" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffcc00"/></marker><marker id="ah5ac8fa" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5ac8fa"/></marker><marker id="ahff8a7a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff8a7a"/></marker></defs><path d="M300 250 C 250 200 250 120 300 80" fill="none" stroke="#ffcc00" stroke-width="5" stroke-linecap="round" marker-end="url(#ahffcc00)"/><path d="M400 268 C 480 296 620 296 690 260" fill="none" stroke="#5ac8fa" stroke-width="5" stroke-linecap="round" marker-end="url(#ah5ac8fa)"/><path d="M720 110 C 780 80 830 120 810 170" fill="none" stroke="#ff8a7a" stroke-width="5" stroke-linecap="round" marker-end="url(#ahff8a7a)"/><text x="240" y="150" text-anchor="end" font-family="Inter,sans-serif" font-weight="700" font-size="19" fill="#ffcc00"><tspan x="240">pitch</tspan><tspan x="240" dy="24">avant / arrière</tspan></text><text x="545" y="320" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="20" fill="#5ac8fa">roll : gauche / droite</text><text x="740" y="210" font-family="Inter,sans-serif" font-weight="700" font-size="20" fill="#ff8a7a">yaw : rotation à plat</text></svg><figcaption>Les trois angles renvoyés par get_orientation(), en degrés de 0 à 360.</figcaption></figure>
+
+<p>Les angles vont de 0 à 360. Pour savoir si le Pi penche d'un côté ou de l'autre, on les convertit d'abord en valeurs de -180 à 180, où 0 veut dire « à plat » :</p>
+<div class="code"><div class="bar"><span>python</span><button type="button" class="copy">Copier</button></div><pre><code class="language-python">from sense_hat import SenseHat
+from time import sleep
+
+sense = SenseHat()
+
+def signe(angle):
+    &quot;&quot;&quot;Convertit 0-360 en -180..180 : 0 veut dire à plat.&quot;&quot;&quot;
+    return angle - 360 if angle &gt; 180 else angle
+
+def borne(v):
+    &quot;&quot;&quot;Garde la bille sur la matrice, entre 0 et 7.&quot;&quot;&quot;
+    return max(0, min(7, v))
+
+x, y = 3, 3
+try:
+    while True:
+        o = sense.get_orientation()
+        roll, pitch = signe(o[&quot;roll&quot;]), signe(o[&quot;pitch&quot;])
+        if roll &gt; 10:
+            x += 1
+        if roll &lt; -10:
+            x -= 1
+        if pitch &gt; 10:
+            y -= 1
+        if pitch &lt; -10:
+            y += 1
+        x, y = borne(x), borne(y)
+        sense.clear()
+        sense.set_pixel(x, y, (0, 160, 255))
+        sleep(0.15)
+finally:
+    sense.clear()                # éteint la matrice quand tu arrêtes avec Ctrl+C
+</code></pre></div>
+<p>Si la bille part dans le mauvais sens, inverse simplement les <code>+= 1</code> et <code>-= 1</code> de l'axe concerné : tout dépend de la façon dont ton Pi est posé.</p>
+<blockquote class="adapt">
+<p><strong>À ta façon.</strong> Transforme-le en jeu : place une cible rouge au hasard avec <code>randint(0, 7)</code>, et compte combien de cibles tu attrapes en 30 secondes. Pour une bille plus « physique », remplace les pas de 1 par une vitesse qui grandit avec l'angle.</p>
+</blockquote>
+<h2 id="etape-3-projet-2-le-de-qu-on-secoue" class=step>Étape 3 : Projet 2, le dé qu'on secoue</h2>
+<p>La secousse de Scratch devient un vrai dé électronique. Au repos, l'accéléromètre mesure environ 1 g (la gravité) ; quand la force totale dépasse 2 g, on considère que le Pi est secoué.</p>
+<div class="code"><div class="bar"><span>python</span><button type="button" class="copy">Copier</button></div><pre><code class="language-python">from sense_hat import SenseHat
+from random import randint
+from time import sleep
+
+sense = SenseHat()
+BLANC = (255, 255, 255)
+
+# position du coin haut-gauche de chaque point (des carrés de 2 x 2 pixels)
+POINTS = {
+    1: [(3, 3)],
+    2: [(0, 0), (6, 6)],
+    3: [(0, 0), (3, 3), (6, 6)],
+    4: [(0, 0), (6, 0), (0, 6), (6, 6)],
+    5: [(0, 0), (6, 0), (3, 3), (0, 6), (6, 6)],
+    6: [(0, 0), (6, 0), (0, 3), (6, 3), (0, 6), (6, 6)],
+}
+
+def afficher(n):
+    sense.clear()
+    for x, y in POINTS[n]:
+        for dx in (0, 1):
+            for dy in (0, 1):
+                sense.set_pixel(x + dx, y + dy, BLANC)
+
+def secousse():
+    a = sense.get_accelerometer_raw()
+    return (a[&quot;x&quot;] ** 2 + a[&quot;y&quot;] ** 2 + a[&quot;z&quot;] ** 2) ** 0.5 &gt; 2
+
+try:
+    sense.show_letter(&quot;?&quot;)
+    while True:
+        if secousse():
+            for _ in range(6):          # petit roulement avant le résultat
+                afficher(randint(1, 6))
+                sleep(0.08)
+            afficher(randint(1, 6))
+            sleep(1)                    # évite de relancer pendant la même secousse
+        sleep(0.05)
+finally:
+    sense.clear()
+</code></pre></div>
+<blockquote class="adapt">
+<p><strong>À ta façon.</strong> Change le seuil <code>&gt; 2</code> pour un dé plus ou moins sensible. Ajoute un compteur des lancers et affiche la moyenne avec le joystick, pour vérifier que le hasard est équitable : c'est une excellente première expérience de statistiques.</p>
+</blockquote>
+<h2 id="etape-4-projet-3-le-thermometre-qui-corrige-la-chaleur-du-pi" class=step>Étape 4 : Projet 3, le thermomètre qui corrige la chaleur du Pi</h2>
+<p>Dans le cours Scratch, on a vu que la température affichée est trop haute : le capteur chauffe à cause du processeur juste en dessous, surtout sur un Pi 5. En Python, on peut corriger ça. L'idée : lire aussi la température du processeur, et retirer une partie de l'écart.</p>
+<div class="code"><div class="bar"><span>python</span><button type="button" class="copy">Copier</button></div><pre><code class="language-python">from sense_hat import SenseHat
+from time import sleep
+
+sense = SenseHat()
+
+def temp_cpu():
+    &quot;&quot;&quot;Température du processeur, en degrés.&quot;&quot;&quot;
+    with open(&quot;/sys/class/thermal/thermal_zone0/temp&quot;) as f:
+        return int(f.read()) / 1000
+
+def temp_corrigee(facteur=1.5):
+    t = sense.get_temperature()
+    return t - (temp_cpu() - t) / facteur      # approximation à étalonner
+
+def couleur(t, mini=15, maxi=30):
+    &quot;&quot;&quot;Bleu quand il fait froid, rouge quand il fait chaud.&quot;&quot;&quot;
+    k = max(0, min(1, (t - mini) / (maxi - mini)))
+    return (int(255 * k), 60, int(255 * (1 - k)))
+
+try:
+    while True:
+        o = sense.get_orientation()
+        pitch = o[&quot;pitch&quot;] - 360 if o[&quot;pitch&quot;] &gt; 180 else o[&quot;pitch&quot;]
+        if abs(pitch) &gt; 25:                     # Pi penché : on affiche
+            t = temp_corrigee()
+            sense.show_message(f&quot;{t:.1f}C&quot;, text_colour=couleur(t))
+        sleep(0.2)
+finally:
+    sense.clear()
+</code></pre></div>
+<p class="tip"><strong>Étalonne ton thermomètre :</strong> pose un vrai thermomètre à côté du Pi pendant une heure, puis ajuste <code>facteur</code> jusqu'à ce que les deux valeurs se rapprochent. Ce chiffre dépend de ton boîtier, de ton refroidissement et de la pièce : il n'existe pas de valeur universelle.</p>
+<blockquote class="adapt">
+<p><strong>À ta façon.</strong> La solution la plus fiable reste matérielle : éloigne le Sense HAT du processeur avec une nappe ou une rallonge GPIO. Tu peux aussi comparer <code>get_temperature_from_humidity()</code> et <code>get_temperature_from_pressure()</code>, les deux capteurs ne chauffent pas pareil.</p>
+</blockquote>
+<h2 id="etape-5-projet-4-la-disco-pilotee-au-joystick" class=step>Étape 5 : Projet 4, la disco pilotée au joystick</h2>
+<p>La piste de danse revient, mais cette fois c'est toi le DJ. Le joystick envoie des événements avec une direction (<code>up</code>, <code>down</code>, <code>left</code>, <code>right</code>, <code>middle</code>) et une action (<code>pressed</code>, <code>released</code>, <code>held</code>).</p>
+<div class="code"><div class="bar"><span>python</span><button type="button" class="copy">Copier</button></div><pre><code class="language-python">from sense_hat import SenseHat
+from random import randint
+from time import sleep
+
+sense = SenseHat()
+vitesse = 0.1
+pause = False
+
+try:
+    while True:
+        for e in sense.stick.get_events():
+            if e.action != &quot;pressed&quot;:
+                continue
+            if e.direction == &quot;up&quot;:
+                vitesse = max(0.02, vitesse / 1.5)    # plus rapide
+            elif e.direction == &quot;down&quot;:
+                vitesse = min(1.0, vitesse * 1.5)     # plus lent
+            elif e.direction == &quot;middle&quot;:
+                pause = not pause                     # pause / reprise
+            elif e.direction == &quot;left&quot;:
+                sense.clear()                         # on efface tout
+        if not pause:
+            x, y = randint(0, 7), randint(0, 7)
+            sense.set_pixel(x, y, (randint(0, 255), randint(0, 255), randint(0, 255)))
+        sleep(vitesse)
+finally:
+    sense.clear()
+</code></pre></div>
+<p>Haut accélère, bas ralentit, appui central met en pause, gauche efface la piste.</p>
+<blockquote class="adapt">
+<p><strong>À ta façon.</strong> Garde seulement des couleurs vives en tirant dans une liste, par exemple <code>choice([(255, 0, 80), (0, 200, 255), (255, 220, 0)])</code> avec <code>from random import choice</code>. Ou fais clignoter toute la matrice d'une couleur au rythme d'une musique que tu comptes à la main.</p>
+</blockquote>
+<h2 id="etape-6-la-station-meteo-avec-journal-csv" class=step>Étape 6 : La station météo avec journal CSV</h2>
+<p>Le grand final : une station qui mesure température, humidité et pression toutes les minutes, les affiche sur la matrice, et les ajoute à un fichier <code>meteo.csv</code> dans ton dossier personnel. Le joystick, à gauche ou à droite, choisit la mesure affichée.</p>
+<div class="code"><div class="bar"><span>python</span><button type="button" class="copy">Copier</button></div><pre><code class="language-python">from sense_hat import SenseHat
+from datetime import datetime
+from pathlib import Path
+import csv
+import time
+
+sense = SenseHat()
+sense.low_light = True
+JOURNAL = Path.home() / &quot;meteo.csv&quot;
+INTERVALLE = 60                        # secondes entre deux mesures
+
+def temp_cpu():
+    with open(&quot;/sys/class/thermal/thermal_zone0/temp&quot;) as f:
+        return int(f.read()) / 1000
+
+def mesurer():
+    t = sense.get_temperature()
+    return {
+        &quot;date&quot;: datetime.now().isoformat(timespec=&quot;seconds&quot;),
+        &quot;temperature&quot;: round(t - (temp_cpu() - t) / 1.5, 1),
+        &quot;humidite&quot;: round(sense.get_humidity(), 1),
+        &quot;pression&quot;: round(sense.get_pressure(), 1),   # en hPa (= mbar)
+    }
+
+def enregistrer(m):
+    nouveau = not JOURNAL.exists()
+    with JOURNAL.open(&quot;a&quot;, newline=&quot;&quot;) as f:
+        w = csv.DictWriter(f, fieldnames=list(m))
+        if nouveau:
+            w.writeheader()                   # ligne de titres au premier lancement
+        w.writerow(m)
+
+AFFICHAGES = [(&quot;temperature&quot;, &quot;C&quot;, (255, 120, 0)),
+              (&quot;humidite&quot;, &quot;%&quot;, (0, 160, 255)),
+              (&quot;pression&quot;, &quot;hPa&quot;, (160, 255, 120))]
+choix = 0
+derniere = 0
+m = mesurer()
+
+try:
+    while True:
+        if time.time() - derniere &gt;= INTERVALLE:
+            m = mesurer()
+            enregistrer(m)
+            derniere = time.time()
+        for e in sense.stick.get_events():
+            if e.action == &quot;pressed&quot; and e.direction in (&quot;left&quot;, &quot;right&quot;):
+                pas = 1 if e.direction == &quot;right&quot; else -1
+                choix = (choix + pas) % len(AFFICHAGES)
+        cle, unite, coul = AFFICHAGES[choix]
+        sense.show_message(f&quot;{m[cle]:.0f}{unite}&quot;, scroll_speed=0.07, text_colour=coul)
+        time.sleep(0.5)
+finally:
+    sense.clear()
+</code></pre></div>
+<p>Après quelques minutes, ouvre le journal : chaque ligne est une mesure.</p>
+<div class="code"><div class="bar"><span>text</span><button type="button" class="copy">Copier</button></div><pre><code class="language-text">date,temperature,humidite,pression
+2026-12-07T21:00:00,19.8,58.2,1012.4
+2026-12-07T21:01:00,19.8,58.4,1012.4
+</code></pre></div>
+<p>Ouvre <code>meteo.csv</code> dans LibreOffice Calc (préinstallé sur Raspberry Pi OS), sélectionne les colonnes et insère un graphique en courbes :</p>
+<figure class="blocksfig"><svg viewBox="0 0 1000 340" role="img" aria-label="Courbe de température et d'humidité sur 24 heures, tirée du journal CSV"><rect width="1000" height="340" rx="14" fill="#fff"/><text x="70" y="36" font-family="Inter,sans-serif" font-weight="700" font-size="18" fill="#121212">meteo.csv sur 24 h (exemple)</text><path d="M70 60H950" stroke="#e3ecf0"/><path d="M70 115H950" stroke="#e3ecf0"/><path d="M70 170H950" stroke="#e3ecf0"/><path d="M70 225H950" stroke="#e3ecf0"/><path d="M70 280H950" stroke="#e3ecf0"/><text x="70" y="304" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#5a6870">00h</text><text x="290" y="304" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#5a6870">06h</text><text x="510" y="304" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#5a6870">12h</text><text x="730" y="304" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#5a6870">18h</text><text x="950" y="304" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#5a6870">24h</text><path d="M70.0 105.7 L106.7 100.1 L143.3 100.9 L180.0 97.8 L216.7 92.2 L253.3 95.4 L290.0 112.0 L326.7 132.3 L363.3 145.6 L400.0 154.7 L436.7 170.1 L473.3 193.1 L510.0 212.2 L546.7 218.6 L583.3 217.5 L620.0 219.7 L656.7 225.2 L693.3 222.7 L730.0 206.7 L766.7 186.0 L803.3 171.8 L840.0 162.7 L876.7 148.2 L913.3 125.6 L950.0 105.9" fill="none" stroke="#2e6f8e" stroke-width="3"/><path d="M70.0 211.5 L106.7 216.4 L143.3 227.8 L180.0 232.7 L216.7 224.5 L253.3 217.3 L290.0 214.6 L326.7 202.1 L363.3 181.4 L400.0 168.3 L436.7 159.0 L473.3 141.3 L510.0 124.1 L546.7 119.7 L583.3 117.6 L620.0 109.8 L656.7 109.5 L693.3 121.8 L730.0 131.7 L766.7 137.3 L803.3 152.5 L840.0 174.0 L876.7 186.5 L913.3 195.0 L950.0 211.3" fill="none" stroke="#e3120b" stroke-width="3.5"/><g font-family="Inter,sans-serif" font-size="14" font-weight="600"><rect x="640" y="24" width="14" height="4" fill="#e3120b"/><text x="660" y="31" fill="#121212">Température (°C)</text><rect x="820" y="24" width="14" height="4" fill="#2e6f8e"/><text x="840" y="31" fill="#121212">Humidité (%)</text></g></svg><figcaption>Ce que donne le journal CSV une fois ouvert dans un tableur. Données d'exemple.</figcaption></figure>
+
+<blockquote class="adapt">
+<p><strong>À ta façon.</strong> Change <code>INTERVALLE</code> à 300 pour une mesure toutes les 5 minutes, ce qui garde un fichier léger sur plusieurs mois. Tu peux aussi tracer la courbe directement en Python avec <code>matplotlib</code> (<code>sudo apt install python3-matplotlib</code>).</p>
+</blockquote>
+<h2 id="etape-7-lancer-la-station-au-demarrage" class=step>Étape 7 : Lancer la station au démarrage</h2>
+<p>Pour que la station tourne toute seule, même après une coupure de courant, ajoute-la au planificateur <code>cron</code>. Ouvre la table avec <code>crontab -e</code>, puis ajoute cette ligne tout en bas (remplace <code>TON_UTILISATEUR</code> par ton nom d'utilisateur, et adapte le chemin du script) :</p>
+<div class="code"><div class="bar"><span>text</span><button type="button" class="copy">Copier</button></div><pre><code class="language-text">@reboot sleep 30 &amp;&amp; /usr/bin/python3 /home/TON_UTILISATEUR/meteo.py &gt;&gt; /home/TON_UTILISATEUR/meteo.log 2&gt;&amp;1
+</code></pre></div>
+<p>Le <code>sleep 30</code> laisse au Pi le temps de finir de démarrer. Les erreurs éventuelles sont écrites dans <code>meteo.log</code> : c'est le premier fichier à regarder si la matrice reste noire.</p>
+<ul>
+<li class="chk">☐ Le smiley s'affiche</li>
+<li class="chk">☐ La bille roule dans le bon sens</li>
+<li class="chk">☐ Le dé se lance à la secousse</li>
+<li class="chk">☐ Le thermomètre est étalonné</li>
+<li class="chk">☐ La disco obéit au joystick</li>
+<li class="chk">☐ <code>meteo.csv</code> se remplit, même après un redémarrage</li>
+</ul>
+<blockquote class="adapt">
+<p><strong>À ta façon.</strong> Tu as suivi <a href="cours-endampi.html">le tuto EndamAgent</a> ? Ajoute un module à ton briefing du matin qui lit la dernière ligne de <code>meteo.csv</code> et t'envoie la météo de ton salon sur Telegram : <a href="cours-modules-briefing.html">le cours sur les modules du briefing</a> montre comment faire. Préfères-tu systemd à cron ? Un petit service avec <code>Restart=always</code> relance la station si elle plante.</p>
+</blockquote>
+    <div class="end">
+      <h2>Ta station tourne ?</h2>
+      <p>Bravo, tu codes maintenant le Sense HAT en Python. Laisse la station tourner quelques jours, puis regarde la courbe : ta maison a sa propre météo.</p>
+      <a class="btn" href="index.html">Voir les autres cours <span>→</span></a>
+    </div>
+    <div class="support"><div><h3>Soutenir le labo</h3><p>Les cours sont gratuits. Si un tuto t'a aidé, un petit don sur Ko-fi aide à acheter du matériel à tester et à préparer de nouveaux tutos.</p></div><a class="btn" href="https://ko-fi.com/endam_digital"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M7 2v3M11 2v3M15 2v3"/></svg>Faire un don sur Ko-fi</a></div>
+  </article>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Endam Digital · Les cours, un projet du labo</span>
+    <span><a href="https://endam-digital.com/">Le labo</a> · <a href="index.html">Les cours</a> · <a href="https://endam-digital.com/soutenir/">Soutenir</a> · <a href="https://endam-digital.com/mentions-legales/">Mentions légales</a></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script>
+{
+  const KEY = "sensepy-etapes";
+  let fait = {};
+  try { fait = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { fait = {}; }
+  const steps = [...document.querySelectorAll("article h2.step")];
+  const total = steps.length;
+  const links = [...document.querySelectorAll(".toc a, #toc-m a")];
+
+  const maj = () => {
+    const n = steps.filter(h => fait[h.id]).length;
+    document.getElementById("meter").style.width = (total ? n / total * 100 : 0) + "%";
+    document.getElementById("count").textContent = n + (n > 1 ? " étapes" : " étape") + " sur " + total + (n > 1 ? " terminées" : " terminée");
+    document.getElementById("count-m").textContent = n + "/" + total;
+    links.forEach(a => a.classList.toggle("done", !!fait[a.getAttribute("href").slice(1)]));
+  };
+
+  steps.forEach(h => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "done-btn";
+    const set = () => { b.setAttribute("aria-pressed", String(!!fait[h.id])); b.textContent = fait[h.id] ? "✓ Fait" : "Marquer comme fait"; };
+    set();
+    b.addEventListener("click", () => {
+      fait[h.id] = !fait[h.id];
+      try { localStorage.setItem(KEY, JSON.stringify(fait)); } catch (e) {}
+      set(); maj();
+    });
+    h.appendChild(b);
+  });
+  maj();
+
+  document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", async () => {
+    const txt = btn.closest(".code").querySelector("code").textContent;
+    try { await navigator.clipboard.writeText(txt); btn.textContent = "Copié ✓"; btn.classList.add("ok"); }
+    catch (e) { btn.textContent = "Sélectionne et copie"; }
+    setTimeout(() => { btn.textContent = "Copier"; btn.classList.remove("ok"); }, 1800);
+  }));
+
+  const heads = [...document.querySelectorAll("article h2[id]")];
+  const tocLinks = [...document.querySelectorAll(".toc a")];
+  const prog = document.getElementById("prog");
+  const onScroll = () => {
+    const h = document.documentElement;
+    prog.style.width = Math.min(100, h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + "%";
+    let cur = heads[0];
+    for (const x of heads) { if (x.getBoundingClientRect().top < 120) cur = x; }
+    tocLinks.forEach(a => a.classList.toggle("on", cur && a.getAttribute("href") === "#" + cur.id));
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  document.querySelectorAll("#toc-m a").forEach(a => a.addEventListener("click", () => a.closest("details").open = false));
+}
+</script>
+</body>
+</html>

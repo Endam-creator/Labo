@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e3120b">
+<title>EndamAgent tutorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<style>
+/* VOICE celle du labo : tutoiement, pas à pas, rassurant pour un débutant
+   IDEA un carnet d'atelier du labo Endam Digital : sommaire collé à gauche, étapes à cocher, code prêt à copier
+   PICTURE le Raspberry Pi 5 reliée au téléphone en tête, puis le schéma des 6 briques au moment d'expliquer
+   COLOUR première version : blanc, encre, rouge #e3120b, ardoise #2e6f8e, vert pour "fait"
+   TYPE Source Serif 4 titres + Inter texte + JetBrains Mono pour le code
+   LAYOUT laptop : sommaire sticky à gauche, article 760px ; téléphone : sommaire replié en haut, article seul */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--bg2:light-dark(#e3ecf0,#1a2a32);--card:light-dark(#e3ecf0,#1a2a32);--line:light-dark(#c9d6dc,#2c3f49);--text:light-dark(#121212,#eef3f5);--muted:light-dark(#4a5560,#a9b7bf);--dim:light-dark(#66727c,#7f8f98);--cyan:light-dark(#2e6f8e,#6fb3d2);--blue:light-dark(#24577a,#8cc4e0);--violet:light-dark(#e3120b,#ff5a4f);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#1d4b61);--green:light-dark(#1e8a52,#5ee6a0);--amber:light-dark(#9a5b00,#ffc46b);--grad:var(--red);--r:6px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--cyan)}
+svg{max-width:100%}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:700;margin:0;text-wrap:balance}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:20}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid color-mix(in srgb,var(--text) 5%,transparent)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;min-height:62px;flex-wrap:wrap}
+.brand{font-family:"Source Serif 4",Georgia,serif;font-weight:700;letter-spacing:.14em;font-size:15px;white-space:nowrap;color:var(--text);text-decoration:none}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.logo{width:46px;height:auto;display:block}
+.brand span{color:var(--red)}
+.brand small{letter-spacing:.04em;font-size:14px;color:var(--muted);font-weight:500;margin-left:8px;padding-left:10px;border-left:1px solid var(--line)}
+nav ul{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0;padding:0;font-size:14px}
+nav ul a{color:var(--muted);text-decoration:none;display:inline-block;padding:8px 0}
+nav ul a:hover{color:var(--text)}
+nav .back{color:var(--cyan);padding:6px 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--cyan) 30%,transparent);background:color-mix(in srgb,var(--cyan) 7%,transparent)}
+.hero{border-top:6px solid var(--red);padding-top:44px;padding-bottom:24px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);border:1px solid color-mix(in srgb,var(--cyan) 25%,transparent);border-radius:99px;padding:6px 14px;margin-bottom:20px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:none}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.08;letter-spacing:-.02em;max-width:900px;margin:0 auto}
+.hero h1 em{font-style:normal;color:var(--red)}
+.lead{color:var(--muted);font-size:17px;max-width:660px;margin:16px auto 0}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.chips span{font-size:13px;color:var(--muted);background:color-mix(in srgb,var(--text) 4%,transparent);border:1px solid var(--line);border-radius:8px;padding:4px 10px;white-space:nowrap}
+.scene{margin:26px 0 0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg2)}
+.scene svg{display:block;width:100%;height:auto}
+.scene p{padding:12px 22px 16px;color:#e6f0f4;background:#1d4b61;font-size:14px;margin:0}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;padding-top:36px;padding-bottom:60px}
+.toc{position:sticky;top:80px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-right:6px}
+.toc h2{font-size:15px;color:var(--muted);margin-bottom:10px}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.meter i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.toc .count{font-size:13px;color:var(--dim);margin-bottom:14px}
+.toc a{display:flex;gap:8px;align-items:baseline;font-size:14px;line-height:1.35;color:var(--muted);text-decoration:none;padding:7px 10px;border-left:2px solid var(--line)}
+.toc a:hover{color:var(--text)}
+.toc a.on{color:var(--text);border-left-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 6%,transparent)}
+.toc a.done::after{content:"✓";color:var(--green);margin-left:auto;font-weight:700}
+details.toc-m{display:none}
+article{max-width:780px}
+article h2{font-size:clamp(24px,3vw,30px);line-height:1.2;margin:56px 0 14px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+article h2:first-child{margin-top:0;border-top:0;padding-top:0}
+article h2.step{background:linear-gradient(90deg,color-mix(in srgb,var(--blue) 12%,transparent),transparent 70%);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+article h3{font-size:20px;margin:34px 0 10px;color:var(--text)}
+article p{margin:0 0 14px;color:var(--muted)}
+article li{margin:4px 0;color:var(--muted)}
+article li p{margin:0 0 6px}
+article ul,article ol{padding-left:1.4em;margin:0 0 16px}
+article strong{color:var(--text)}
+article :not(pre)>code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em;color:var(--cyan);background:color-mix(in srgb,var(--cyan) 8%,transparent);border:1px solid color-mix(in srgb,var(--cyan) 15%,transparent);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+.notice{display:block;margin:0 0 28px;padding:14px 16px;border-radius:var(--r);border:1px solid var(--line);border-left:5px solid var(--cyan);background:var(--card);color:var(--muted);font-size:15px}
+.notice strong{color:var(--text)}
+blockquote.adapt{margin:4px 0 22px;padding:14px 18px;border-radius:var(--r);border:1px dashed color-mix(in srgb,var(--cyan) 55%,var(--line));background:color-mix(in srgb,var(--cyan) 6%,transparent)}
+blockquote.adapt p,blockquote.adapt li{color:var(--muted);font-size:15px}
+blockquote.adapt p:first-child strong{color:var(--cyan)}
+blockquote.adapt :last-child{margin-bottom:0}
+blockquote.adapt ul{margin:6px 0 0}
+.flag{width:22px;height:auto;display:block;border-radius:2px;box-shadow:0 0 0 1px var(--line)}
+nav .lang{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--text)}
+nav .kofi{display:inline-flex;align-items:center;gap:6px;color:#fff;background:var(--red);padding:6px 12px;border-radius:99px;font-weight:600}
+nav .kofi svg,.support .btn svg{width:16px;height:16px}
+nav .kofi:hover{filter:brightness(1.08);color:#fff}
+.support{margin-top:22px;padding:22px;border-radius:var(--r);border:1px solid var(--line);border-left:5px solid var(--red);background:var(--card);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;text-align:left}
+.support h3{margin:0 0 4px;font-size:20px}
+.support p{margin:0;color:var(--muted);max-width:60ch}
+.support .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.tip{border:1px solid color-mix(in srgb,var(--red) 35%,transparent);background:color-mix(in srgb,var(--red) 8%,transparent);border-radius:14px;padding:14px 16px}
+.done-btn{margin-left:auto;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--text) 4%,transparent);color:var(--muted);font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.done-btn[aria-pressed=true]{color:#fff;background:var(--green);border-color:var(--green)}
+.code{margin:0 0 18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0d1117}
+.code .bar{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 14px;background:#151b26;border-bottom:1px solid var(--line);font-size:12px;color:var(--dim);text-transform:lowercase}
+.copy{min-height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 13px Inter,sans-serif;cursor:pointer}
+.copy:hover{color:var(--text)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.code pre{margin:0!important;padding:14px 16px!important;background:#0d1117!important;overflow-x:auto;font:13.5px/1.6 "JetBrains Mono",ui-monospace,monospace!important;max-height:620px}
+.code pre code{font:inherit!important;text-shadow:none!important}
+.scroll{overflow-x:auto;margin:0 0 18px;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
+th{background:var(--card);color:var(--text);font-weight:600}
+tr:last-child td{border-bottom:0}
+.arch{margin:4px 0 22px;padding:18px;border:1px solid var(--line);border-radius:var(--r);background:radial-gradient(400px 200px at 100% 0%,color-mix(in srgb,var(--red) 14%,transparent),transparent 70%),var(--card)}
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.node{position:relative;padding:12px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--text) 3%,transparent);font-size:13.5px;color:var(--muted)}
+.node b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:15px;color:var(--text)}
+.node code{color:var(--cyan);font-size:12.5px}
+.node svg{width:26px;height:26px;margin-bottom:6px;color:var(--a,var(--cyan))}
+.lanes .node:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translate(50%,-50%);color:var(--blue);font-weight:700;z-index:1}
+.below{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.below .node{border-style:dashed}
+.arch figcaption{font-size:13px;color:var(--dim);margin-top:10px}
+.end{margin-top:40px;padding:26px;border-radius:var(--r);border:1px solid var(--line);background:radial-gradient(500px 240px at 0% 0%,color-mix(in srgb,var(--cyan) 12%,transparent),transparent 70%),var(--card);text-align:center}
+.end h2{border:0;margin:0 0 8px;padding:0;display:block;font-size:26px}
+.end p{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:14px;font-weight:600;text-decoration:none;background:var(--red);color:#fff;margin-top:8px}
+footer{padding:36px 0 46px;background:var(--text);color:var(--bg);font-size:13px;border-top:1px solid color-mix(in srgb,var(--text) 5%,transparent)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--bg);text-decoration:none}
+footer a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.pulse{animation:pulse 2.4s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.7)}}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr);gap:0;padding-top:20px}.toc{display:none}details.toc-m{display:block;margin-bottom:24px;border:1px solid var(--line);border-radius:14px;background:var(--card)}details.toc-m summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px}details.toc-m nav{position:static;backdrop-filter:none;background:none;border:0;padding:0 8px 10px}details.toc-m a{display:block;padding:8px 10px;color:var(--muted);text-decoration:none;font-size:14.5px}details.toc-m a.done::after{content:" ✓";color:var(--green)}}
+@media(max-width:700px){.lanes{grid-template-columns:repeat(2,minmax(0,1fr))}.lanes .node:nth-child(2)::after{display:none}.brand small{display:none}}
+@media(max-width:460px){.lanes,.below{grid-template-columns:minmax(0,1fr)}.lanes .node:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-12px;transform:translate(50%,50%);display:block}article h2.step{padding:14px}.done-btn{margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none}.meter i{transition:none}}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:image" content="https://labo.endam-digital.com/og-image.png"><link rel="canonical" href="https://labo.endam-digital.com/en/course-endamagent.html">
+</head>
+<body>
+<div id="prog"></div>
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="brand"><img class="logo" src="data:image/webp;base64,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" alt="Logo Endam Digital" width="46" height="33">ENDAM <span>DIGITAL</span><small>Courses</small></a>
+    <ul>
+      <li><a href="#hardware-and-prerequisites">Hardware</a></li>
+      <li><a href="#troubleshooting">Troubleshooting</a></li>
+      <li><a class="lang" href="../cours-endampi.html" hreflang="fr" lang="fr" title="Lire en français"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><path d="M0 0h1v2H0z" fill="#002395"/><path d="M1 0h1v2H1z" fill="#fff"/><path d="M2 0h1v2H2z" fill="#ED2939"/></svg><span>FR</span></a></li>
+      <li><a class="kofi" href="https://ko-fi.com/endam_digital"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M7 2v3M11 2v3M15 2v3"/></svg>Support</a></li>
+      <li><a class="back" href="index.html">← All courses</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow"><i></i> Course · Beginner</div>
+  <h1>EndamAgent: build your own <em>autonomous AI agent</em> on a Raspberry Pi</h1>
+  <p class="lead">An assistant that runs 24/7 at home, with no subscription and no cloud. In this example you talk to it on Telegram, and it writes to you every morning. The full tutorial, from a brand-new Pi to an autonomous agent.</p>
+  <div class="chips"><span>7 steps</span><span>One weekend</span><span>Raspberry Pi 5</span><span>Python</span><span>Ollama · Llama 3.2</span><span>Telegram</span></div>
+  <div class="scene">
+    <svg viewBox="0 0 1000 400" role="img" aria-label="A Raspberry Pi 5 linked over the network to a phone receiving the morning briefing">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a82a5"/><stop offset=".55" stop-color="#2e6f8e"/><stop offset="1" stop-color="#1d4b61"/></linearGradient>
+        <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#2e6f8e"/><stop offset="1" stop-color="#245a74"/></linearGradient>
+        <linearGradient id="pcb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23503b"/><stop offset="1" stop-color="#143122"/></linearGradient>
+        <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f6f8"/><stop offset="1" stop-color="#a3afb7"/></linearGradient>
+        <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f9fb"/><stop offset="1" stop-color="#dfe8ee"/></linearGradient>
+        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0e14" stop-opacity=".0"/><stop offset="1" stop-color="#0b0e14" stop-opacity=".55"/></linearGradient>
+        <pattern id="trace" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 12h10l4-4h10M12 0v6M18 24v-8" stroke="#3a7457" stroke-width="1.4" fill="none"/></pattern>
+        <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#ffffff" opacity=".12"/></pattern>
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+      </defs>
+      <rect width="1000" height="400" fill="url(#sky)"/>
+      <rect width="1000" height="400" fill="url(#dots)"/>
+      <circle cx="300" cy="200" r="190" fill="#ffffff" opacity=".10" filter="url(#glow)"/>
+      <circle cx="860" cy="170" r="150" fill="#e3120b" opacity=".18" filter="url(#glow)"/>
+      <rect y="340" width="1000" height="60" fill="url(#floor)"/>
+      <path d="M0 340H1000" stroke="#ffffff" stroke-opacity=".08"/>
+      <!-- Raspberry Pi 5 -->
+      <g transform="translate(66 76) scale(.92)"><ellipse cx="225" cy="300" rx="245" ry="14" fill="#05070b" opacity=".45"/><rect x="0" y="7" width="430" height="283" rx="14" fill="#0d2418"/><rect x="0" y="0" width="430" height="283" rx="14" fill="url(#pcb)"/><rect x="0" y="0" width="430" height="283" rx="14" fill="url(#trace)" opacity=".6"/><rect x="8" y="0" width="414" height="4" rx="2" fill="#4d8a6c"/><g fill="#0d1d16" stroke="#d4b964" stroke-width="3"><circle cx="18" cy="18" r="7"/><circle cx="311" cy="18" r="7"/><circle cx="18" cy="265" r="7"/><circle cx="311" cy="265" r="7"/></g><rect x="38" y="8" width="256" height="27" rx="3" fill="#111"/><g fill="#d4b964"><rect x="44.0" y="13" width="6" height="6"/><rect x="44.0" y="24" width="6" height="6"/><rect x="56.4" y="13" width="6" height="6"/><rect x="56.4" y="24" width="6" height="6"/><rect x="68.8" y="13" width="6" height="6"/><rect x="68.8" y="24" width="6" height="6"/><rect x="81.2" y="13" width="6" height="6"/><rect x="81.2" y="24" width="6" height="6"/><rect x="93.6" y="13" width="6" height="6"/><rect x="93.6" y="24" width="6" height="6"/><rect x="106.0" y="13" width="6" height="6"/><rect x="106.0" y="24" width="6" height="6"/><rect x="118.4" y="13" width="6" height="6"/><rect x="118.4" y="24" width="6" height="6"/><rect x="130.8" y="13" width="6" height="6"/><rect x="130.8" y="24" width="6" height="6"/><rect x="143.2" y="13" width="6" height="6"/><rect x="143.2" y="24" width="6" height="6"/><rect x="155.6" y="13" width="6" height="6"/><rect x="155.6" y="24" width="6" height="6"/><rect x="168.0" y="13" width="6" height="6"/><rect x="168.0" y="24" width="6" height="6"/><rect x="180.4" y="13" width="6" height="6"/><rect x="180.4" y="24" width="6" height="6"/><rect x="192.8" y="13" width="6" height="6"/><rect x="192.8" y="24" width="6" height="6"/><rect x="205.2" y="13" width="6" height="6"/><rect x="205.2" y="24" width="6" height="6"/><rect x="217.6" y="13" width="6" height="6"/><rect x="217.6" y="24" width="6" height="6"/><rect x="230.0" y="13" width="6" height="6"/><rect x="230.0" y="24" width="6" height="6"/><rect x="242.4" y="13" width="6" height="6"/><rect x="242.4" y="24" width="6" height="6"/><rect x="254.8" y="13" width="6" height="6"/><rect x="254.8" y="24" width="6" height="6"/><rect x="267.2" y="13" width="6" height="6"/><rect x="267.2" y="24" width="6" height="6"/><rect x="279.6" y="13" width="6" height="6"/><rect x="279.6" y="24" width="6" height="6"/></g><rect x="104" y="80" width="104" height="104" rx="7" fill="#0f2019"/><rect x="110" y="86" width="92" height="92" rx="5" fill="url(#metal)"/><rect x="110" y="86" width="92" height="6" rx="3" fill="#fff" opacity=".7"/><text x="156" y="138" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12" fill="#52616b">BCM2712</text><rect x="226" y="92" width="72" height="54" rx="3" fill="#0b0f0d"/><rect x="232" y="168" width="54" height="54" rx="3" fill="#0b0f0d"/><text x="262" y="124" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#6f8a7c">RAM</text><text x="259" y="199" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12" fill="#6f8a7c">RP1</text><rect x="40" y="96" width="34" height="34" rx="3" fill="#0b0f0d"/><rect x="302" y="46" width="22" height="12" rx="2" fill="#e9e4d6"/><rect x="350" y="42" width="102" height="64" rx="3" fill="url(#metal)"/><rect x="368" y="52" width="72" height="14" rx="2" fill="#1a1a1a"/><rect x="368" y="80" width="72" height="14" rx="2" fill="#1a1a1a"/><rect x="350" y="114" width="102" height="64" rx="3" fill="url(#metal)"/><rect x="368" y="124" width="72" height="14" rx="2" fill="#2b5fd9"/><rect x="368" y="152" width="72" height="14" rx="2" fill="#2b5fd9"/><rect x="344" y="188" width="108" height="88" rx="3" fill="url(#metal)"/><rect x="364" y="204" width="72" height="50" rx="2" fill="#2b3338"/><circle cx="374" cy="266" r="5" fill="#5ee6a0"/><circle cx="374" cy="266" r="9" fill="#5ee6a0" opacity=".3" class="pulse"/><circle cx="426" cy="266" r="5" fill="#f2b84b"/><rect x="36" y="258" width="44" height="30" rx="9" fill="url(#metal)"/><rect x="45" y="268" width="26" height="9" rx="4.5" fill="#2b3338"/><rect x="104" y="260" width="34" height="27" rx="4" fill="url(#metal)"/><rect x="111" y="269" width="20" height="9" rx="2" fill="#2b3338"/><rect x="150" y="260" width="34" height="27" rx="4" fill="url(#metal)"/><rect x="157" y="269" width="20" height="9" rx="2" fill="#2b3338"/><rect x="200" y="262" width="46" height="15" rx="2" fill="#e9e4d6"/><rect x="204" y="266" width="38" height="4" fill="#333"/><rect x="256" y="262" width="46" height="15" rx="2" fill="#e9e4d6"/><rect x="260" y="266" width="38" height="4" fill="#333"/><rect x="-5" y="150" width="17" height="80" rx="2" fill="#e9e4d6"/><rect x="0" y="156" width="4" height="68" fill="#333"/><rect x="-9" y="240" width="13" height="16" rx="3" fill="#c9ced3"/><text x="30" y="70" font-family="Inter,sans-serif" font-weight="700" font-size="18" fill="#ffffff" opacity=".92">Raspberry Pi 5</text><text x="156" y="208" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#cfe6d9">Ollama · llama3.2:3b</text></g>
+      <!-- ondes réseau -->
+      <g transform="translate(600 205)" fill="none" stroke-linecap="round">
+        <path d="M0 0 C45 -46 110 -46 155 0" stroke="#ffffff" stroke-opacity=".85" stroke-width="3" stroke-dasharray="2 11"/>
+        <circle cx="78" cy="-34" r="16" stroke="#ffd2cf" stroke-width="2.5" class="pulse"/>
+        <g transform="translate(78 -70)" stroke="#ffffff" stroke-width="3" opacity=".9"><path d="M-16 0a22 22 0 0 1 32 0"/><path d="M-9 8a12 12 0 0 1 18 0"/><circle cx="0" cy="16" r="1.5" fill="#fff"/></g>
+      </g>
+      <!-- téléphone -->
+      <g transform="translate(770 30)">
+        <ellipse cx="95" cy="318" rx="112" ry="12" fill="#05070b" opacity=".45"/>
+        <rect x="0" y="0" width="190" height="310" rx="26" fill="#111"/>
+        <rect x="9" y="9" width="172" height="292" rx="19" fill="url(#scr)"/>
+        <rect x="70" y="16" width="50" height="8" rx="4" fill="#111"/>
+        <rect x="9" y="32" width="172" height="36" fill="url(#g)"/>
+        <circle cx="31" cy="50" r="11" fill="#e3120b"/>
+        <text x="31" y="55" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12" fill="#fff">E</text>
+        <text x="50" y="55" font-family="Inter,sans-serif" font-weight="700" font-size="14" fill="#fff">EndamAgent</text>
+        <g font-family="Inter,sans-serif" font-size="13" fill="#1d2a30">
+          <rect x="18" y="80" width="152" height="88" rx="12" fill="#ffffff"/>
+          <text x="28" y="100" font-weight="700">8:20 briefing</text>
+          <text x="28" y="120">Weather: 6°, cloudy</text>
+          <text x="28" y="139">8 tech news today</text>
+          <text x="28" y="158" fill="#2e6f8e">Numerama, Korben…</text>
+          <rect x="70" y="180" width="100" height="34" rx="12" fill="#e3120b"/>
+          <text x="86" y="202" fill="#fff">/status</text>
+          <rect x="18" y="224" width="142" height="56" rx="12" fill="#ffffff"/>
+          <text x="28" y="246">All running.</text>
+          <text x="28" y="266" fill="#5a6870">Sunday summary 9am</text>
+        </g>
+      </g>
+    </svg>
+    <p>What the example builds: the board that runs the AI, and the phone that receives its messages. Sample message.</p>
+  </div>
+
+</header>
+
+<div class="wrap layout">
+  <aside class="toc" aria-label="Contents">
+    <h2>Your progress</h2>
+    <div class="meter"><i id="meter"></i></div>
+    <div class="count" id="count">0 of 7 steps done</div>
+    <div id="toc"><a class="t2" href="#introduction">Introduction</a><a class="t2" href="#how-it-works">How it works</a><a class="t2" href="#hardware-and-prerequisites">Hardware and prerequisites</a><a class="t2" href="#step-1-prepare-the-raspberry-pi">Step 1: prepare the Raspberry Pi</a><a class="t2" href="#step-2-install-ollama-and-the-ai-model">Step 2: install Ollama and the AI model</a><a class="t2" href="#step-3-create-the-telegram-bot">Step 3: create the Telegram bot</a><a class="t2" href="#step-4-prepare-the-project-folder">Step 4: prepare the project folder</a><a class="t2" href="#step-5-write-the-agent-s-files">Step 5: write the agent&#x27;s files</a><a class="t2" href="#step-6-the-morning-briefing-and-the-sunday-summary">Step 6: the morning briefing and the Sunday summary</a><a class="t2" href="#step-7-make-the-agent-autonomous">Step 7: make the agent autonomous</a><a class="t2" href="#using-endamagent-day-to-day">Using EndamAgent day to day</a><a class="t2" href="#troubleshooting">Troubleshooting</a><a class="t2" href="#security-and-good-practice">Security and good practice</a><a class="t2" href="#going-further">Going further</a></div>
+  </aside>
+  <article id="art">
+    <details class="toc-m"><summary>Contents and progress · <span id="count-m">0/7</span></summary><nav id="toc-m"><a class="t2" href="#introduction">Introduction</a><a class="t2" href="#how-it-works">How it works</a><a class="t2" href="#hardware-and-prerequisites">Hardware and prerequisites</a><a class="t2" href="#step-1-prepare-the-raspberry-pi">Step 1: prepare the Raspberry Pi</a><a class="t2" href="#step-2-install-ollama-and-the-ai-model">Step 2: install Ollama and the AI model</a><a class="t2" href="#step-3-create-the-telegram-bot">Step 3: create the Telegram bot</a><a class="t2" href="#step-4-prepare-the-project-folder">Step 4: prepare the project folder</a><a class="t2" href="#step-5-write-the-agent-s-files">Step 5: write the agent&#x27;s files</a><a class="t2" href="#step-6-the-morning-briefing-and-the-sunday-summary">Step 6: the morning briefing and the Sunday summary</a><a class="t2" href="#step-7-make-the-agent-autonomous">Step 7: make the agent autonomous</a><a class="t2" href="#using-endamagent-day-to-day">Using EndamAgent day to day</a><a class="t2" href="#troubleshooting">Troubleshooting</a><a class="t2" href="#security-and-good-practice">Security and good practice</a><a class="t2" href="#going-further">Going further</a></nav></details>
+    
+<aside class="notice" role="note"><strong>For information only.</strong> This course shows an example configuration, the one I use in the lab. It isn't the only right way to do it: take it as a base to adapt to your hardware, your needs and your level, and keep an eye on the official documentation of the tools and services mentioned, which changes over time. You remain responsible for what you install and for the security of your keys.</aside>
+<h2 id="introduction">Introduction</h2>
+<p>EndamAgent is a personal AI assistant that runs 24/7 on a Raspberry Pi at home, with no subscription and no cloud service. In this example you talk to it on Telegram, and it writes to you on its own every morning. Throughout the course, "Your way" boxes suggest other possible choices: keep what suits you, swap the rest.</p>
+<p>What it can do once the tutorial is finished:</p>
+<ul>
+<li><strong>Answer your questions</strong> on Telegram using an AI model installed on the Pi (Llama 3.2 through Ollama).</li>
+<li><strong>Remember your conversations</strong>, even after a reboot, thanks to a small database.</li>
+<li><strong>Read tech news</strong> every morning from RSS feeds and keep it in memory.</li>
+<li><strong>Send you a briefing at 8:20 am</strong> with the weather in your town and the day's news, with links.</li>
+<li><strong>Send you a weekly summary every Sunday</strong> of what it read during the week.</li>
+<li><strong>Restart on its own</strong> if the Pi is unplugged and plugged back in.</li>
+</ul>
+<p>This tutorial is written for complete beginners: every command is given as is, with what it does and what you should see on screen. Allow an evening (2 to 4 hours), downloads included.</p>
+<p class="tip"><strong>How to read this tutorial.</strong> Code blocks are meant to be copied and pasted as they are. When you see <code>endam</code>, replace it with your own username on the Pi. In the example, code comments and bot messages are in French: feel free to translate them.</p>
+<blockquote class="adapt">
+<p><strong>Your way.</strong> Every building block of the example can be replaced:</p>
+<ul>
+<li><strong>Messaging</strong>: Telegram here; a Discord or Matrix bot works on the same principle, and ntfy is enough if you only want to receive notifications.</li>
+<li><strong>AI model</strong>: Llama 3.2 here; Ollama also offers Qwen 2.5, Gemma 2 or Phi-3, worth testing depending on your language and your machine.</li>
+<li><strong>Briefing sections</strong>: weather and tech news here; put in whatever is useful to you, from your calendar to your bus times.</li>
+</ul>
+</blockquote>
+<h2 id="how-it-works">How it works</h2>
+<figure class="arch" style="margin-inline:0">
+  <div class="lanes">
+    <div class="node" style="--a:var(--cyan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><b>Your phone</b>You write on Telegram, you receive the briefings.</div>
+    <div class="node" style="--a:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/></svg><b>The bot</b><code>telegram_bot.py</code><br>Permanent service, reserved for your account.</div>
+    <div class="node" style="--a:var(--violet)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/></svg><b>The agent</b><code>agent.py</code><br>Adds memory and news to your question.</div>
+    <div class="node" style="--a:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg><b>The local model</b><code>Ollama</code><br>llama3.2:3b answers, without leaving home.</div>
+  </div>
+  <div class="below">
+    <div class="node" style="--a:var(--cyan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><b>The memory</b><code>memoire.db</code><br>Conversations and articles, no duplicates.</div>
+    <div class="node" style="--a:var(--violet)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>The alarm clock</b><code>crontab</code><br>News at 8:00, briefing at 8:20, summary on Sunday at 9:00.</div>
+  </div>
+  <figcaption>EndamAgent's architecture: 6 building blocks, all on the Pi.</figcaption>
+</figure>
+<p>You write to the bot from Telegram; it passes your question to the local AI along with the memory of your exchanges and the news. Every morning, the crontab stores the news and then sends you the briefing.</p>
+<h2 id="hardware-and-prerequisites">Hardware and prerequisites</h2>
+<p>You need a Raspberry Pi 5 with 8 GB of RAM, a microSD card and a Telegram account. Everything else is free.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Detail</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raspberry Pi 5, 8 GB</td>
+<td>A Compute Module 5 on a carrier board (Waveshare for example) also works</td>
+<td>The AI model needs about 3 GB of free RAM</td>
+</tr>
+<tr>
+<td>Official 27 W power supply</td>
+<td>USB-C</td>
+<td>A weak power supply causes crashes</td>
+</tr>
+<tr>
+<td>64 GB microSD card</td>
+<td>Class 10 / A2, or an NVMe SSD if you have one</td>
+<td>The system and the model take about 10 GB</td>
+</tr>
+<tr>
+<td>Case with fan</td>
+<td>Active cooling recommended</td>
+<td>AI makes the processor run hot</td>
+</tr>
+<tr>
+<td>Internet connection</td>
+<td>Wi-Fi or Ethernet cable</td>
+<td>For the news, the weather and Telegram</td>
+</tr>
+<tr>
+<td>A computer</td>
+<td>Windows, Mac or Linux</td>
+<td>To prepare the SD card and control the Pi remotely</td>
+</tr>
+<tr>
+<td>A smartphone with Telegram</td>
+<td>Free app</td>
+<td>This is where you will talk to your agent</td>
+</tr>
+</tbody>
+</table></div>
+<p>No programming knowledge is needed. You just need to be able to copy, paste and follow the steps in order.</p>
+<p><strong>Useful vocabulary</strong></p>
+<ul>
+<li><strong>Terminal</strong>: the black window where you type commands instead of clicking.</li>
+<li><strong>SSH</strong>: the way to control the Pi from your computer, with no screen or keyboard plugged into it.</li>
+<li><strong>Ollama</strong>: the software that runs an AI model directly on the Pi.</li>
+<li><strong>Telegram bot</strong>: a Telegram account driven by a program, here your agent.</li>
+<li><strong>Crontab</strong>: the Pi's schedule, which starts programs at fixed times.</li>
+<li><strong>systemd</strong>: the manager that keeps the bot running permanently and restarts it if it crashes.</li>
+</ul>
+<blockquote class="adapt">
+<p><strong>Your way.</strong> The hardware in the table is the example's (a Raspberry Pi 5 in the lab). Other machines will do:</p>
+<ul>
+<li><strong>Raspberry Pi 4 with 8 GB</strong>: it works, more slowly; pick a lighter model such as <code>llama3.2:1b</code>.</li>
+<li><strong>Mini PC or old laptop running Linux</strong>: often faster than a Pi for AI; the commands stay almost the same on Debian or Ubuntu.</li>
+<li><strong>Storage</strong>: a microSD card is enough to start; an SSD makes the whole setup faster and more durable.</li>
+</ul>
+</blockquote>
+<h2 id="step-1-prepare-the-raspberry-pi" class=step>Step 1: prepare the Raspberry Pi</h2>
+<p>Goal: an up-to-date Pi, connected to your network, that you control from your computer. Time: 30 to 45 minutes.</p>
+<h3 id="1-1-install-the-system-on-the-sd-card">1.1 Install the system on the SD card</h3>
+<ol>
+<li>On your computer, download <strong>Raspberry Pi Imager</strong> from <a href="https://www.raspberrypi.com/software/">raspberrypi.com/software</a> and install it.</li>
+<li>Insert the microSD card into your computer (with an adapter if needed).</li>
+<li>Start Raspberry Pi Imager. Choose the <strong>Raspberry Pi 5</strong> device, then <strong>Raspberry Pi OS (64-bit)</strong>, then your SD card.</li>
+<li>
+<p>When the tool offers to <strong>customise settings</strong>, accept and fill in:</p>
+</li>
+<li>
+<p>hostname: <code>raspberrypi</code>;</p>
+</li>
+<li>username and password (in this tutorial: <code>endam</code>);</li>
+<li>your Wi-Fi network and its password;</li>
+<li>country and time zone (the example uses FR and Europe/Paris);</li>
+<li>Services tab: tick <strong>Enable SSH</strong> with password authentication.</li>
+<li>Click <strong>Write</strong> and wait until it finishes (5 to 10 minutes).</li>
+<li>Put the card in the Pi, then plug in the power. Wait 2 minutes for the Pi to boot.</li>
+</ol>
+<p>Write down your username: it comes up everywhere in what follows.</p>
+<h3 id="1-2-connect-to-the-pi-from-your-computer">1.2 Connect to the Pi from your computer</h3>
+<p>Open a terminal on your computer: <strong>Terminal</strong> on Mac, <strong>PowerShell</strong> on Windows. Type:</p>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">ssh endam@raspberrypi.local</code></pre></div>
+<p>On the first connection, the computer asks whether to trust the Pi: type <code>yes</code> then Enter. Then enter your password (nothing shows while you type, that's normal).</p>
+<p>You are connected when the prompt becomes <code>endam@raspberrypi:~ $</code>. Everything you type from now on runs on the Pi.</p>
+<p>If <code>raspberrypi.local</code> does not answer, replace it with the Pi's IP address (for example <code>ssh endam@192.168.1.42</code>). You can find it in your internet router's interface, under connected devices.</p>
+<h3 id="1-3-update-the-system">1.3 Update the system</h3>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">sudo apt update
+sudo apt upgrade -y</code></pre></div>
+<ul>
+<li><code>sudo</code> runs the command as administrator (you may be asked for your password again).</li>
+<li><code>apt update</code> fetches the list of updates, <code>apt upgrade -y</code> installs them without asking for confirmation.</li>
+</ul>
+<p>Allow 10 to 15 minutes. It's done when the <code>endam@raspberrypi:~ $</code> prompt comes back. Then reboot the Pi to start from a clean base:</p>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">sudo reboot</code></pre></div>
+<p>The SSH connection drops. Wait a minute, then reconnect with the same <code>ssh</code> command as in 1.2.</p>
+<h2 id="step-2-install-ollama-and-the-ai-model" class=step>Step 2: install Ollama and the AI model</h2>
+<p>Goal: an AI model that answers your questions, directly on the Pi. Time: 20 to 30 minutes.</p>
+<h3 id="2-1-install-ollama">2.1 Install Ollama</h3>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">curl -fsSL https://ollama.com/install.sh | sh</code></pre></div>
+<p>This command downloads Ollama's official install script and runs it. Ollama installs as a service that starts automatically with the Pi.</p>
+<p>It worked when you see <code>The Ollama API is now available at 127.0.0.1:11434</code>. The message <code>WARNING: No NVIDIA/AMD GPU detected</code> is normal: the Pi has no dedicated graphics card, so the AI will run on the processor.</p>
+<h3 id="2-2-download-the-llama-3-2-3b-model">2.2 Download the Llama 3.2 3B model</h3>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">ollama pull llama3.2:3b</code></pre></div>
+<p>This is the agent's "brain": about 2 GB to download (10 to 20 minutes). "3b" means 3 billion parameters, the best trade-off between speed and quality on a Pi 5. A bigger model (7b) answers better but about three times more slowly.</p>
+<blockquote class="adapt">
+<p><strong>Your way.</strong> <code>llama3.2:3b</code> is the example's model. You can try others with the same command, then change <code>MODELE</code> in <code>config.py</code>:</p>
+<ul>
+<li><code>llama3.2:1b</code>: faster, simpler answers, ideal on a Pi 4.</li>
+<li><code>qwen2.5:3b</code> or <code>gemma2:2b</code>: other trade-offs in size and style, worth comparing on your own questions.</li>
+<li>A 7 to 8 billion parameter model if your machine has more memory and speed matters less.</li>
+</ul>
+</blockquote>
+<h3 id="2-3-test-the-model">2.3 Test the model</h3>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">ollama run llama3.2:3b &quot;Bonjour, présente-toi en une phrase&quot;</code></pre></div>
+<p>The first answer takes 20 to 60 seconds (the model loads into memory); the next ones are faster. If the AI answers, everything is fine. The example asks in French, but you can ask in English.</p>
+<p>Also check that the service runs in the background:</p>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">curl http://localhost:11434/api/tags</code></pre></div>
+<p>You should see some text containing <code>llama3.2:3b</code>. This is the address your agent will use to talk to the model.</p>
+<h2 id="step-3-create-the-telegram-bot" class=step>Step 3: create the Telegram bot</h2>
+<p>Goal: get two pieces of information, the bot's <strong>token</strong> and <strong>your Telegram ID</strong>. Everything happens on your phone, in 5 minutes.</p>
+<h3 id="3-1-create-the-bot-with-botfather">3.1 Create the bot with BotFather</h3>
+<ol>
+<li>In Telegram, search for <strong>@BotFather</strong> (the official account, with the blue tick) and open the conversation.</li>
+<li>Send <code>/newbot</code>.</li>
+<li>Give your bot a display name, for example <code>EndamAgent</code>.</li>
+<li>Give it a unique username ending in <code>bot</code>, for example <code>endamagent_maison_bot</code>.</li>
+<li>BotFather replies with a <strong>token</strong> that looks like <code>1234567890:AAHf3k...</code>. Copy it into a note: it is your bot's key.</li>
+</ol>
+<p>The token is a password. Anyone who has it can control your bot: never publish it (no screenshot, no GitHub).</p>
+<h3 id="3-2-find-your-telegram-id">3.2 Find your Telegram ID</h3>
+<p>Your ID lets the Pi send the briefing to you, and only to you.</p>
+<ol>
+<li>In Telegram, search for <strong>@userinfobot</strong> and send <code>/start</code>.</li>
+<li>It replies with your <strong>Id</strong>, a number like <code>7120624066</code>. Write it down.</li>
+</ol>
+<h3 id="3-3-open-the-conversation-with-your-bot">3.3 Open the conversation with your bot</h3>
+<p>Search for your bot by its username (<code>endamagent_maison_bot</code>) and tap <strong>Start</strong>. This is mandatory: a Telegram bot is not allowed to write to someone who has never talked to it. It won't answer yet, that's normal.</p>
+<h2 id="step-4-prepare-the-project-folder" class=step>Step 4: prepare the project folder</h2>
+<p>Goal: an <code>agent-ia</code> folder with an isolated Python environment and all the libraries needed. Time: 10 minutes.</p>
+<h3 id="4-1-create-the-folder-and-the-virtual-environment">4.1 Create the folder and the virtual environment</h3>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">sudo apt install python3 python3-pip python3-venv -y
+mkdir ~/agent-ia
+cd ~/agent-ia
+python3 -m venv venv
+source venv/bin/activate</code></pre></div>
+<p>Line by line:</p>
+<ul>
+<li>installs Python and its environment-creation tool;</li>
+<li>creates the <code>agent-ia</code> folder in your home directory (<code>~</code> means <code>/home/endam</code>);</li>
+<li>moves into that folder;</li>
+<li>creates a <strong>virtual environment</strong> named <code>venv</code>: a box where the project's libraries are installed without touching the system;</li>
+<li>activates that environment.</li>
+</ul>
+<p>The prompt now starts with <code>(venv)</code>. On each new SSH connection, you'll need to reactivate the environment before running a script:</p>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">cd ~/agent-ia &amp;&amp; source venv/bin/activate</code></pre></div>
+<h3 id="4-2-install-the-python-libraries">4.2 Install the Python libraries</h3>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">pip install python-telegram-bot ollama feedparser requests</code></pre></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python-telegram-bot</code></td>
+<td>Receive and send Telegram messages</td>
+</tr>
+<tr>
+<td><code>ollama</code></td>
+<td>Talk to the AI model installed in step 2</td>
+</tr>
+<tr>
+<td><code>feedparser</code></td>
+<td>Read the news sites' RSS feeds</td>
+</tr>
+<tr>
+<td><code>requests</code></td>
+<td>Query the Open-Meteo weather API</td>
+</tr>
+</tbody>
+</table></div>
+<p>It's done when you see <code>Successfully installed ...</code> followed by the <code>(venv)</code> prompt.</p>
+<h2 id="step-5-write-the-agent-s-files" class=step>Step 5: write the agent's files</h2>
+<p>Goal: create the 5 files that make up the core of EndamAgent, and test each one before moving on. Time: 30 to 45 minutes.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config.py</code></td>
+<td>Your settings and your Telegram key, the only file to customise</td>
+</tr>
+<tr>
+<td><code>memoire.py</code></td>
+<td>The database: conversations and articles read</td>
+</tr>
+<tr>
+<td><code>agent.py</code></td>
+<td>The brain: sends your question to the AI model with context</td>
+</tr>
+<tr>
+<td><code>actualite.py</code></td>
+<td>Reads the RSS feeds every morning and stores the articles</td>
+</tr>
+<tr>
+<td><code>telegram_bot.py</code></td>
+<td>Listens to Telegram and answers messages and commands</td>
+</tr>
+</tbody>
+</table></div>
+<p>The file names are in French in the example (<code>memoire</code> means memory, <code>actualite</code> means news); you can keep them as they are.</p>
+<h3 id="how-to-create-a-file-with-nano">How to create a file with nano</h3>
+<p><code>nano</code> is a text editor that opens in the terminal. For each file:</p>
+<ol>
+<li>Type <code>nano file_name.py</code> (always from the <code>~/agent-ia</code> folder).</li>
+<li>Copy the code from the tutorial, then paste it into the terminal: right-click on Windows, Cmd+V on Mac.</li>
+<li>Save and quit: <strong>Ctrl+X</strong>, then <strong>Y</strong>, then <strong>Enter</strong>.</li>
+</ol>
+<p>In Python, spaces at the start of a line matter. Paste the code as it is, without touching the indentation.</p>
+<h3 id="5-1-config-py-your-settings">5.1 config.py: your settings</h3>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">nano config.py</code></pre></div>
+<div class="code"><div class="bar"><span>python</span><button type="button" class="copy">Copy</button></div><pre><code class="language-python"># config.py — réglages d&#x27;EndamAgent. NE JAMAIS PARTAGER CE FICHIER.
+
+TELEGRAM_TOKEN = &quot;COLLE_ICI_TON_TOKEN&quot;   # donné par @BotFather (étape 3.1)
+TELEGRAM_ID = 123456789                  # ton ID, donné par @userinfobot (étape 3.2)
+
+MODELE = &quot;llama3.2:3b&quot;                   # le modèle Ollama installé à l&#x27;étape 2
+
+# Ta ville, pour la météo du briefing
+VILLE = &quot;Paris&quot;
+LATITUDE = 48.8566
+LONGITUDE = 2.3522</code></pre></div>
+<p>Replace the token and the ID with yours. The token stays in quotes, the ID doesn't. For your town's coordinates, search the web for "your town latitude longitude".</p>
+<h3 id="5-2-memoire-py-the-database">5.2 memoire.py: the database</h3>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">nano memoire.py</code></pre></div>
+<div class="code"><div class="bar"><span>python</span><button type="button" class="copy">Copy</button></div><pre><code class="language-python"># memoire.py — la mémoire d&#x27;EndamAgent (base SQLite)
+import os
+import sqlite3
+
+DOSSIER = os.path.dirname(os.path.abspath(__file__))
+DB_FILE = os.path.join(DOSSIER, &quot;memoire.db&quot;)
+
+
+def connexion():
+    return sqlite3.connect(DB_FILE)
+
+
+def init_db():
+    &quot;&quot;&quot;Crée les deux tables si elles n&#x27;existent pas encore.&quot;&quot;&quot;
+    with connexion() as conn:
+        conn.execute(&quot;&quot;&quot;CREATE TABLE IF NOT EXISTS conversations (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id TEXT, role TEXT, message TEXT,
+            timestamp DATETIME DEFAULT CURRENT_TIMESTAMP)&quot;&quot;&quot;)
+        # sujet UNIQUE : un même article n&#x27;est jamais enregistré deux fois
+        conn.execute(&quot;&quot;&quot;CREATE TABLE IF NOT EXISTS connaissances (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            sujet TEXT UNIQUE, contenu TEXT, source TEXT, url TEXT,
+            timestamp DATETIME DEFAULT CURRENT_TIMESTAMP)&quot;&quot;&quot;)
+    print(&quot;✅ Base de données initialisée&quot;)
+
+
+def sauvegarder_message(user_id, role, message):
+    with connexion() as conn:
+        conn.execute(
+            &quot;INSERT INTO conversations (user_id, role, message) VALUES (?, ?, ?)&quot;,
+            (str(user_id), role, message))
+
+
+def charger_historique(user_id, limite=6):
+    &quot;&quot;&quot;Les derniers messages échangés, du plus ancien au plus récent.&quot;&quot;&quot;
+    with connexion() as conn:
+        rows = conn.execute(
+            &quot;SELECT role, message FROM conversations WHERE user_id = ? &quot;
+            &quot;ORDER BY id DESC LIMIT ?&quot;, (str(user_id), limite)).fetchall()
+    return list(reversed(rows))
+
+
+def sauvegarder_connaissance(sujet, contenu, source=&quot;rss&quot;, url=None):
+    with connexion() as conn:
+        conn.execute(
+            &quot;INSERT OR IGNORE INTO connaissances (sujet, contenu, source, url) &quot;
+            &quot;VALUES (?, ?, ?, ?)&quot;, (sujet, contenu, source, url))
+
+
+def actus_du_jour(limite=8):
+    &quot;&quot;&quot;Les articles enregistrés aujourd&#x27;hui : (titre, lien).&quot;&quot;&quot;
+    with connexion() as conn:
+        return conn.execute(
+            &quot;SELECT sujet, url FROM connaissances &quot;
+            &quot;WHERE date(timestamp) = date(&#x27;now&#x27;) ORDER BY id DESC LIMIT ?&quot;,
+            (limite,)).fetchall()
+
+
+if __name__ == &quot;__main__&quot;:
+    init_db()</code></pre></div>
+<p>Test it:</p>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">python3 memoire.py</code></pre></div>
+<p>You should see <code>✅ Base de données initialisée</code> (database initialised), and a <code>memoire.db</code> file appears in the folder (check with <code>ls</code>).</p>
+<h3 id="5-3-agent-py-the-brain">5.3 agent.py: the brain</h3>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">nano agent.py</code></pre></div>
+<div class="code"><div class="bar"><span>python</span><button type="button" class="copy">Copy</button></div><pre><code class="language-python"># agent.py — le cerveau d&#x27;EndamAgent
+import ollama
+
+from config import MODELE
+from memoire import sauvegarder_message, charger_historique, actus_du_jour
+
+PERSONNALITE = (
+    &quot;Tu es EndamAgent, un assistant IA qui tourne en local sur un Raspberry Pi. &quot;
+    &quot;Tu réponds toujours en français, de façon claire et concise. &quot;
+    &quot;Tu ne sors jamais de chez toi : n&#x27;invente aucune expérience vécue. &quot;
+    &quot;Si tu ne sais pas, dis-le simplement.&quot;
+)
+
+
+def ask_agent(message, user_id):
+    # 1. On donne au modèle sa personnalité + les actus lues ce matin
+    contexte = PERSONNALITE
+    actus = actus_du_jour(limite=8)
+    if actus:
+        titres = &quot;\n&quot;.join(f&quot;- {sujet}&quot; for sujet, _ in actus)
+        contexte += &quot;\n\nActualités lues ce matin :\n&quot; + titres
+
+    # 2. On ajoute les derniers échanges pour qu&#x27;il se souvienne de la conversation
+    messages = [{&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: contexte}]
+    for role, texte in charger_historique(user_id):
+        messages.append({&quot;role&quot;: role, &quot;content&quot;: texte})
+    messages.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: message})
+
+    # 3. On interroge le modèle
+    reponse = ollama.chat(model=MODELE, messages=messages)
+    texte = reponse[&quot;message&quot;][&quot;content&quot;]
+
+    # 4. On garde l&#x27;échange en mémoire
+    sauvegarder_message(user_id, &quot;user&quot;, message)
+    sauvegarder_message(user_id, &quot;assistant&quot;, texte)
+    return texte</code></pre></div>
+<p>The instruction "n'invente aucune expérience vécue" (don't invent any lived experience) is there for a reason: without it, a small model happily claims it "went to a conference". If you want the agent to answer in English, translate the personality text and ask it to reply in English. Test the brain:</p>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">python3 -c &quot;from agent import ask_agent; print(ask_agent(&#x27;Salut, qui es-tu ?&#x27;, &#x27;test&#x27;))&quot;</code></pre></div>
+<p>After 20 to 60 seconds, EndamAgent should introduce itself.</p>
+<h3 id="5-4-actualite-py-the-morning-news-watch">5.4 actualite.py: the morning news watch</h3>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">nano actualite.py</code></pre></div>
+<div class="code"><div class="bar"><span>python</span><button type="button" class="copy">Copy</button></div><pre><code class="language-python"># actualite.py — lit les flux RSS et range les articles dans la mémoire
+import feedparser
+
+from memoire import init_db, sauvegarder_connaissance
+
+FLUX_RSS = [
+    &quot;https://www.numerama.com/feed/&quot;,
+    &quot;https://www.01net.com/feed/&quot;,
+    &quot;https://www.igen.fr/rss/actuall.xml&quot;,
+    &quot;https://korben.info/feed&quot;,
+]
+ARTICLES_PAR_FLUX = 5
+
+
+def mise_a_jour_actu():
+    init_db()
+    total = 0
+    for url in FLUX_RSS:
+        try:
+            flux = feedparser.parse(url)
+            for article in flux.entries[:ARTICLES_PAR_FLUX]:
+                titre = article.get(&quot;title&quot;, &quot;&quot;).strip()
+                if titre:
+                    resume = article.get(&quot;summary&quot;, &quot;&quot;)[:300]
+                    sauvegarder_connaissance(titre, resume, &quot;rss&quot;, article.get(&quot;link&quot;))
+                    total += 1
+        except Exception as erreur:
+            print(f&quot;⚠️ Flux ignoré {url} : {erreur}&quot;)
+    print(f&quot;✅ {total} articles parcourus&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    mise_a_jour_actu()</code></pre></div>
+<p>You can add or remove sites in <code>FLUX_RSS</code>: all you need is the address of their RSS feed. A feed that stops responding is simply skipped. Test:</p>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">python3 actualite.py</code></pre></div>
+<p>You should see <code>✅ 20 articles parcourus</code> (20 articles read), or a number close to it.</p>
+<blockquote class="adapt">
+<p><strong>Your way.</strong> The four feeds in <code>FLUX_RSS</code> are the example's, French tech news. Replace them with the sites you actually read: almost all of them have an RSS feed (often at <code>/feed</code> or <code>/rss</code>), in any field and any language.</p>
+</blockquote>
+<h3 id="5-5-telegram-bot-py-the-link-with-your-phone">5.5 telegram_bot.py: the link with your phone</h3>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">nano telegram_bot.py</code></pre></div>
+<div class="code"><div class="bar"><span>python</span><button type="button" class="copy">Copy</button></div><pre><code class="language-python"># telegram_bot.py — EndamAgent sur Telegram
+import asyncio
+import html
+import logging
+import shutil
+import subprocess
+
+import ollama
+from telegram import LinkPreviewOptions
+from telegram.ext import Application, CommandHandler, MessageHandler, filters
+
+from agent import ask_agent
+from config import TELEGRAM_TOKEN, TELEGRAM_ID
+from memoire import init_db, actus_du_jour
+
+logging.basicConfig(format=&quot;%(asctime)s - %(levelname)s - %(message)s&quot;,
+                    level=logging.INFO)
+
+
+async def start(update, context):
+    await update.message.reply_text(
+        &quot;Salut, je suis EndamAgent 🤖\n\n&quot;
+        &quot;/actu – les actus tech du jour\n&quot;
+        &quot;/status – l&#x27;état du Raspberry Pi\n&quot;
+        &quot;/help – cette aide\n\n&quot;
+        &quot;Ou pose-moi directement une question !&quot;)
+
+
+async def actu(update, context):
+    actus = actus_du_jour(limite=8)
+    if not actus:
+        await update.message.reply_text(&quot;Pas encore d&#x27;actus aujourd&#x27;hui (mise à jour à 8 h).&quot;)
+        return
+    lignes = []
+    for sujet, url in actus:
+        if url:
+            lignes.append(f&#x27;• &lt;a href=&quot;{html.escape(url)}&quot;&gt;{html.escape(sujet)}&lt;/a&gt;&#x27;)
+        else:
+            lignes.append(f&quot;• {html.escape(sujet)}&quot;)
+    await update.message.reply_text(
+        &quot;📰 &lt;b&gt;Actus du jour&lt;/b&gt;\n\n&quot; + &quot;\n&quot;.join(lignes),
+        parse_mode=&quot;HTML&quot;,
+        link_preview_options=LinkPreviewOptions(is_disabled=True))
+
+
+async def status(update, context):
+    with open(&quot;/sys/class/thermal/thermal_zone0/temp&quot;) as f:
+        temperature = int(f.read()) / 1000
+    disque_libre = shutil.disk_usage(&quot;/&quot;).free / 1e9
+    allume_depuis = subprocess.run([&quot;uptime&quot;, &quot;-p&quot;], capture_output=True, text=True).stdout.strip()
+    try:
+        ollama.list()
+        etat_ollama = &quot;✅ en marche&quot;
+    except Exception:
+        etat_ollama = &quot;❌ ne répond pas&quot;
+    await update.message.reply_text(
+        f&quot;🌡️ Température : {temperature:.1f} °C\n&quot;
+        f&quot;💾 Disque libre : {disque_libre:.1f} Go\n&quot;
+        f&quot;⏱️ {allume_depuis}\n&quot;
+        f&quot;🧠 Ollama : {etat_ollama}&quot;)
+
+
+async def repondre(update, context):
+    await context.bot.send_chat_action(chat_id=update.effective_chat.id, action=&quot;typing&quot;)
+    # Le modèle est lent : on le fait tourner à côté pour ne pas bloquer le bot
+    reponse = await asyncio.to_thread(ask_agent, update.message.text, update.effective_user.id)
+    await update.message.reply_text(reponse[:4000])
+
+
+def main():
+    init_db()
+    # Seul TON compte Telegram peut parler à l&#x27;agent
+    proprio = filters.User(user_id=TELEGRAM_ID)
+    app = Application.builder().token(TELEGRAM_TOKEN).build()
+    app.add_handler(CommandHandler([&quot;start&quot;, &quot;help&quot;], start, filters=proprio))
+    app.add_handler(CommandHandler(&quot;actu&quot;, actu, filters=proprio))
+    app.add_handler(CommandHandler(&quot;status&quot;, status, filters=proprio))
+    app.add_handler(MessageHandler(proprio &amp; filters.TEXT &amp; ~filters.COMMAND, repondre))
+    print(&quot;✅ EndamAgent est en ligne&quot;)
+    app.run_polling()
+
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre></div>
+<p>The <code>proprio</code> (owner) filter is an important safety measure: anyone can find your bot on Telegram, but it only answers you.</p>
+<h3 id="5-6-first-real-test">5.6 First real test</h3>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">python3 telegram_bot.py</code></pre></div>
+<p>When <code>✅ EndamAgent est en ligne</code> (EndamAgent is online) appears, open your bot on Telegram and try, in order: <code>/start</code>, <code>/actu</code>, <code>/status</code>, then a free question such as "What's new in tech today?".</p>
+<p>If everything answers, well done: your agent works. Stop it with <strong>Ctrl+C</strong>. For now it only runs while the terminal is open; step 7 will make it permanent.</p>
+<h2 id="step-6-the-morning-briefing-and-the-sunday-summary" class=step>Step 6: the morning briefing and the Sunday summary</h2>
+<p>Goal: two scripts that write to you without you asking. The briefing (weather + news with links) arrives every morning, the summary every Sunday. Time: 15 minutes.</p>
+<p>The briefing lists the headlines instead of having the AI summarise them. That choice came from testing: on a Pi, the model's summaries were slow and sometimes inaccurate, and a list of clickable links turned out to be more useful.</p>
+<h3 id="6-1-resume-quotidien-py-the-briefing">6.1 resume_quotidien.py: the briefing</h3>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">nano resume_quotidien.py</code></pre></div>
+<div class="code"><div class="bar"><span>python</span><button type="button" class="copy">Copy</button></div><pre><code class="language-python"># resume_quotidien.py — le briefing du matin envoyé sur Telegram
+import asyncio
+import html
+
+import requests
+from telegram import Bot, LinkPreviewOptions
+
+from config import TELEGRAM_TOKEN, TELEGRAM_ID, VILLE, LATITUDE, LONGITUDE
+from memoire import actus_du_jour
+
+# Codes météo d&#x27;Open-Meteo traduits en clair
+METEO = {
+    0: &quot;☀️ ciel dégagé&quot;, 1: &quot;🌤️ plutôt ensoleillé&quot;, 2: &quot;⛅ quelques nuages&quot;,
+    3: &quot;☁️ couvert&quot;, 45: &quot;🌫️ brouillard&quot;, 48: &quot;🌫️ brouillard givrant&quot;,
+    51: &quot;🌦️ bruine&quot;, 53: &quot;🌦️ bruine&quot;, 55: &quot;🌦️ bruine dense&quot;,
+    61: &quot;🌧️ pluie faible&quot;, 63: &quot;🌧️ pluie&quot;, 65: &quot;🌧️ forte pluie&quot;,
+    71: &quot;🌨️ neige faible&quot;, 73: &quot;🌨️ neige&quot;, 75: &quot;❄️ forte neige&quot;,
+    80: &quot;🌦️ averses&quot;, 81: &quot;🌧️ averses&quot;, 82: &quot;⛈️ fortes averses&quot;,
+    95: &quot;⛈️ orage&quot;,
+}
+
+
+def get_meteo():
+    &quot;&quot;&quot;Météo du jour via Open-Meteo (gratuit, sans inscription).&quot;&quot;&quot;
+    try:
+        r = requests.get(&quot;https://api.open-meteo.com/v1/forecast&quot;, params={
+            &quot;latitude&quot;: LATITUDE,
+            &quot;longitude&quot;: LONGITUDE,
+            &quot;daily&quot;: &quot;weather_code,temperature_2m_min,temperature_2m_max,&quot;
+                     &quot;precipitation_probability_max&quot;,
+            &quot;timezone&quot;: &quot;Europe/Paris&quot;,
+            &quot;forecast_days&quot;: 1,
+        }, timeout=10)
+        jour = r.json()[&quot;daily&quot;]
+        ciel = METEO.get(jour[&quot;weather_code&quot;][0], &quot;🌡️&quot;)
+        return (f&quot;{ciel}, de {jour[&#x27;temperature_2m_min&#x27;][0]:.0f} &quot;
+                f&quot;à {jour[&#x27;temperature_2m_max&#x27;][0]:.0f} °C, &quot;
+                f&quot;pluie {jour[&#x27;precipitation_probability_max&#x27;][0]} %&quot;)
+    except Exception:
+        return &quot;météo indisponible&quot;
+
+
+async def envoyer_resume():
+    lignes = [
+        &quot;&lt;b&gt;☀️ Bonjour !&lt;/b&gt;&quot;,
+        &quot;&quot;,
+        f&quot;&lt;b&gt;Météo à {html.escape(VILLE)}&lt;/b&gt; : {get_meteo()}&quot;,
+        &quot;&quot;,
+        &quot;&lt;b&gt;📰 Actus du jour&lt;/b&gt;&quot;,
+    ]
+    actus = actus_du_jour(limite=8)
+    if not actus:
+        lignes.append(&quot;Aucune actu aujourd&#x27;hui.&quot;)
+    for sujet, url in actus:
+        if url:
+            lignes.append(f&#x27;• &lt;a href=&quot;{html.escape(url)}&quot;&gt;{html.escape(sujet)}&lt;/a&gt;&#x27;)
+        else:
+            lignes.append(f&quot;• {html.escape(sujet)}&quot;)
+
+    async with Bot(TELEGRAM_TOKEN) as bot:
+        await bot.send_message(
+            chat_id=TELEGRAM_ID,
+            text=&quot;\n&quot;.join(lignes),
+            parse_mode=&quot;HTML&quot;,
+            link_preview_options=LinkPreviewOptions(is_disabled=True))
+    print(&quot;✅ Briefing envoyé&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    asyncio.run(envoyer_resume())</code></pre></div>
+<p>Test it (the news must have been fetched first, with <code>python3 actualite.py</code>):</p>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">python3 resume_quotidien.py</code></pre></div>
+<p>You should receive a Telegram message with the weather in your town and up to 8 clickable headlines.</p>
+<h3 id="6-2-bilan-hebdo-py-the-sunday-summary">6.2 bilan_hebdo.py: the Sunday summary</h3>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">nano bilan_hebdo.py</code></pre></div>
+<div class="code"><div class="bar"><span>python</span><button type="button" class="copy">Copy</button></div><pre><code class="language-python"># bilan_hebdo.py — récapitulatif de la semaine, envoyé le dimanche
+import asyncio
+from datetime import date, timedelta
+
+from telegram import Bot
+
+from config import TELEGRAM_TOKEN, TELEGRAM_ID
+from memoire import connexion
+
+
+async def envoyer_bilan():
+    with connexion() as conn:
+        nb_articles = conn.execute(
+            &quot;SELECT COUNT(*) FROM connaissances &quot;
+            &quot;WHERE timestamp &gt;= datetime(&#x27;now&#x27;, &#x27;-7 days&#x27;)&quot;).fetchone()[0]
+        nb_questions = conn.execute(
+            &quot;SELECT COUNT(*) FROM conversations WHERE role = &#x27;user&#x27; &quot;
+            &quot;AND timestamp &gt;= datetime(&#x27;now&#x27;, &#x27;-7 days&#x27;)&quot;).fetchone()[0]
+        derniers = conn.execute(
+            &quot;SELECT sujet FROM connaissances &quot;
+            &quot;WHERE timestamp &gt;= datetime(&#x27;now&#x27;, &#x27;-7 days&#x27;) &quot;
+            &quot;ORDER BY id DESC LIMIT 5&quot;).fetchall()
+        # Ménage : on oublie les articles de plus de 30 jours
+        conn.execute(&quot;DELETE FROM connaissances WHERE timestamp &lt; datetime(&#x27;now&#x27;, &#x27;-30 days&#x27;)&quot;)
+
+    debut = (date.today() - timedelta(days=7)).strftime(&quot;%d/%m&quot;)
+    fin = date.today().strftime(&quot;%d/%m/%Y&quot;)
+    sujets = &quot;\n&quot;.join(f&quot;• {s[0][:90]}&quot; for s in derniers) or &quot;Rien cette semaine.&quot;
+
+    message = (f&quot;📊 Bilan de la semaine ({debut} → {fin})\n\n&quot;
+               f&quot;Articles lus : {nb_articles}\n&quot;
+               f&quot;Questions posées : {nb_questions}\n\n&quot;
+               f&quot;Derniers sujets :\n{sujets}&quot;)
+    async with Bot(TELEGRAM_TOKEN) as bot:
+        await bot.send_message(chat_id=TELEGRAM_ID, text=message)
+    print(&quot;✅ Bilan envoyé&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    asyncio.run(envoyer_bilan())</code></pre></div>
+<p>The summary also cleans up: articles older than 30 days are deleted, so the database doesn't grow forever. Test:</p>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">python3 bilan_hebdo.py</code></pre></div>
+<h2 id="step-7-make-the-agent-autonomous" class=step>Step 7: make the agent autonomous</h2>
+<p>Goal: a bot that runs permanently and restarts on its own, and tasks that start every morning. After this step, you can close your computer. Time: 15 minutes.</p>
+<h3 id="7-1-the-bot-as-a-permanent-service-systemd">7.1 The bot as a permanent service (systemd)</h3>
+<p>Create the service file:</p>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">sudo nano /etc/systemd/system/telegram-agent.service</code></pre></div>
+<p>Paste this content, replacing the 3 occurrences of <code>endam</code> with your username:</p>
+<div class="code"><div class="bar"><span>ini</span><button type="button" class="copy">Copy</button></div><pre><code class="language-ini">[Unit]
+Description=EndamAgent - agent IA sur Telegram
+After=network-online.target ollama.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=endam
+WorkingDirectory=/home/endam/agent-ia
+ExecStart=/home/endam/agent-ia/venv/bin/python3 telegram_bot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target</code></pre></div>
+<p>This file tells the Pi: "start the bot after the network and Ollama, and if it stops, restart it after 10 seconds". Enable it:</p>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">sudo systemctl daemon-reload
+sudo systemctl enable telegram-agent
+sudo systemctl start telegram-agent
+sudo systemctl status telegram-agent</code></pre></div>
+<p>In order: reload the list of services, enable it at boot, start it now, show its status. You should see <code>Active: active (running)</code> in green. Press <strong>q</strong> to exit the display.</p>
+<h3 id="7-2-scheduled-tasks-crontab">7.2 Scheduled tasks (crontab)</h3>
+<p>First check that the Pi is on your local time:</p>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">timedatectl</code></pre></div>
+<p>The <code>Time zone</code> line should show your time zone (<code>Europe/Paris</code> in the example). Otherwise: <code>sudo timedatectl set-timezone Europe/Paris</code>, replacing it with your own zone.</p>
+<p>Then open the Pi's schedule:</p>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">crontab -e</code></pre></div>
+<p>The first time, it asks you to choose an editor: type <code>1</code> for nano. Go to the very bottom of the file and add these 3 lines (one task per line, nothing to split):</p>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">0 8 * * * cd /home/endam/agent-ia &amp;&amp; venv/bin/python3 actualite.py &gt;&gt; actualite.log 2&gt;&amp;1
+20 8 * * * cd /home/endam/agent-ia &amp;&amp; venv/bin/python3 resume_quotidien.py &gt;&gt; resume.log 2&gt;&amp;1
+0 9 * * 0 cd /home/endam/agent-ia &amp;&amp; venv/bin/python3 bilan_hebdo.py &gt;&gt; bilan.log 2&gt;&amp;1</code></pre></div>
+<p>Save (Ctrl+X, Y, Enter), then check with <code>crontab -l</code>.</p>
+<p>The first 5 fields of each line say when to run the task: minute, hour, day of month, month, day of week (<code>*</code> = every, <code>0</code> = Sunday). The ending <code>&gt;&gt; file.log 2&gt;&amp;1</code> keeps a record of each run, very useful when something goes wrong.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>When</th>
+<th>Script</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every day, 8:00 am</td>
+<td><code>actualite.py</code></td>
+<td>RSS feeds read, articles stored in memory</td>
+</tr>
+<tr>
+<td>Every day, 8:20 am</td>
+<td><code>resume_quotidien.py</code></td>
+<td>Weather + news briefing sent on Telegram</td>
+</tr>
+<tr>
+<td>Sunday, 9:00 am</td>
+<td><code>bilan_hebdo.py</code></td>
+<td>Weekly summary + database clean-up</td>
+</tr>
+<tr>
+<td>Permanently</td>
+<td><code>telegram_bot.py</code> (systemd)</td>
+<td>Answers your messages and commands</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="adapt">
+<p><strong>Your way.</strong> The times (8:00, 8:20, Sunday 9:00) are the example's: change the first two numbers of each line to fit your own rhythm. If you already know systemd, its "timers" are an alternative to the crontab.</p>
+</blockquote>
+<h3 id="7-3-the-final-test">7.3 The final test</h3>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">sudo reboot</code></pre></div>
+<p>Wait 2 minutes, without reconnecting, then send <code>/status</code> to your bot. If it answers, EndamAgent is autonomous: it will survive power cuts and write to you tomorrow morning at 8:20.</p>
+<h2 id="using-endamagent-day-to-day">Using EndamAgent day to day</h2>
+<p>Everything happens in your Telegram conversation with the bot.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/start</code> or <code>/help</code></td>
+<td>Shows the list of commands</td>
+</tr>
+<tr>
+<td><code>/actu</code></td>
+<td>The day's latest 8 tech articles, with links</td>
+</tr>
+<tr>
+<td><code>/status</code></td>
+<td>Pi temperature, free disk space, uptime, Ollama status</td>
+</tr>
+<tr>
+<td>Free message</td>
+<td>EndamAgent answers with the AI, taking into account the morning's news and your recent exchanges</td>
+</tr>
+</tbody>
+</table></div>
+<p>To make the commands appear in Telegram's menu when you type <code>/</code>, send <code>/setcommands</code> to @BotFather, choose your bot, then paste:</p>
+<div class="code"><div class="bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre><code class="language-text">actu - Les actus tech du jour
+status - L&#x27;état du Raspberry Pi
+help - L&#x27;aide</code></pre></div>
+<h3 id="maintenance-commands-on-the-pi">Maintenance commands on the Pi</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>To…</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Check whether the bot is running</td>
+<td><code>sudo systemctl status telegram-agent</code></td>
+</tr>
+<tr>
+<td>Restart the bot (after changing the code)</td>
+<td><code>sudo systemctl restart telegram-agent</code></td>
+</tr>
+<tr>
+<td>Follow the bot's messages live</td>
+<td><code>sudo journalctl -u telegram-agent -f</code></td>
+</tr>
+<tr>
+<td>Check whether Ollama is running</td>
+<td><code>sudo systemctl status ollama</code></td>
+</tr>
+<tr>
+<td>Review the scheduled tasks</td>
+<td><code>crontab -l</code></td>
+</tr>
+<tr>
+<td>Read the briefing log</td>
+<td><code>tail -n 30 ~/agent-ia/resume.log</code></td>
+</tr>
+<tr>
+<td>See memory and temperature</td>
+<td><code>free -h</code> then <code>vcgencmd measure_temp</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>After each change to a <code>.py</code> file, restart the bot with the command above, otherwise it keeps running the old code.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p>All these problems came up while building EndamAgent. First reflex in every case: read the log with <code>sudo journalctl -u telegram-agent -n 50</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ssh: Could not resolve hostname raspberrypi.local</code></td>
+<td>Your computer can't find the Pi by its name</td>
+<td>Use its IP address (<code>ssh endam@192.168.1.42</code>), shown in your router's interface</td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError: No module named 'telegram'</code></td>
+<td>The virtual environment is not activated</td>
+<td><code>cd ~/agent-ia &amp;&amp; source venv/bin/activate</code>, then run again</td>
+</tr>
+<tr>
+<td><code>IndentationError</code></td>
+<td>The code's spaces were changed when pasting</td>
+<td>Delete the file (<code>rm name.py</code>) and paste the code again in one block</td>
+</tr>
+<tr>
+<td>The bot doesn't answer at all</td>
+<td>Wrong token, wrong ID, or service stopped</td>
+<td>Check <code>config.py</code> (the ID without quotes), then <code>sudo systemctl restart telegram-agent</code></td>
+</tr>
+<tr>
+<td><code>telegram.error.Conflict</code> in the log</td>
+<td>The bot is running twice (service + terminal)</td>
+<td>Stop the script started by hand (Ctrl+C): the service is enough</td>
+</tr>
+<tr>
+<td>Very slow answers or "timed out"</td>
+<td>Ollama is short of memory or the Pi is overheating</td>
+<td><code>free -h</code> (about 3 GB free needed), <code>vcgencmd measure_temp</code> (above 80 °C, improve cooling), then <code>sudo systemctl restart ollama</code></td>
+</tr>
+<tr>
+<td>No briefing in the morning</td>
+<td>Cron didn't run or the script crashed</td>
+<td><code>crontab -l</code>, then <code>tail -n 30 ~/agent-ia/resume.log</code> to read the error</td>
+</tr>
+<tr>
+<td>Briefing received but "Aucune actu" (no news)</td>
+<td><code>actualite.py</code> fetched nothing</td>
+<td><code>tail ~/agent-ia/actualite.log</code>; a feed may have changed address, replace it</td>
+</tr>
+<tr>
+<td>The briefing arrives at the wrong time</td>
+<td>Wrong time zone on the Pi</td>
+<td><code>sudo timedatectl set-timezone</code> followed by your zone</td>
+</tr>
+<tr>
+<td>The AI makes things up ("I attended…")</td>
+<td>Small models hallucinate easily</td>
+<td>Strengthen <code>PERSONNALITE</code> in <code>agent.py</code>, then restart the bot</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Lessons learned while building EndamAgent</strong></p>
+<ul>
+<li><strong>Test each script by hand before automating it.</strong> An error is ten times easier to read in the terminal than in a log file.</li>
+<li><strong>Prevent duplicates at the source.</strong> Early versions saved the same article several times (over 240 rows for 71 real articles). The <code>sujet UNIQUE</code> column fixes it for good.</li>
+<li><strong>Prefer RSS to automated web searches.</strong> DuckDuckGo search kept getting blocked and the library changed its name along the way; RSS feeds are stable.</li>
+<li><strong>Don't have the model summarise the news.</strong> On a Pi it was slow and inaccurate; the list of links is more reliable.</li>
+</ul>
+<h2 id="security-and-good-practice">Security and good practice</h2>
+<p>The golden rule: <code>config.py</code> holds your token, it never leaves the Pi. The rest of the code can be shared freely.</p>
+<ul>
+<li><strong>If you publish the code on GitHub</strong>, first create a <code>.gitignore</code> file containing these lines, so that secrets and the database never go online:</li>
+</ul>
+<div class="code"><div class="bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre><code class="language-text">config.py
+memoire.db
+*.log
+venv/</code></pre></div>
+<ul>
+<li><strong>If a token has leaked</strong> (screenshot, pasted into a conversation, public repository), revoke it at once: <code>/revoke</code> with @BotFather, then put the new one in <code>config.py</code> and restart the bot. Same for any other API key.</li>
+<li><strong>Keep the <code>proprio</code> filter</strong> in <code>telegram_bot.py</code>: without it, anyone who finds your bot could use your AI and read its answers.</li>
+<li><strong>Change the Pi's password</strong> if it is weak (<code>passwd</code>), and never forward the SSH port (22) on your router to the outside world.</li>
+<li><strong>Make a backup</strong> from time to time, from your computer: <code>scp -r endam@raspberrypi.local:~/agent-ia ./backup-endamagent</code>.</li>
+<li><strong>Privacy</strong>: your questions and the AI's answers stay on the Pi. Only the RSS reading, the weather and the Telegram messages (which go through Telegram's servers) leave it.</li>
+</ul>
+<h2 id="going-further">Going further</h2>
+<p>The briefing is designed to grow: each new idea becomes a function that returns one line of text, added to the <code>lignes</code> list in <code>resume_quotidien.py</code>, like <code>get_meteo()</code>.</p>
+<ul>
+<li><strong>Add sections to the briefing</strong>: today's matches, your website's visit stats, calendar reminders, next bus or train times.</li>
+<li><strong>Follow your own topics</strong>: add the feeds of sites in your field to <code>FLUX_RSS</code> (almost every blog has one, often at <code>/feed</code>).</li>
+<li><strong>Add a command</strong>: copy the <code>status</code> model, change its name, and register it in <code>main()</code> with a new <code>CommandHandler</code>.</li>
+<li><strong>Try another model</strong>: <code>ollama pull qwen2.5:3b</code> then change <code>MODELE</code> in <code>config.py</code>. Stick to models of 3 billion parameters or fewer to keep answers fast.</li>
+<li><strong>Give the agent a body</strong>: a touchscreen or a second Raspberry Pi can act as a physical terminal showing EndamAgent's status and alerts.</li>
+</ul>
+    <div class="end">
+      <h2>Is your agent running?</h2>
+      <p>Well done, EndamAgent is autonomous. What next: <a href="course-briefing-modules.html">add modules to the briefing</a>, <a href="procedure-tokens.html">protect your keys</a> and <a href="course-status-screen.html">give it a status screen</a>.</p>
+      <a class="btn" href="index.html">See the other courses <span>→</span></a>
+    </div>
+    <div class="support"><div><h3>Support the lab</h3><p>The courses are free. If a tutorial helped you, a small donation on Ko-fi helps buy hardware to test and make new tutorials.</p></div><a class="btn" href="https://ko-fi.com/endam_digital"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M7 2v3M11 2v3M15 2v3"/></svg>Donate on Ko-fi</a></div>
+  </article>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Endam Digital · Courses, a lab project</span>
+    <span><a href="https://endam-digital.com/">The lab</a> · <a href="index.html">Courses</a> · <a href="https://endam-digital.com/soutenir/">Support</a> · <a href="https://endam-digital.com/mentions-legales/">Legal notice</a></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script>
+{
+  const KEY = "endamagent-etapes-en";
+  let fait = {};
+  try { fait = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { fait = {}; }
+  const steps = [...document.querySelectorAll("article h2.step")];
+  const total = steps.length;
+  const links = [...document.querySelectorAll(".toc a, #toc-m a")];
+
+  const maj = () => {
+    const n = steps.filter(h => fait[h.id]).length;
+    document.getElementById("meter").style.width = (total ? n / total * 100 : 0) + "%";
+    document.getElementById("count").textContent = n + " of " + total + " steps done";
+    document.getElementById("count-m").textContent = n + "/" + total;
+    links.forEach(a => a.classList.toggle("done", !!fait[a.getAttribute("href").slice(1)]));
+  };
+
+  steps.forEach(h => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "done-btn";
+    const set = () => { b.setAttribute("aria-pressed", String(!!fait[h.id])); b.textContent = fait[h.id] ? "✓ Done" : "Mark as done"; };
+    set();
+    b.addEventListener("click", () => {
+      fait[h.id] = !fait[h.id];
+      try { localStorage.setItem(KEY, JSON.stringify(fait)); } catch (e) {}
+      set(); maj();
+    });
+    h.appendChild(b);
+  });
+  maj();
+
+  document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", async () => {
+    const txt = btn.closest(".code").querySelector("code").textContent;
+    try { await navigator.clipboard.writeText(txt); btn.textContent = "Copied ✓"; btn.classList.add("ok"); }
+    catch (e) { btn.textContent = "Select and copy"; }
+    setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("ok"); }, 1800);
+  }));
+
+  const heads = [...document.querySelectorAll("article h2[id]")];
+  const tocLinks = [...document.querySelectorAll(".toc a")];
+  const prog = document.getElementById("prog");
+  const onScroll = () => {
+    const h = document.documentElement;
+    prog.style.width = Math.min(100, h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + "%";
+    let cur = heads[0];
+    for (const x of heads) { if (x.getBoundingClientRect().top < 120) cur = x; }
+    tocLinks.forEach(a => a.classList.toggle("on", cur && a.getAttribute("href") === "#" + cur.id));
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  document.querySelectorAll("#toc-m a").forEach(a => a.addEventListener("click", () => a.closest("details").open = false));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e3120b">
+<title>Flipper Zero: myths and reality</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<style>
+/* VOICE celle du labo : tutoiement, pas à pas, rassurant pour un débutant
+   IDEA un carnet d'atelier du labo Endam Digital : sommaire collé à gauche, étapes à cocher, code prêt à copier
+   PICTURE le Raspberry Pi 5 reliée au téléphone en tête, puis le schéma des 6 briques au moment d'expliquer
+   COLOUR première version : blanc, encre, rouge #e3120b, ardoise #2e6f8e, vert pour "fait"
+   TYPE Source Serif 4 titres + Inter texte + JetBrains Mono pour le code
+   LAYOUT laptop : sommaire sticky à gauche, article 760px ; téléphone : sommaire replié en haut, article seul */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--bg2:light-dark(#e3ecf0,#1a2a32);--card:light-dark(#e3ecf0,#1a2a32);--line:light-dark(#c9d6dc,#2c3f49);--text:light-dark(#121212,#eef3f5);--muted:light-dark(#4a5560,#a9b7bf);--dim:light-dark(#66727c,#7f8f98);--cyan:light-dark(#2e6f8e,#6fb3d2);--blue:light-dark(#24577a,#8cc4e0);--violet:light-dark(#e3120b,#ff5a4f);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#1d4b61);--green:light-dark(#1e8a52,#5ee6a0);--amber:light-dark(#9a5b00,#ffc46b);--grad:var(--red);--r:6px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--cyan)}
+svg{max-width:100%}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:700;margin:0;text-wrap:balance}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:20}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid color-mix(in srgb,var(--text) 5%,transparent)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;min-height:62px;flex-wrap:wrap}
+.brand{font-family:"Source Serif 4",Georgia,serif;font-weight:700;letter-spacing:.14em;font-size:15px;white-space:nowrap;color:var(--text);text-decoration:none}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.logo{width:46px;height:auto;display:block}
+.brand span{color:var(--red)}
+.brand small{letter-spacing:.04em;font-size:14px;color:var(--muted);font-weight:500;margin-left:8px;padding-left:10px;border-left:1px solid var(--line)}
+nav ul{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0;padding:0;font-size:14px}
+nav ul a{color:var(--muted);text-decoration:none;display:inline-block;padding:8px 0}
+nav ul a:hover{color:var(--text)}
+nav .back{color:var(--cyan);padding:6px 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--cyan) 30%,transparent);background:color-mix(in srgb,var(--cyan) 7%,transparent)}
+.hero{border-top:6px solid var(--red);padding-top:44px;padding-bottom:24px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);border:1px solid color-mix(in srgb,var(--cyan) 25%,transparent);border-radius:99px;padding:6px 14px;margin-bottom:20px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:none}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.08;letter-spacing:-.02em;max-width:900px;margin:0 auto}
+.hero h1 em{font-style:normal;color:var(--red)}
+.lead{color:var(--muted);font-size:17px;max-width:660px;margin:16px auto 0}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.chips span{font-size:13px;color:var(--muted);background:color-mix(in srgb,var(--text) 4%,transparent);border:1px solid var(--line);border-radius:8px;padding:4px 10px;white-space:nowrap}
+.scene{margin:26px 0 0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg2)}
+.scene svg{display:block;width:100%;height:auto}
+.scene p{padding:12px 22px 16px;color:#e6f0f4;background:#1d4b61;font-size:14px;margin:0}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;padding-top:36px;padding-bottom:60px}
+.toc{position:sticky;top:80px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-right:6px}
+.toc h2{font-size:15px;color:var(--muted);margin-bottom:10px}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.meter i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.toc .count{font-size:13px;color:var(--dim);margin-bottom:14px}
+.toc a{display:flex;gap:8px;align-items:baseline;font-size:14px;line-height:1.35;color:var(--muted);text-decoration:none;padding:7px 10px;border-left:2px solid var(--line)}
+.toc a:hover{color:var(--text)}
+.toc a.on{color:var(--text);border-left-color:var(--cyan);background:color-mix(in srgb,var(--cyan) 6%,transparent)}
+.toc a.done::after{content:"✓";color:var(--green);margin-left:auto;font-weight:700}
+details.toc-m{display:none}
+article{max-width:780px}
+article h2{font-size:clamp(24px,3vw,30px);line-height:1.2;margin:56px 0 14px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+article h2:first-child{margin-top:0;border-top:0;padding-top:0}
+article h2.step{background:linear-gradient(90deg,color-mix(in srgb,var(--blue) 12%,transparent),transparent 70%);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+article h3{font-size:20px;margin:34px 0 10px;color:var(--text)}
+article p{margin:0 0 14px;color:var(--muted)}
+article li{margin:4px 0;color:var(--muted)}
+article li p{margin:0 0 6px}
+article ul,article ol{padding-left:1.4em;margin:0 0 16px}
+article strong{color:var(--text)}
+article :not(pre)>code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em;color:var(--cyan);background:color-mix(in srgb,var(--cyan) 8%,transparent);border:1px solid color-mix(in srgb,var(--cyan) 15%,transparent);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+.notice{display:block;margin:0 0 28px;padding:14px 16px;border-radius:var(--r);border:1px solid var(--line);border-left:5px solid var(--cyan);background:var(--card);color:var(--muted);font-size:15px}
+.notice strong{color:var(--text)}
+blockquote.adapt{margin:4px 0 22px;padding:14px 18px;border-radius:var(--r);border:1px dashed color-mix(in srgb,var(--cyan) 55%,var(--line));background:color-mix(in srgb,var(--cyan) 6%,transparent)}
+blockquote.adapt p,blockquote.adapt li{color:var(--muted);font-size:15px}
+blockquote.adapt p:first-child strong{color:var(--cyan)}
+blockquote.adapt :last-child{margin-bottom:0}
+blockquote.adapt ul{margin:6px 0 0}
+.flag{width:22px;height:auto;display:block;border-radius:2px;box-shadow:0 0 0 1px var(--line)}
+nav .lang{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--text)}
+nav .kofi{display:inline-flex;align-items:center;gap:6px;color:#fff;background:var(--red);padding:6px 12px;border-radius:99px;font-weight:600}
+nav .kofi svg,.support .btn svg{width:16px;height:16px}
+nav .kofi:hover{filter:brightness(1.08);color:#fff}
+.support{margin-top:22px;padding:22px;border-radius:var(--r);border:1px solid var(--line);border-left:5px solid var(--red);background:var(--card);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;text-align:left}
+.support h3{margin:0 0 4px;font-size:20px}
+.support p{margin:0;color:var(--muted);max-width:60ch}
+.support .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.tip{border:1px solid color-mix(in srgb,var(--red) 35%,transparent);background:color-mix(in srgb,var(--red) 8%,transparent);border-radius:14px;padding:14px 16px}
+.done-btn{margin-left:auto;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--text) 4%,transparent);color:var(--muted);font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.done-btn[aria-pressed=true]{color:#fff;background:var(--green);border-color:var(--green)}
+.code{margin:0 0 18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0d1117}
+.code .bar{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 14px;background:#151b26;border-bottom:1px solid var(--line);font-size:12px;color:var(--dim);text-transform:lowercase}
+.copy{min-height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 13px Inter,sans-serif;cursor:pointer}
+.copy:hover{color:var(--text)}
+.copy.ok{color:var(--green);border-color:var(--green)}
+.code pre{margin:0!important;padding:14px 16px!important;background:#0d1117!important;overflow-x:auto;font:13.5px/1.6 "JetBrains Mono",ui-monospace,monospace!important;max-height:620px}
+.code pre code{font:inherit!important;text-shadow:none!important}
+.scroll{overflow-x:auto;margin:0 0 18px;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
+th{background:var(--card);color:var(--text);font-weight:600}
+tr:last-child td{border-bottom:0}
+.arch{margin:4px 0 22px;padding:18px;border:1px solid var(--line);border-radius:var(--r);background:radial-gradient(400px 200px at 100% 0%,color-mix(in srgb,var(--red) 14%,transparent),transparent 70%),var(--card)}
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.node{position:relative;padding:12px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--text) 3%,transparent);font-size:13.5px;color:var(--muted)}
+.node b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:15px;color:var(--text)}
+.node code{color:var(--cyan);font-size:12.5px}
+.node svg{width:26px;height:26px;margin-bottom:6px;color:var(--a,var(--cyan))}
+.lanes .node:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translate(50%,-50%);color:var(--blue);font-weight:700;z-index:1}
+.below{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.below .node{border-style:dashed}
+.arch figcaption{font-size:13px;color:var(--dim);margin-top:10px}
+.end{margin-top:40px;padding:26px;border-radius:var(--r);border:1px solid var(--line);background:radial-gradient(500px 240px at 0% 0%,color-mix(in srgb,var(--cyan) 12%,transparent),transparent 70%),var(--card);text-align:center}
+.end h2{border:0;margin:0 0 8px;padding:0;display:block;font-size:26px}
+.end p{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:14px;font-weight:600;text-decoration:none;background:var(--red);color:#fff;margin-top:8px}
+footer{padding:36px 0 46px;background:var(--text);color:var(--bg);font-size:13px;border-top:1px solid color-mix(in srgb,var(--text) 5%,transparent)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--bg);text-decoration:none}
+footer a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.pulse{animation:pulse 2.4s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.7)}}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr);gap:0;padding-top:20px}.toc{display:none}details.toc-m{display:block;margin-bottom:24px;border:1px solid var(--line);border-radius:14px;background:var(--card)}details.toc-m summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px}details.toc-m nav{position:static;backdrop-filter:none;background:none;border:0;padding:0 8px 10px}details.toc-m a{display:block;padding:8px 10px;color:var(--muted);text-decoration:none;font-size:14.5px}details.toc-m a.done::after{content:" ✓";color:var(--green)}}
+@media(max-width:700px){.lanes{grid-template-columns:repeat(2,minmax(0,1fr))}.lanes .node:nth-child(2)::after{display:none}.brand small{display:none}}
+@media(max-width:460px){.lanes,.below{grid-template-columns:minmax(0,1fr)}.lanes .node:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-12px;transform:translate(50%,50%);display:block}article h2.step{padding:14px}.done-btn{margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none}.meter i{transition:none}}
+#edu{border-left-color:var(--red)}
+.rangefig{margin:10px 0 26px}.rangefig svg{width:100%;height:auto;display:block;border-radius:18px}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:image" content="https://labo.endam-digital.com/og-image.png"><link rel="canonical" href="https://labo.endam-digital.com/en/course-flipper-zero.html">
+</head>
+<body>
+<div id="prog"></div>
+<nav>
+  <div class="wrap">
+    <a href="index.html" class="brand"><img class="logo" src="data:image/webp;base64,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" alt="Logo Endam Digital" width="46" height="33">ENDAM <span>DIGITAL</span><small>Courses</small></a>
+    <ul>
+      <li><a href="#the-myths-what-it-can-t-do">Myths</a></li>
+      <li><a href="#the-ground-rules-education-your-hardware-the-law">Ground rules</a></li>
+      <li><a class="lang" href="../cours-flipper-zero.html" hreflang="fr" lang="fr" title="Lire en français"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><path d="M0 0h1v2H0z" fill="#002395"/><path d="M1 0h1v2H1z" fill="#fff"/><path d="M2 0h1v2H2z" fill="#ED2939"/></svg><span>FR</span></a></li>
+      <li><a class="kofi" href="https://ko-fi.com/endam_digital"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M7 2v3M11 2v3M15 2v3"/></svg>Support</a></li>
+      <li><a class="back" href="index.html">← All courses</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow"><i></i> Course · Beginner</div>
+  <h1>Flipper Zero: <em>myths and reality</em></h1>
+  <p class="lead">Does it open cars and clone bank cards? No. We take apart the social media legends, then discover what it can really do, on your own hardware and for educational purposes.</p>
+  <div class="chips"><span>7 steps</span><span>About 1 hour</span><span>Flipper Zero</span><span>Official firmware</span><span>Educational only</span></div>
+  <div class="scene">
+    <svg viewBox="0 0 1000 380" role="img" aria-label="A Flipper Zero between social media myths and what it really does"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a82a5"/><stop offset=".55" stop-color="#2e6f8e"/><stop offset="1" stop-color="#1d4b61"/></linearGradient>
+<linearGradient id="pcb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23503b"/><stop offset="1" stop-color="#143122"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f6f8"/><stop offset="1" stop-color="#a3afb7"/></linearGradient>
+<linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f9fb"/><stop offset="1" stop-color="#dfe8ee"/></linearGradient>
+<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#ffffff" opacity=".12"/></pattern>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="1000" height="380" fill="url(#sky)"/><rect width="1000" height="380" fill="url(#dots)"/>
+<circle cx="260" cy="190" r="170" fill="#ffffff" opacity=".10" filter="url(#glow)"/>
+<circle cx="820" cy="170" r="150" fill="#e3120b" opacity=".16" filter="url(#glow)"/>
+<rect y="330" width="1000" height="50" fill="#0b0e14" opacity=".22"/><text x="40" y="96" font-family="Inter,sans-serif" font-weight="800" font-size="15" letter-spacing="2" fill="#ffd2cf">✗ MYTHS</text><text x="690" y="96" font-family="Inter,sans-serif" font-weight="800" font-size="15" letter-spacing="2" fill="#c9f2da">✓ REALITY</text><g transform="translate(30 110)"><rect width="270" height="44" rx="22" fill="#fff" opacity=".94"/><g transform="translate(24 22)"><circle r="14" fill="#e3120b"/><path d="M-5-5l10 10M5-5l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><text x="50" y="27" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#5a6870" text-decoration="line-through">Open any car</text></g><g transform="translate(30 172)"><rect width="270" height="44" rx="22" fill="#fff" opacity=".94"/><g transform="translate(24 22)"><circle r="14" fill="#e3120b"/><path d="M-5-5l10 10M5-5l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><text x="50" y="27" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#5a6870" text-decoration="line-through">Clone a bank card</text></g><g transform="translate(30 234)"><rect width="270" height="44" rx="22" fill="#fff" opacity=".94"/><g transform="translate(24 22)"><circle r="14" fill="#e3120b"/><path d="M-5-5l10 10M5-5l-10 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g><text x="50" y="27" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#5a6870" text-decoration="line-through">Hack the neighbour's Wi-Fi</text></g><g transform="translate(690 110)"><rect width="270" height="44" rx="22" fill="#fff" opacity=".94"/><g transform="translate(24 22)"><circle r="14" fill="#1e8f55"/><path d="M-6 0l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="50" y="27" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#1d2a30">Universal TV remote</text></g><g transform="translate(690 172)"><rect width="270" height="44" rx="22" fill="#fff" opacity=".94"/><g transform="translate(24 22)"><circle r="14" fill="#1e8f55"/><path d="M-6 0l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="50" y="27" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#1d2a30">Read your own badges</text></g><g transform="translate(690 234)"><rect width="270" height="44" rx="22" fill="#fff" opacity=".94"/><g transform="translate(24 22)"><circle r="14" fill="#1e8f55"/><path d="M-6 0l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><text x="50" y="27" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#1d2a30">Explore radio waves at home</text></g><g fill="none" stroke="#fff" stroke-linecap="round" opacity=".7"><path d="M340 150a40 40 0 0 0 0 60" stroke-width="3"/><path d="M322 136a62 62 0 0 0 0 88" stroke-width="2.5" opacity=".6"/><path d="M660 150a40 40 0 0 1 0 60" stroke-width="3"/><path d="M678 136a62 62 0 0 1 0 88" stroke-width="2.5" opacity=".6"/></g><g transform="translate(360 112)"><ellipse cx="140" cy="158" rx="150" ry="11" fill="#05070b" opacity=".4"/><rect x="0" y="6" width="280" height="140" rx="42" fill="#b9bdb8"/><rect x="0" y="0" width="280" height="140" rx="42" fill="#f4f4ef"/><rect x="10" y="4" width="260" height="6" rx="3" fill="#fff" opacity=".9"/><rect x="200" y="-5" width="46" height="9" rx="3" fill="#2b2b2b"/><g fill="#9aa09a"><circle cx="40" cy="-1" r="2.2"/><circle cx="49" cy="-1" r="2.2"/><circle cx="58" cy="-1" r="2.2"/><circle cx="67" cy="-1" r="2.2"/><circle cx="76" cy="-1" r="2.2"/><circle cx="85" cy="-1" r="2.2"/><circle cx="94" cy="-1" r="2.2"/><circle cx="103" cy="-1" r="2.2"/><circle cx="112" cy="-1" r="2.2"/><circle cx="121" cy="-1" r="2.2"/></g><rect x="20" y="20" width="156" height="100" rx="12" fill="#1c1c1c"/><rect x="30" y="30" width="136" height="80" rx="4" fill="#ff8a1e"/><rect x="34" y="34" width="128" height="16" fill="#1c1c1c"/><text x="40" y="46" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="#ff8a1e">&gt; Sub-GHz</text><text x="40" y="64" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#1c1c1c">  RFID 125 kHz</text><text x="40" y="82" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#1c1c1c">  NFC</text><text x="40" y="100" font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#1c1c1c">  Infrared</text><circle cx="224" cy="62" r="36" fill="#e6e6df" stroke="#c9cbc4" stroke-width="2"/><g fill="#8d918b"><path d="M224 32l6 8h-12z"/><path d="M224 92l6-8h-12z"/><path d="M194 62l8-6v12z"/><path d="M254 62l-8-6v12z"/></g><circle cx="224" cy="62" r="14" fill="#ff8200"/><circle cx="224" cy="62" r="14" fill="none" stroke="#c66500" stroke-width="2"/><circle cx="254" cy="114" r="9" fill="#e6e6df" stroke="#c9cbc4" stroke-width="2"/><path d="M248 114h8m-8 0l3-3m-3 3l3 3" stroke="#8d918b" stroke-width="1.8" fill="none"/><rect x="0" y="62" width="6" height="24" rx="2" fill="#ff8200"/></g><text x="500" y="300" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="16" fill="#fff">Flipper Zero</text></svg>
+    <p>What the videos promise, and what the device really does. Illustration.</p>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <aside class="toc" aria-label="Contents">
+    <h2>Your progress</h2>
+    <div class="meter"><i id="meter"></i></div>
+    <div class="count" id="count">0 of 7 steps done</div>
+    <div id="toc"><a class="t2" href="#introduction">Introduction</a><a class="t2" href="#the-ground-rules-education-your-hardware-the-law">The ground rules: education, your hardware, the law</a><a class="t2" href="#what-s-in-the-box">What&#x27;s in the box</a><a class="t2" href="#the-myths-what-it-can-t-do">The myths: what it can&#x27;t do</a><a class="t2" href="#step-1-update-and-set-the-region">Step 1: Update and set the region</a><a class="t2" href="#step-2-talk-to-it-from-the-command-line">Step 2: Talk to it from the command line</a><a class="t2" href="#step-3-infrared-your-universal-remote">Step 3: Infrared, your universal remote</a><a class="t2" href="#step-4-sub-ghz-understand-the-radio-waves-at-home">Step 4: Sub-GHz, understand the radio waves at home</a><a class="t2" href="#step-5-125-khz-rfid-and-nfc-your-own-badges">Step 5: 125 kHz RFID and NFC, your own badges</a><a class="t2" href="#step-6-badusb-automate-your-own-pc">Step 6: BadUSB, automate your own PC</a><a class="t2" href="#step-7-going-further-gpio-apps-and-javascript">Step 7: Going further, GPIO, apps and JavaScript</a><a class="t2" href="#summary-myth-or-reality">Summary: myth or reality</a><a class="t2" href="#the-checklist-before-taking-the-flipper-out">The checklist before taking the Flipper out</a></div>
+  </aside>
+  <article id="art">
+    <details class="toc-m"><summary>Contents and progress · <span id="count-m">0/7</span></summary><nav id="toc-m"><a class="t2" href="#introduction">Introduction</a><a class="t2" href="#the-ground-rules-education-your-hardware-the-law">The ground rules: education, your hardware, the law</a><a class="t2" href="#what-s-in-the-box">What&#x27;s in the box</a><a class="t2" href="#the-myths-what-it-can-t-do">The myths: what it can&#x27;t do</a><a class="t2" href="#step-1-update-and-set-the-region">Step 1: Update and set the region</a><a class="t2" href="#step-2-talk-to-it-from-the-command-line">Step 2: Talk to it from the command line</a><a class="t2" href="#step-3-infrared-your-universal-remote">Step 3: Infrared, your universal remote</a><a class="t2" href="#step-4-sub-ghz-understand-the-radio-waves-at-home">Step 4: Sub-GHz, understand the radio waves at home</a><a class="t2" href="#step-5-125-khz-rfid-and-nfc-your-own-badges">Step 5: 125 kHz RFID and NFC, your own badges</a><a class="t2" href="#step-6-badusb-automate-your-own-pc">Step 6: BadUSB, automate your own PC</a><a class="t2" href="#step-7-going-further-gpio-apps-and-javascript">Step 7: Going further, GPIO, apps and JavaScript</a><a class="t2" href="#summary-myth-or-reality">Summary: myth or reality</a><a class="t2" href="#the-checklist-before-taking-the-flipper-out">The checklist before taking the Flipper out</a></nav></details>
+    <aside class="notice" id="edu" role="note"><strong>For educational purposes only.</strong> Everything I show here is meant to help you understand how everyday wireless objects work, and why some are better protected than others. Tests are done only on your own hardware (your TV, your doorbell, your badges, your PC) or with the written permission of its owner. Using these techniques on other people's hardware may be illegal. The information dates from December 2026 and the firmware changes: check the official documentation. You remain responsible for how you use your device.</aside>
+<h2 id="introduction">Introduction</h2>
+<p>The Flipper Zero is that little white and orange gadget all over TikTok and YouTube. In the videos, it opens cars, empties bank cards and hacks the whole street's Wi-Fi. In reality, it's a <strong>multi-tool for electronics enthusiasts</strong>: it can read, record and sometimes reproduce the signals used by everyday objects (remotes, badges, NFC tags, USB keyboards…).</p>
+<p>This course sorts things out in two parts: first what it <strong>can't</strong> do (the myths), then what it <strong>can</strong> do, with hands-on tests to try on your own hardware. The goal isn't to learn how to attack anything, but to understand how these technologies work, and why some are well protected and others aren't.</p>
+<p>Where the device stands at the end of 2026: the official firmware is at version 1.4.3 (released in December 2025). Since summer 2026, Flipper Devices has said it is maintained by a smaller team with help from the community, with no big new features planned, while the company focuses on its new devices. This course is based on that official firmware.</p>
+<h2 id="the-ground-rules-education-your-hardware-the-law">The ground rules: education, your hardware, the law</h2>
+<p class="tip"><strong>Everything shown here is for educational purposes only.</strong> Every test is done on your own hardware, or with the written permission of its owner. The Flipper Zero is legal to buy and own in France and in many countries, but what you do with it may not be.</p>
+<p>A few pointers (check your own country's rules, they change):</p>
+<ul>
+<li><strong>Accessing a computer system without authorisation</strong> is a criminal offence in France (article 323-1 of the Penal Code), punishable by up to 3 years in prison and a €100,000 fine, and most countries have similar laws. A badge, a connected door or a colleague's PC all count.</li>
+<li><strong>Jamming radio signals is illegal.</strong> The official firmware already limits Sub-GHz transmission to the frequencies allowed in your region; don't try to get around that limit.</li>
+<li><strong>Copying a badge that isn't yours</strong> (office, building, gym) may break the venue's rules, or even the law. For a duplicate, ask the manager.</li>
+<li><strong>Keep away from sensitive equipment</strong>: medical devices, aircraft, industrial installations.</li>
+</ul>
+<p>This course contains <strong>no method for getting around the protection of someone else's hardware</strong>, and it never will.</p>
+<h2 id="what-s-in-the-box">What's in the box</h2>
+<p>The Flipper Zero packs several radio and electronic modules into a pocket-sized case, with a 128 × 64 monochrome screen with an orange backlight and a 2,000 mAh battery.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>What it does</th>
+<th>Examples at home</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sub-GHz (CC1101 chip, roughly 300 to 928 MHz)</td>
+<td>Receives and transmits on low-frequency radio bands</td>
+<td>Wireless doorbell, weather station, gate remote</td>
+</tr>
+<tr>
+<td>125 kHz RFID</td>
+<td>Reads and emulates low-frequency badges</td>
+<td>Old access badges, pet microchips (reading)</td>
+</tr>
+<tr>
+<td>13.56 MHz NFC</td>
+<td>Reads contactless cards and tags</td>
+<td>NFC tags, transport cards, recent badges</td>
+</tr>
+<tr>
+<td>Infrared</td>
+<td>Receives and sends IR codes</td>
+<td>TV, air conditioning, amplifier, projector</td>
+</tr>
+<tr>
+<td>iButton</td>
+<td>Reads 1-Wire contact keys</td>
+<td>Old intercom keys</td>
+</tr>
+<tr>
+<td>GPIO</td>
+<td>Pins to plug in modules or talk to other boards</td>
+<td>A Raspberry Pi's serial console</td>
+</tr>
+<tr>
+<td>USB and Bluetooth LE</td>
+<td>Connection to the PC and the mobile app</td>
+<td>Updates, file transfer</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="rangefig"><svg viewBox="0 0 1000 330" role="img" aria-label="Range of each Flipper Zero module"><defs><linearGradient id="rsky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a82a5"/><stop offset="1" stop-color="#1d4b61"/></linearGradient></defs><rect width="1000" height="330" rx="18" fill="url(#rsky)"/><text x="40" y="44" font-family="Inter,sans-serif" font-weight="700" font-size="20" fill="#fff">How far does it reach? (rough orders of magnitude)</text><g transform="translate(36 128) scale(.42)"><rect x="0" y="6" width="280" height="140" rx="42" fill="#b9bdb8"/><rect x="0" y="0" width="280" height="140" rx="42" fill="#f4f4ef"/><rect x="10" y="4" width="260" height="6" rx="3" fill="#fff" opacity=".9"/><rect x="200" y="-5" width="46" height="9" rx="3" fill="#2b2b2b"/><g fill="#9aa09a"><circle cx="40" cy="-1" r="2.2"/><circle cx="49" cy="-1" r="2.2"/><circle cx="58" cy="-1" r="2.2"/><circle cx="67" cy="-1" r="2.2"/><circle cx="76" cy="-1" r="2.2"/><circle cx="85" cy="-1" r="2.2"/><circle cx="94" cy="-1" r="2.2"/><circle cx="103" cy="-1" r="2.2"/><circle cx="112" cy="-1" r="2.2"/><circle cx="121" cy="-1" r="2.2"/></g><rect x="20" y="20" width="156" height="100" rx="12" fill="#1c1c1c"/><rect x="30" y="30" width="136" height="80" rx="4" fill="#ff8a1e"/><g fill="#1c1c1c"><rect x="38" y="40" width="90" height="10"/><rect x="38" y="58" width="70" height="8"/><rect x="38" y="74" width="80" height="8"/><rect x="38" y="90" width="60" height="8"/></g><circle cx="224" cy="62" r="36" fill="#e6e6df" stroke="#c9cbc4" stroke-width="2"/><g fill="#8d918b"><path d="M224 32l6 8h-12z"/><path d="M224 92l6-8h-12z"/><path d="M194 62l8-6v12z"/><path d="M254 62l-8-6v12z"/></g><circle cx="224" cy="62" r="14" fill="#ff8200"/><circle cx="224" cy="62" r="14" fill="none" stroke="#c66500" stroke-width="2"/><circle cx="254" cy="114" r="9" fill="#e6e6df" stroke="#c9cbc4" stroke-width="2"/><path d="M248 114h8m-8 0l3-3m-3 3l3 3" stroke="#8d918b" stroke-width="1.8" fill="none"/><rect x="0" y="62" width="6" height="24" rx="2" fill="#ff8200"/></g><text x="180" y="84" font-family="Inter,sans-serif" font-weight="700" font-size="15" fill="#fff">iButton</text><rect x="330" y="70" width="18" height="18" rx="9" fill="#ff8a1e"/><text x="358" y="84" font-family="Inter,sans-serif" font-size="14" fill="#e6f0f4">direct contact</text><text x="180" y="121" font-family="Inter,sans-serif" font-weight="700" font-size="15" fill="#fff">NFC 13.56 MHz</text><rect x="330" y="107" width="34" height="18" rx="9" fill="#ff8a1e"/><text x="374" y="121" font-family="Inter,sans-serif" font-size="14" fill="#e6f0f4">a few cm</text><text x="180" y="158" font-family="Inter,sans-serif" font-weight="700" font-size="15" fill="#fff">RFID 125 kHz</text><rect x="330" y="144" width="40" height="18" rx="9" fill="#ff8a1e"/><text x="380" y="158" font-family="Inter,sans-serif" font-size="14" fill="#e6f0f4">a few cm</text><text x="180" y="195" font-family="Inter,sans-serif" font-weight="700" font-size="15" fill="#fff">Infrared</text><rect x="330" y="181" width="150" height="18" rx="9" fill="#ff8a1e"/><text x="490" y="195" font-family="Inter,sans-serif" font-size="14" fill="#e6f0f4">a few metres, line of sight</text><text x="180" y="232" font-family="Inter,sans-serif" font-weight="700" font-size="15" fill="#fff">Bluetooth LE</text><rect x="330" y="218" width="260" height="18" rx="9" fill="#ff8a1e"/><text x="600" y="232" font-family="Inter,sans-serif" font-size="14" fill="#e6f0f4">about ten metres</text><text x="180" y="269" font-family="Inter,sans-serif" font-weight="700" font-size="15" fill="#fff">Sub-GHz</text><rect x="330" y="255" width="400" height="18" rx="9" fill="#ff8a1e"/><text x="740" y="269" font-family="Inter,sans-serif" font-size="14" fill="#e6f0f4">tens of metres (antenna, walls)</text><text x="40" y="312" font-family="Inter,sans-serif" font-size="14" fill="#cfe3ec">A far cry from the "huge range" in videos: NFC and RFID work right up against the badge.</text></svg></figure>
+
+<h2 id="the-myths-what-it-can-t-do">The myths: what it can't do</h2>
+<h3 id="it-opens-any-car">"It opens any car"</h3>
+<p class="tip"><strong>False.</strong> Recent cars use <strong>rolling codes</strong>: each press of the key sends a different, encrypted code that the car accepts only once. The newest systems go further with two-way authentication, where the key and the car check each other. Recording a signal and replaying it therefore gets you nowhere, and the official firmware doesn't offer to replay these codes. The "keyless" car thefts in the news use specialised equipment that relays the real key's signal, not a Flipper.</p>
+<h3 id="it-clones-your-bank-card">"It clones your bank card"</h3>
+<p class="tip"><strong>False.</strong> A bank card's chip holds a secret key that never leaves it, and it computes a <strong>unique cryptogram for every payment</strong>. Reading a contactless card gives you neither that key, nor your PIN, nor anything to pay with. Card fraud happens in other ways: phishing, fake websites, data leaks.</p>
+<h3 id="it-hacks-the-neighbour-s-wi-fi">"It hacks the neighbour's Wi-Fi"</h3>
+<p class="tip"><strong>False.</strong> The Flipper Zero has <strong>no Wi-Fi chip</strong>. There is a Wi-Fi expansion board, originally meant for debugging, and unofficial firmwares that use it for network testing. But a WPA2 or WPA3 network with a good password doesn't get "hacked" at the push of a button, and testing someone else's network without consent is illegal.</p>
+<h3 id="it-takes-control-of-any-phone">"It takes control of any phone"</h3>
+<p class="tip"><strong>False.</strong> In 2023, unofficial firmwares made it possible to flood nearby phones with fake Bluetooth notifications, even crashing some devices. It was annoying, but it gave <strong>no access to data</strong>, and operating systems have since been updated to limit this spam.</p>
+<h3 id="it-changes-traffic-lights-and-opens-every-hotel-room">"It changes traffic lights and opens every hotel room"</h3>
+<p class="tip"><strong>False.</strong> Traffic lights can't be controlled with a pocket gadget, and tampering with that kind of installation is dangerous and illegal. For badges, it all depends on the technology: old 125 kHz or MIFARE Classic badges are weak, and that has been known since 2008, while recent badges (MIFARE DESFire EV2/EV3, for example) are protected by real cryptography. The Flipper only <strong>reveals what was already fragile</strong>.</p>
+<h3 id="it-reaches-hundreds-of-metres">"It reaches hundreds of metres"</h3>
+<p class="tip"><strong>False.</strong> NFC and RFID work at a few centimetres: you practically have to lay the badge on the device. Infrared reaches a few metres, in line of sight. Only Sub-GHz goes further, around a few tens of metres depending on the antenna and walls.</p>
+<h2 id="step-1-update-and-set-the-region" class=step>Step 1: Update and set the region</h2>
+<p>Before playing, install the latest official firmware. Three ways to do it:</p>
+<ul>
+<li><strong>qFlipper</strong>, the desktop app (Windows, macOS, Linux), over USB;</li>
+<li><strong>the Flipper mobile app</strong> (iOS, Android), over Bluetooth;</li>
+<li><strong>Flipper Lab</strong> (lab.flipper.net), in a Chromium-based browser.</li>
+</ul>
+<p>The update also sets the device's <strong>region</strong>: this defines which Sub-GHz frequencies it's allowed to transmit on.</p>
+<ul>
+<li class="chk">☐ A microSD card is in the Flipper (it stores the databases and your files)</li>
+<li class="chk">☐ The official firmware is up to date</li>
+<li class="chk">☐ The region matches your country</li>
+</ul>
+<blockquote class="adapt">
+<p><strong>Your way.</strong> There are alternative firmwares (Unleashed, Momentum…) that add apps and lift some limits, including the frequency one. They're popular, but transmitting outside the permitted bands is still illegal. For learning, the official firmware is more than enough.</p>
+</blockquote>
+<h2 id="step-2-talk-to-it-from-the-command-line" class=step>Step 2: Talk to it from the command line</h2>
+<p>The Flipper has a <strong>command-line interface</strong> (CLI), handy for understanding what goes on inside. Close qFlipper, plug the device in over USB, then open a terminal. On Linux or macOS:</p>
+<div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash"># Linux: find the Flipper's port, then connect to it
+ls /dev/serial/by-id/
+screen /dev/ttyACM0
+
+# macOS: the port looks like /dev/cu.usbmodemflip_YOURNAME
+ls /dev/cu.usbmodemflip*
+screen /dev/cu.usbmodemflip_YOURNAME
+</code></pre></div>
+<p>On Windows, use PuTTY in Serial mode, speed 230400, on the Flipper's COM port. The easiest option is the CLI section of Flipper Lab, right in the browser.</p>
+<p>Once connected, try these harmless commands:</p>
+<div class="code"><div class="bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre><code class="language-text">help
+info device
+info power
+storage list /ext
+led r 255
+led r 0
+vibro 1
+vibro 0
+uptime
+</code></pre></div>
+<p><code>info device</code> shows the spec sheet, <code>storage list /ext</code> lists the microSD card, <code>led</code> and <code>vibro</code> light the LED and make the device vibrate. To quit <code>screen</code>, press Ctrl+A then K.</p>
+<h2 id="step-3-infrared-your-universal-remote" class=step>Step 3: Infrared, your universal remote</h2>
+<p>This is the most useful everyday feature. Go to <strong>Infrared</strong>:</p>
+<ul>
+<li><strong>Universal Remotes</strong>: the Flipper tries known codes one by one for TVs, air conditioners, amplifiers and projectors. Handy when the remote has vanished under the sofa.</li>
+<li><strong>Learn New Remote</strong>: point your remote at the top of the Flipper, press a button, give it a name. Repeat for each button.</li>
+</ul>
+<p>Each remote is saved as a readable text file in <code>/ext/infrared/</code> on the microSD card. Here's what a decoded button looks like:</p>
+<div class="code"><div class="bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre><code class="language-text">Filetype: IR signals file
+Version: 1
+#
+name: Power
+type: parsed
+protocol: NEC
+address: 04 00 00 00
+command: 08 00 00 00
+</code></pre></div>
+<p class="tip"><strong>A quick etiquette reminder:</strong> switching off the TV at the bar is funny for five seconds. Keep your universal remote for your own devices.</p>
+<h2 id="step-4-sub-ghz-understand-the-radio-waves-at-home" class=step>Step 4: Sub-GHz, understand the radio waves at home</h2>
+<p>The Sub-GHz module picks up radio signals from small wireless objects. Start by listening: it's passive and risk-free.</p>
+<ol>
+<li><strong>Frequency Analyzer</strong>: bring your wireless doorbell's or gate's remote close and press it. The Flipper shows the frequency used, often 433.92 MHz or 868 MHz in Europe.</li>
+<li><strong>Read</strong>: the Flipper tries to recognise the protocol. It tells two families apart:</li>
+<li><strong>fixed codes</strong> (old doorbells, remote-controlled sockets): the same signal on every press, so easy to copy, which is precisely their weakness;</li>
+<li><strong>rolling codes</strong> (recent gates and cars): a different code on every press. The official firmware shows the remote's details but doesn't offer to replay it, and a replay could desynchronise your own remote.</li>
+<li><strong>Weather station</strong>: the Weather Station app (official catalogue) decodes outdoor temperature sensors from many brands. Ideal for seeing radio data "in the clear".</li>
+</ol>
+<p>If your own doorbell uses a fixed code, you can record it and ring it from the Flipper. You've just shown why fixed codes protect nothing.</p>
+<blockquote class="adapt">
+<p><strong>Your way.</strong> To go further with receive-only radio, an RTL-SDR dongle costing a few tens of euros and software like SDR++ show you the whole spectrum. To transmit and experiment seriously, a HackRF One is the next step, with the same frequency rules.</p>
+</blockquote>
+<h2 id="step-5-125-khz-rfid-and-nfc-your-own-badges" class=step>Step 5: 125 kHz RFID and NFC, your own badges</h2>
+<p>The RFID and NFC antennas are <strong>on the back</strong> of the Flipper: lay the badge on it.</p>
+<p class="tip"><strong>125 kHz RFID.</strong> Go to <strong>125 kHz RFID → Read</strong> with a badge of your own. Many old badges (EM4100, HID Prox) only contain a number, with no secret at all. That's why they're easy to copy, and why serious sites replace them.</p>
+<p class="tip"><strong>NFC.</strong> Go to <strong>NFC → Read</strong>:</p>
+<ul>
+<li>an <strong>NFC tag</strong> (NTAG213/215/216, a few euros for ten) shows its content, for example a link or some text. Perfect for preparing home automation tags;</li>
+<li>a <strong>MIFARE Classic</strong> card: the Flipper tries a dictionary of known keys. If many sectors open, the card uses default keys or the technology is outdated (its cryptography has been broken since 2008);</li>
+<li>a recent <strong>DESFire</strong> card: only the unprotected parts can be read. That's the expected behaviour of a well-designed card.</li>
+</ul>
+<p>The right reflex: use these reads to <strong>assess the security of your own badges</strong>. If your club's badge can be read and emulated in two seconds, you have a good argument for asking for a newer system.</p>
+<blockquote class="adapt">
+<p><strong>Your way.</strong> To study RFID and NFC in depth, the Proxmark3 is researchers' reference tool. To simply program NFC tags, your smartphone and an app like NFC Tools are enough.</p>
+</blockquote>
+<h2 id="step-6-badusb-automate-your-own-pc" class=step>Step 6: BadUSB, automate your own PC</h2>
+<p>Plugged in over USB, the Flipper can pretend to be a <strong>keyboard</strong> and type a script at full speed. That's the BadUSB feature: a demonstration tool for security professionals, and a real time-saver for automating <strong>your</strong> computer.</p>
+<p>Scripts are text files in DuckyScript format, to put in <code>/ext/badusb/</code>. A harmless example for Windows, which opens Notepad and types a message:</p>
+<div class="code"><div class="bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre><code class="language-text">REM Opens Notepad and types a message (on YOUR PC)
+DELAY 1000
+GUI r
+DELAY 500
+STRING notepad
+ENTER
+DELAY 1000
+STRING Hello from my Flipper Zero!
+ENTER
+</code></pre></div>
+<p>Run it from <strong>Bad USB</strong>, choose the file, then Run. The <code>DELAY</code> lines give the computer time to keep up.</p>
+<p class="tip"><strong>Never do this:</strong> plug the Flipper into a computer that isn't yours. Typing commands on someone's machine without their consent is an intrusion, even "as a joke".</p>
+<blockquote class="adapt">
+<p><strong>Your way.</strong> On macOS, replace <code>GUI r</code> with <code>GUI SPACE</code> to open Spotlight. On Linux, <code>CTRL-ALT t</code> often opens a terminal. A Raspberry Pi Pico costing a few euros does the same thing, with a bit of code.</p>
+</blockquote>
+<h2 id="step-7-going-further-gpio-apps-and-javascript" class=step>Step 7: Going further, GPIO, apps and JavaScript</h2>
+<p class="tip"><strong>A serial console for your Raspberry Pi.</strong> In <strong>GPIO → USB-UART Bridge</strong>, the Flipper becomes a USB-to-serial adapter. Connect its TX (pin 13) to the Pi's RX (GPIO15, pin 10), its RX (pin 14) to the Pi's TX (GPIO14, pin 8), and a ground (pin 8, 11 or 18 on the Flipper) to a ground on the Pi (pin 6). Enable <code>enable_uart=1</code> in the Pi's configuration, then open the Flipper's port at 115200 baud from your PC: you'll see the Pi boot, even without a screen or network. Very handy for troubleshooting an agent like EndamAgent.</p>
+<p class="tip"><strong>The app catalogue.</strong> From the mobile app or Flipper Lab, install games, tools and utilities (Weather Station, calculators, small games…).</p>
+<p class="tip"><strong>Your own JavaScript scripts.</strong> The firmware can run small JavaScript scripts. Create a <code>hello.js</code> file in <code>/ext/apps/Scripts/</code>:</p>
+<div class="code"><div class="bar"><span>javascript</span><button type="button" class="copy">Copy</button></div><pre><code class="language-javascript">print(&quot;Hello from my Flipper!&quot;);
+delay(1000);
+print(&quot;End of script.&quot;);
+</code></pre></div>
+<p>Run it from the <strong>Apps → Scripts</strong> menu, or from the CLI with <code>js /ext/apps/Scripts/hello.js</code>. The JavaScript API changes from one version to the next: keep the developer documentation handy.</p>
+<p class="tip"><strong>A U2F security key.</strong> The Flipper can act as a U2F key for two-factor authentication. It's interesting for understanding the principle, but for your important accounts, a real dedicated key (YubiKey, SoloKey…) is more reliable.</p>
+<h2 id="summary-myth-or-reality">Summary: myth or reality</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What you see on social media</th>
+<th>What's true</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opening any car</td>
+<td>No: rolling codes and mutual authentication</td>
+</tr>
+<tr>
+<td>Cloning a bank card</td>
+<td>No: a unique cryptogram per payment, a key that never leaves the chip</td>
+</tr>
+<tr>
+<td>Hacking Wi-Fi</td>
+<td>No: no built-in Wi-Fi, and WPA2/WPA3 holds with a good password</td>
+</tr>
+<tr>
+<td>Controlling a phone</td>
+<td>No: the 2023 Bluetooth spam was a nuisance but gave no access to data</td>
+</tr>
+<tr>
+<td>Reading old badges</td>
+<td>Yes, and it proves they need replacing</td>
+</tr>
+<tr>
+<td>Universal remote</td>
+<td>Yes, the most useful everyday feature</td>
+</tr>
+<tr>
+<td>Automating your PC</td>
+<td>Yes, with BadUSB, on your own computer</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-checklist-before-taking-the-flipper-out">The checklist before taking the Flipper out</h2>
+<ul>
+<li class="chk">☐ It's my hardware, or I have written permission</li>
+<li class="chk">☐ I stay on permitted frequencies, with the official firmware</li>
+<li class="chk">☐ I don't transmit near medical devices or sensitive installations</li>
+<li class="chk">☐ I don't plug the Flipper into a computer that isn't mine</li>
+<li class="chk">☐ I keep in mind that all this is for understanding, not for causing harm</li>
+</ul>
+    <div class="end">
+      <h2>Can you tell myth from reality now?</h2>
+      <p>You now know the Flipper Zero's real abilities, and its limits. Keep the golden rule: your hardware, or written permission.</p>
+      <a class="btn" href="index.html">See the other courses <span>→</span></a>
+    </div>
+    <div class="support"><div><h3>Support the lab</h3><p>The courses are free. If a tutorial helped you, a small donation on Ko-fi helps buy hardware to test and make new tutorials.</p></div><a class="btn" href="https://ko-fi.com/endam_digital"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M7 2v3M11 2v3M15 2v3"/></svg>Donate on Ko-fi</a></div>
+  </article>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Endam Digital · Courses, a lab project</span>
+    <span><a href="https://endam-digital.com/">The lab</a> · <a href="index.html">Courses</a> · <a href="https://endam-digital.com/soutenir/">Support</a> · <a href="https://endam-digital.com/mentions-legales/">Legal notice</a></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script>
+{
+  const KEY = "flipper-etapes-en";
+  let fait = {};
+  try { fait = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { fait = {}; }
+  const steps = [...document.querySelectorAll("article h2.step")];
+  const total = steps.length;
+  const links = [...document.querySelectorAll(".toc a, #toc-m a")];
+
+  const maj = () => {
+    const n = steps.filter(h => fait[h.id]).length;
+    document.getElementById("meter").style.width = (total ? n / total * 100 : 0) + "%";
+    document.getElementById("count").textContent = n + " of " + total + " steps done";
+    document.getElementById("count-m").textContent = n + "/" + total;
+    links.forEach(a => a.classList.toggle("done", !!fait[a.getAttribute("href").slice(1)]));
+  };
+
+  steps.forEach(h => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "done-btn";
+    const set = () => { b.setAttribute("aria-pressed", String(!!fait[h.id])); b.textContent = fait[h.id] ? "✓ Done" : "Mark as done"; };
+    set();
+    b.addEventListener("click", () => {
+      fait[h.id] = !fait[h.id];
+      try { localStorage.setItem(KEY, JSON.stringify(fait)); } catch (e) {}
+      set(); maj();
+    });
+    h.appendChild(b);
+  });
+  maj();
+
+  document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", async () => {
+    const txt = btn.closest(".code").querySelector("code").textContent;
+    try { await navigator.clipboard.writeText(txt); btn.textContent = "Copied ✓"; btn.classList.add("ok"); }
+    catch (e) { btn.textContent = "Select and copy"; }
+    setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("ok"); }, 1800);
+  }));
+
+  const heads = [...document.querySelectorAll("article h2[id]")];
+  const tocLinks = [...document.querySelectorAll(".toc a")];
+  const prog = document.getElementById("prog");
+  const onScroll = () => {
+    const h = document.documentElement;
+    prog.style.width = Math.min(100, h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + "%";
+    let cur = heads[0];
+    for (const x of heads) { if (x.getBoundingClientRect().top < 120) cur = x; }
+    tocLinks.forEach(a => a.classList.toggle("on", cur && a.getAttribute("href") === "#" + cur.id));
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  document.querySelectorAll("#toc-m a").forEach(a => a.addEventListener("click", () => a.closest("details").open = false));
+}
+</script>
+</body>
+</html>
