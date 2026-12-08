@@ -180,10 +180,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <p>EndamAgent lives in a corner, with no screen. To know whether it's fine, you send it <code>/status</code> on Telegram. This course shows one way to give it a <strong>face</strong>: a second Raspberry Pi, connected to a small screen, that permanently shows the agent's status and turns red as soon as something goes wrong. In the lab, it's a Pi 5 inside a CrowPi; your hardware may differ, and the "Your way" box gives other leads.</p>
 <p>The example is made of two parts that talk over your home network:</p>
 <ul>
-<li><strong>On EndamAgent (the CM5)</strong>: a small <code>statut_api.py</code> service that answers "here's how I'm doing" to whoever knows the key.</li>
+<li><strong>On EndamAgent (its Pi 5)</strong>: a small <code>statut_api.py</code> service that answers "here's how I'm doing" to whoever knows the key.</li>
 <li><strong>On the Pi 5 (the terminal)</strong>: an <code>ecran_statut.py</code> script that queries EndamAgent every 10 seconds and draws a full-screen dashboard.</li>
 </ul>
-<p>The agent stays on the CM5: the Pi 5 only displays. If the terminal is switched off, EndamAgent keeps running as before.</p>
+<p>The agent stays on its own Pi 5: the terminal's Pi only displays. If the terminal is switched off, EndamAgent keeps running as before.</p>
 <p>In the end, your screen looks like this (the example's labels are in French):</p>
 <div class="code"><div class="bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre><code class="language-text">╭──────────────── EndamAgent · 08:21:40 ────────────────╮
 │                                                    │
@@ -221,7 +221,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <tbody>
 <tr>
 <td>EndamAgent running</td>
-<td>The EndamAgent tutorial finished, on the CM5 or a Pi 5</td>
+<td>The EndamAgent tutorial finished, on a Raspberry Pi 5</td>
 </tr>
 <tr>
 <td>A second Raspberry Pi</td>
