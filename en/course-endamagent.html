@@ -148,7 +148,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   <div class="eyebrow"><i></i> Course · Beginner</div>
   <h1>EndamAgent: build your own <em>autonomous AI agent</em> on a Raspberry Pi</h1>
   <p class="lead">An assistant that runs 24/7 at home, with no subscription and no cloud. In this example you talk to it on Telegram, and it writes to you every morning. The full tutorial, from a brand-new Pi to an autonomous agent.</p>
-  <div class="chips"><span>7 steps</span><span>One weekend</span><span>Raspberry Pi 5</span><span>Python</span><span>Ollama · Llama 3.2</span><span>Telegram</span></div>
+  <div class="chips"><span>7 steps</span><span>2 to 4 hours</span><span>Raspberry Pi 5</span><span>Python</span><span>Ollama · Llama 3.2</span><span>Telegram</span></div>
   <div class="scene">
     <svg viewBox="0 0 1000 400" role="img" aria-label="A Raspberry Pi 5 linked over the network to a phone receiving the morning briefing">
       <defs>
@@ -210,12 +210,57 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     <h2>Your progress</h2>
     <div class="meter"><i id="meter"></i></div>
     <div class="count" id="count">0 of 7 steps done</div>
-    <div id="toc"><a class="t2" href="#introduction">Introduction</a><a class="t2" href="#how-it-works">How it works</a><a class="t2" href="#hardware-and-prerequisites">Hardware and prerequisites</a><a class="t2" href="#step-1-prepare-the-raspberry-pi">Step 1: prepare the Raspberry Pi</a><a class="t2" href="#step-2-install-ollama-and-the-ai-model">Step 2: install Ollama and the AI model</a><a class="t2" href="#step-3-create-the-telegram-bot">Step 3: create the Telegram bot</a><a class="t2" href="#step-4-prepare-the-project-folder">Step 4: prepare the project folder</a><a class="t2" href="#step-5-write-the-agent-s-files">Step 5: write the agent&#x27;s files</a><a class="t2" href="#step-6-the-morning-briefing-and-the-sunday-summary">Step 6: the morning briefing and the Sunday summary</a><a class="t2" href="#step-7-make-the-agent-autonomous">Step 7: make the agent autonomous</a><a class="t2" href="#using-endamagent-day-to-day">Using EndamAgent day to day</a><a class="t2" href="#troubleshooting">Troubleshooting</a><a class="t2" href="#security-and-good-practice">Security and good practice</a><a class="t2" href="#going-further">Going further</a></div>
+    <div id="toc"><a class="t2" href="#at-a-glance-requirements-and-architecture">At a glance: requirements and architecture</a><a class="t2" href="#introduction">Introduction</a><a class="t2" href="#how-it-works">How it works</a><a class="t2" href="#hardware-and-prerequisites">Hardware and prerequisites</a><a class="t2" href="#step-1-prepare-the-raspberry-pi">Step 1: prepare the Raspberry Pi</a><a class="t2" href="#step-2-install-ollama-and-the-ai-model">Step 2: install Ollama and the AI model</a><a class="t2" href="#step-3-create-the-telegram-bot">Step 3: create the Telegram bot</a><a class="t2" href="#step-4-prepare-the-project-folder">Step 4: prepare the project folder</a><a class="t2" href="#step-5-write-the-agent-s-files">Step 5: write the agent&#x27;s files</a><a class="t2" href="#step-6-the-morning-briefing-and-the-sunday-summary">Step 6: the morning briefing and the Sunday summary</a><a class="t2" href="#step-7-make-the-agent-autonomous">Step 7: make the agent autonomous</a><a class="t2" href="#using-endamagent-day-to-day">Using EndamAgent day to day</a><a class="t2" href="#troubleshooting">Troubleshooting</a><a class="t2" href="#security-and-good-practice">Security and good practice</a><a class="t2" href="#going-further">Going further</a></div>
   </aside>
   <article id="art">
-    <details class="toc-m"><summary>Contents and progress · <span id="count-m">0/7</span></summary><nav id="toc-m"><a class="t2" href="#introduction">Introduction</a><a class="t2" href="#how-it-works">How it works</a><a class="t2" href="#hardware-and-prerequisites">Hardware and prerequisites</a><a class="t2" href="#step-1-prepare-the-raspberry-pi">Step 1: prepare the Raspberry Pi</a><a class="t2" href="#step-2-install-ollama-and-the-ai-model">Step 2: install Ollama and the AI model</a><a class="t2" href="#step-3-create-the-telegram-bot">Step 3: create the Telegram bot</a><a class="t2" href="#step-4-prepare-the-project-folder">Step 4: prepare the project folder</a><a class="t2" href="#step-5-write-the-agent-s-files">Step 5: write the agent&#x27;s files</a><a class="t2" href="#step-6-the-morning-briefing-and-the-sunday-summary">Step 6: the morning briefing and the Sunday summary</a><a class="t2" href="#step-7-make-the-agent-autonomous">Step 7: make the agent autonomous</a><a class="t2" href="#using-endamagent-day-to-day">Using EndamAgent day to day</a><a class="t2" href="#troubleshooting">Troubleshooting</a><a class="t2" href="#security-and-good-practice">Security and good practice</a><a class="t2" href="#going-further">Going further</a></nav></details>
+    <details class="toc-m"><summary>Contents and progress · <span id="count-m">0/7</span></summary><nav id="toc-m"><a class="t2" href="#at-a-glance-requirements-and-architecture">At a glance: requirements and architecture</a><a class="t2" href="#introduction">Introduction</a><a class="t2" href="#how-it-works">How it works</a><a class="t2" href="#hardware-and-prerequisites">Hardware and prerequisites</a><a class="t2" href="#step-1-prepare-the-raspberry-pi">Step 1: prepare the Raspberry Pi</a><a class="t2" href="#step-2-install-ollama-and-the-ai-model">Step 2: install Ollama and the AI model</a><a class="t2" href="#step-3-create-the-telegram-bot">Step 3: create the Telegram bot</a><a class="t2" href="#step-4-prepare-the-project-folder">Step 4: prepare the project folder</a><a class="t2" href="#step-5-write-the-agent-s-files">Step 5: write the agent&#x27;s files</a><a class="t2" href="#step-6-the-morning-briefing-and-the-sunday-summary">Step 6: the morning briefing and the Sunday summary</a><a class="t2" href="#step-7-make-the-agent-autonomous">Step 7: make the agent autonomous</a><a class="t2" href="#using-endamagent-day-to-day">Using EndamAgent day to day</a><a class="t2" href="#troubleshooting">Troubleshooting</a><a class="t2" href="#security-and-good-practice">Security and good practice</a><a class="t2" href="#going-further">Going further</a></nav></details>
     
 <aside class="notice" role="note"><strong>For information only.</strong> This course shows an example configuration, the one I use in the lab. It isn't the only right way to do it: take it as a base to adapt to your hardware, your needs and your level, and keep an eye on the official documentation of the tools and services mentioned, which changes over time. You remain responsible for what you install and for the security of your keys.</aside>
+<h2 id="at-a-glance-requirements-and-architecture">At a glance: requirements and architecture</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>You need</th>
+<th>Recommended</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Board</td>
+<td><strong>Raspberry Pi 5, 8 GB of RAM.</strong> 4 GB is too tight: <a href="https://stratospherelinuxips.readthedocs.io/en/develop/immune/research_rpi_llm_performance.html">a published measurement</a> shows about 4.7 GB of memory in use with this model.</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td><strong>64 GB microSD, or an SSD.</strong> The system and the model take about 10 GB.</td>
+</tr>
+<tr>
+<td>Cooling</td>
+<td><strong>Active fan.</strong> Above 80 °C, the Pi slows down.</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td><strong>30 s to over 1 min for 100 words.</strong> Estimate: 4.7 tokens/s in the same measurement, <a href="https://arxiv.org/html/2511.07425v1">2 to 5 tokens/s</a> for models of this size in another study. The first answer takes longer.</td>
+</tr>
+<tr>
+<td>Time</td>
+<td><strong>2 to 4 hours.</strong> Downloads included, no coding knowledge needed.</td>
+</tr>
+</tbody>
+</table></div>
+<p>To measure the speed on your own Pi once step 2 is done: <code>ollama run llama3.2:3b --verbose</code> shows the rate (<code>eval rate</code>) after each answer.</p>
+<figure class="arch" style="margin-inline:0">
+  <div class="lanes">
+    <div class="node" style="--a:var(--cyan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><b>Your phone</b>You write on Telegram, you receive the briefings.</div>
+    <div class="node" style="--a:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/></svg><b>The bot</b><code>telegram_bot.py</code><br>Permanent service, reserved for your account.</div>
+    <div class="node" style="--a:var(--violet)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/></svg><b>The agent</b><code>agent.py</code><br>Adds memory and news to your question.</div>
+    <div class="node" style="--a:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg><b>The local model</b><code>Ollama</code><br>llama3.2:3b answers, without leaving home.</div>
+  </div>
+  <div class="below">
+    <div class="node" style="--a:var(--cyan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><b>The memory</b><code>memoire.db</code><br>Conversations and articles, no duplicates.</div>
+    <div class="node" style="--a:var(--violet)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>The alarm clock</b><code>crontab</code><br>News at 8:00, briefing at 8:20, summary on Sunday at 9:00.</div>
+  </div>
+  <figcaption>EndamAgent's architecture: 6 building blocks, all on the Pi.</figcaption>
+</figure>
 <h2 id="introduction">Introduction</h2>
 <p>EndamAgent is a personal AI assistant that runs 24/7 on a Raspberry Pi at home, with no subscription and no cloud service. In this example you talk to it on Telegram, and it writes to you on its own every morning. Throughout the course, "Your way" boxes suggest other possible choices: keep what suits you, swap the rest.</p>
 <p>What it can do once the tutorial is finished:</p>
@@ -238,19 +283,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 </ul>
 </blockquote>
 <h2 id="how-it-works">How it works</h2>
-<figure class="arch" style="margin-inline:0">
-  <div class="lanes">
-    <div class="node" style="--a:var(--cyan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><b>Your phone</b>You write on Telegram, you receive the briefings.</div>
-    <div class="node" style="--a:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/></svg><b>The bot</b><code>telegram_bot.py</code><br>Permanent service, reserved for your account.</div>
-    <div class="node" style="--a:var(--violet)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/></svg><b>The agent</b><code>agent.py</code><br>Adds memory and news to your question.</div>
-    <div class="node" style="--a:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg><b>The local model</b><code>Ollama</code><br>llama3.2:3b answers, without leaving home.</div>
-  </div>
-  <div class="below">
-    <div class="node" style="--a:var(--cyan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><b>The memory</b><code>memoire.db</code><br>Conversations and articles, no duplicates.</div>
-    <div class="node" style="--a:var(--violet)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>The alarm clock</b><code>crontab</code><br>News at 8:00, briefing at 8:20, summary on Sunday at 9:00.</div>
-  </div>
-  <figcaption>EndamAgent's architecture: 6 building blocks, all on the Pi.</figcaption>
-</figure>
 <p>You write to the bot from Telegram; it passes your question to the local AI along with the memory of your exchanges and the news. Every morning, the crontab stores the news and then sends you the briefing.</p>
 <h2 id="hardware-and-prerequisites">Hardware and prerequisites</h2>
 <p>You need a Raspberry Pi 5 with 8 GB of RAM, a microSD card and a Telegram account. Everything else is free.</p>
@@ -265,7 +297,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <tbody>
 <tr>
 <td>Raspberry Pi 5, 8 GB</td>
-<td>A Compute Module 5 on a carrier board (Waveshare for example) also works</td>
+<td>The 16 GB version also works; 4 GB is too tight</td>
 <td>The AI model needs about 3 GB of free RAM</td>
 </tr>
 <tr>
@@ -666,6 +698,8 @@ from memoire import init_db, actus_du_jour
 
 logging.basicConfig(format=&quot;%(asctime)s - %(levelname)s - %(message)s&quot;,
                     level=logging.INFO)
+# Sans cette ligne, ton token s&#x27;affiche en clair dans le journal à chaque requête
+logging.getLogger(&quot;httpx&quot;).setLevel(logging.WARNING)
 
 
 async def start(update, context):
@@ -887,6 +921,10 @@ sudo systemctl enable telegram-agent
 sudo systemctl start telegram-agent
 sudo systemctl status telegram-agent</code></pre></div>
 <p>In order: reload the list of services, enable it at boot, start it now, show its status. You should see <code>Active: active (running)</code> in green. Press <strong>q</strong> to exit the display.</p>
+<p>In the log (<code>sudo journalctl -u telegram-agent -n 20 -o cat</code>), a successful start contains this line:</p>
+<div class="code"><div class="bar"><span>example</span></div><pre><code class="ex">2026-12-21 07:58:04,702 - INFO - Application started</code></pre></div>
+
+<p>If you see addresses like <code>api.telegram.org/bot1234…</code> in it, your token is being written to the log: add the <code>httpx</code> line from step 5.5, restart the bot, and never share the old logs.</p>
 <h3 id="7-2-scheduled-tasks-crontab">7.2 Scheduled tasks (crontab)</h3>
 <p>First check that the Pi is on your local time:</p>
 <div class="code"><div class="bar"><span>bash</span><button type="button" class="copy">Copy</button></div><pre><code class="language-bash">timedatectl</code></pre></div>
@@ -968,6 +1006,12 @@ sudo systemctl status telegram-agent</code></pre></div>
 <div class="code"><div class="bar"><span>text</span><button type="button" class="copy">Copy</button></div><pre><code class="language-text">actu - Les actus tech du jour
 status - L&#x27;état du Raspberry Pi
 help - L&#x27;aide</code></pre></div>
+<p>To take a look at the memory, activate the environment and ask for the day's last 3 articles. Example with made-up titles:</p>
+<div class="code"><div class="bar"><span>example</span></div><pre><code class="ex">$ python3 -c &quot;from memoire import actus_du_jour; print(*actus_du_jour(3), sep='\n')&quot;
+('Local AI models are improving', 'https://example.com/c')
+('A security update to install', 'https://example.com/b')
+('A new sensor for the Raspberry Pi', 'https://example.com/a')</code></pre></div>
+
 <h3 id="maintenance-commands-on-the-pi">Maintenance commands on the Pi</h3>
 <div class="scroll"><table>
 <thead>
@@ -1091,6 +1135,10 @@ venv/</code></pre></div>
 <li><strong>If a token has leaked</strong> (screenshot, pasted into a conversation, public repository), revoke it at once: <code>/revoke</code> with @BotFather, then put the new one in <code>config.py</code> and restart the bot. Same for any other API key.</li>
 <li><strong>Keep the <code>proprio</code> filter</strong> in <code>telegram_bot.py</code>: without it, anyone who finds your bot could use your AI and read its answers.</li>
 <li><strong>Change the Pi's password</strong> if it is weak (<code>passwd</code>), and never forward the SSH port (22) on your router to the outside world.</li>
+<li><strong>Don't open any port for the bot.</strong> It fetches its messages from Telegram (<code>run_polling</code>): nothing needs to come in from the internet.</li>
+<li><strong>Read a log before sharing it</strong>: it may contain your token, your ID or messages. If it has already been published with the token, revoke it.</li>
+<li><strong>Go easy on other people's services</strong>: reading the feeds once a day is enough, and Telegram recommends <a href="https://core.telegram.org/bots/faq">no more than one message per second</a> in a single chat.</li>
+<li><strong>Respect the content</strong>: the agent keeps titles, short excerpts and links, for your personal use. Before republishing them, read the source site's terms.</li>
 <li><strong>Make a backup</strong> from time to time, from your computer: <code>scp -r endam@raspberrypi.local:~/agent-ia ./backup-endamagent</code>.</li>
 <li><strong>Privacy</strong>: your questions and the AI's answers stay on the Pi. Only the RSS reading, the weather and the Telegram messages (which go through Telegram's servers) leave it.</li>
 </ul>

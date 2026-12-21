@@ -147,8 +147,30 @@ footer a:hover{text-decoration:underline}
 @media(max-width:480px){.lanes,.below{grid-template-columns:minmax(0,1fr)}.lanes .node:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-12px;transform:translate(50%,50%);display:block}}
 @media(max-width:600px){.brand small{display:none}.uses{grid-template-columns:minmax(0,1fr)}.feature{padding:22px}th,td{padding:6px 4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none}.card,.cta a,.thumb svg{transition:none}}
-/* Section « Pour les pros » masquée pour l'instant : supprimer cette ligne pour la réafficher */
-#pme,nav li:has(a[href="#pme"]){display:none!important}
+.qui{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.qui>div{display:flex;flex-direction:column;padding:20px;border-radius:var(--r);border:1px solid var(--line);background:var(--card)}
+.qui h3{font-size:19px;margin-bottom:6px}.qui p{color:var(--muted);font-size:15px;margin-bottom:14px}
+.qui a{margin-top:auto;display:inline-flex;gap:8px;align-items:center;min-height:44px;font-weight:600;color:var(--red)}.qui a:hover{text-decoration:underline}
+.fiche{grid-column:1/-1}.fiche h3{margin-bottom:12px}.fiche+.fiche+div .steps{margin-top:0}.fiche .lead{max-width:760px}
+.fiche dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:0}
+.fiche dl div{padding:14px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--text) 3%,transparent)}
+.fiche dt{font-size:13px;color:var(--muted)}.fiche dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.fiche dd b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.25;color:var(--text);margin-bottom:4px}
+.fiche .note a,.reflexes a{color:var(--cyan);text-decoration:underline}
+.apercu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.apercu figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.apercu figcaption{padding:10px 14px;font-size:13.5px;font-weight:600;border-bottom:1px solid var(--line)}
+.apercu pre{margin:0;padding:14px;font:13px/1.65 ui-monospace,"JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#d7e2ea;background:#0d1117}
+.apercu pre b{color:#6fb3d2;font-weight:600}.apercu pre i{color:#5ee6a0;font-style:normal}
+.filtres{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:-10px 0 16px}
+.filtres label{display:grid;gap:4px;font-size:13px;color:var(--muted);flex:1 1 170px;max-width:240px}
+.filtres select{min-height:44px;font:inherit;font-size:16px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.filtres select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.compte{margin:0 0 16px;font-size:14px;color:var(--muted)}
+.etapes li.hors a{border-style:dashed;opacity:.6}
+.reflexes{margin-top:16px;padding:18px 20px;max-width:860px;border:1px solid var(--line);border-radius:var(--r)}
+.reflexes h3{font-size:19px;margin-bottom:8px}.reflexes ul{margin:0;padding-left:20px;color:var(--muted);font-size:15px}.reflexes li{margin:6px 0}.reflexes b{color:var(--text)}
+@media(max-width:860px){.qui,.apercu{grid-template-columns:minmax(0,1fr)}.filtres label{max-width:none}}
 #grid{grid-auto-flow:dense}@media(min-width:700px){.card.parcours{grid-column:span 2}}.etapes{list-style:none;counter-reset:e;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:4px 0 18px;padding:0}.etapes li{counter-increment:e}.etapes a{display:flex;gap:12px;align-items:flex-start;height:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--text);text-decoration:none;background:color-mix(in srgb,var(--a) 5%,transparent);transition:border-color .2s,transform .2s}.etapes a::before{content:counter(e);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;background:var(--a)}.etapes a:hover{border-color:var(--a);transform:translateY(-2px)}.etapes b{display:block;font-size:14px;line-height:1.3}.etapes small{color:var(--muted);font-size:12px}.parcours .go{color:var(--a);text-decoration:none}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:image" content="https://labo.endam-digital.com/og-image.png"><link rel="canonical" href="https://labo.endam-digital.com/en/">
@@ -161,7 +183,6 @@ footer a:hover{text-decoration:underline}
     <ul>
       <li><a href="#catalogue">Courses</a></li>
       <li><a href="#endamagent">Featured</a></li>
-      <li><a href="#pme">For businesses</a></li>
       <li><a class="lang" href="../index.html" hreflang="fr" lang="fr" title="Lire en français"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><path d="M0 0h1v2H0z" fill="#002395"/><path d="M1 0h1v2H1z" fill="#fff"/><path d="M2 0h1v2H2z" fill="#ED2939"/></svg><span>FR</span></a></li>
       <li><a class="kofi" href="https://ko-fi.com/endam_digital"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M7 2v3M11 2v3M15 2v3"/></svg>Support</a></li>
       <li><a class="back" href="https://endam-digital.com/">← The lab</a></li>
@@ -232,9 +253,18 @@ footer a:hover{text-decoration:underline}
         </g>
       </g>
     </svg>
-    <p>The featured course: EndamAgent, an AI agent hosted at home on a Compute Module 5, which writes to you on Telegram every morning. Sample message.</p>
+    <p>The featured course: EndamAgent, an AI agent hosted at home on a Raspberry Pi 5, which writes to you on Telegram every morning. Sample message.</p>
   </div>
 </div>
+
+<section id="pour-qui" class="wrap" style="padding-bottom:0">
+  <div class="head"><h2>Where should you start?</h2></div>
+  <div class="qui">
+    <div><h3>You're a beginner</h3><p>You've never touched a Raspberry Pi. Meet the board, the hardware you need and the first installation in about 1 hour.</p><a href="course-discover-raspberry-pi.html">Discover the Raspberry Pi <span class="arrow">→</span></a></div>
+    <div><h3>You're a maker or a student</h3><p>You want a real project to build and show. Set up an AI agent that runs at home, in 2 to 4 hours.</p><a href="course-endamagent.html">Try the EndamAgent tutorial <span class="arrow">→</span></a></div>
+    <div><h3>You already have code online</h3><p>A bot, a script, a GitHub repository? Check in 15 minutes that your keys aren't sitting in it.</p><a href="procedure-tokens.html">Protect my keys <span class="arrow">→</span></a></div>
+  </div>
+</section>
 
 <section id="catalogue" class="wrap">
   <div class="head">
@@ -247,16 +277,45 @@ footer a:hover{text-decoration:underline}
     <button class="chip" type="button" data-f="Procedure" aria-pressed="false">Procedures</button>
     <input id="q" type="search" placeholder="Search: Raspberry, Telegram, security…" aria-label="Search a course">
   </div>
+  <div class="filtres" role="group" aria-label="Refine the list">
+    <label for="f-niv">Level<select id="f-niv"><option value="">All</option><option value="1">Beginner</option><option value="2">Intermediate</option></select></label>
+    <label for="f-mat">Hardware<select id="f-mat"><option value="">All</option><option value="pi">Raspberry Pi</option><option value="sense">Sense HAT</option><option value="flipper">Flipper Zero</option><option value="aucun">No dedicated hardware</option></select></label>
+    <label for="f-dur">Duration<select id="f-dur"><option value="">Any</option><option value="0-60">1 hour or less</option><option value="61-180">2 to 3 hours</option><option value="181-9999">Up to 4 hours</option></select></label>
+    <button class="chip" type="button" id="f-raz" hidden>Clear filters</button>
+  </div>
+  <p class="compte" id="compte" role="status"></p>
   <div class="grid" id="grid"></div>
   <p class="notice" role="note"><strong>For information only.</strong> The courses and procedures show example configurations used in the lab. Adapt them to your hardware and needs, check the official documentation of the tools mentioned, and keep in mind that you remain responsible for what you install and for the security of your keys.</p>
+  <div class="reflexes">
+    <h3>Good habits before you plug in</h3>
+    <ul>
+      <li><b>Don't open any port on your router.</b> The bot fetches its messages from Telegram, so nothing needs to come in. SSH and the status screen stay on your local network.</li>
+      <li><b>Go easy on other people's services.</b> Reading the RSS feeds once a day is enough, and Telegram recommends no more than <a href="https://core.telegram.org/bots/faq">one message per second</a> in a single chat.</li>
+      <li><b>Respect the content.</b> The briefing keeps titles, short excerpts and links, for your personal use. Before republishing anything, read the source site's terms.</li>
+      <li><b>Radio and NFC: your own hardware, or written permission.</b> Allowed frequencies and laws vary by country. <a href="course-flipper-zero.html">The Flipper Zero course</a> explains the rules in France.</li>
+    </ul>
+  </div>
 </section>
 
 <section id="endamagent" class="wrap">
   <div class="feature">
-    <div>
+    <div class="fiche">
       <span class="tag">Featured course</span>
-      <h2>EndamAgent: your self-hosted AI agent on a Raspberry Pi</h2>
+      <h2>EndamAgent: your self-hosted AI agent on a Raspberry Pi 5</h2>
       <p class="lead">You start from a bare board and end up with an assistant that answers on Telegram, remembers your exchanges and sends its scheduled messages on its own. No cloud for the AI, and every command is given.</p>
+    </div>
+    <div class="fiche">
+      <h3>Before you start</h3>
+      <dl>
+        <div><dt>Board</dt><dd><b>Raspberry Pi 5, 8 GB</b>4 GB of RAM is too tight for this model.</dd></div>
+        <div><dt>Storage</dt><dd><b>64 GB microSD</b>About 10 GB used. An SSD is faster.</dd></div>
+        <div><dt>Cooling</dt><dd><b>Active fan</b>AI makes the processor run hot.</dd></div>
+        <div><dt>Response speed</dt><dd><b>30 s to over 1 min</b>For an answer of about 100 words.</dd></div>
+        <div><dt>Time needed</dt><dd><b>2 to 4 hours</b>Beginner level, downloads included.</dd></div>
+      </dl>
+      <p class="note">The speed is an estimate based on published Pi 5 measurements (<a href="https://stratospherelinuxips.readthedocs.io/en/develop/immune/research_rpi_llm_performance.html">4.7 tokens/s for llama3.2:3b</a>, <a href="https://arxiv.org/html/2511.07425v1">2 to 5 tokens/s for models of this size</a>). The first answer takes longer while the model loads.</p>
+    </div>
+    <div>
       <ol class="steps">
         <li><time>8:00</time><div>The news script reads tech RSS feeds and stores the articles in SQLite, without duplicates.</div></li>
         <li><time>8:20</time><div>The briefing goes out on Telegram: the weather and 8 news items with their links.</div></li>
@@ -283,22 +342,20 @@ footer a:hover{text-decoration:underline}
         <div class="node" style="--a:var(--violet)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>The alarm clock</b><code>crontab</code><p>News at 8:00, briefing at 8:20, summary on Sunday at 9:00.</p></div>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="pme" class="wrap">
-  <div class="pme">
-    <div>
-      <span class="tag">For businesses</span>
-      <h2>These automations, in your business</h2>
-      <p class="lead">The techniques from the courses also work for small businesses. The lab sets up no-code automations and AI assistants suited to your activity, keeping your data under control when needed.</p>
-      <div class="cta"><a class="ghost" href="#contact">Talk about your project</a></div>
-    </div>
-    <div class="uses">
-      <div><h3>Automatic reports</h3><p>A daily or weekly update sent to your messaging app, like EndamAgent's briefing.</p></div>
-      <div><h3>Internal AI assistant</h3><p>An agent that answers your team's questions, hosted on your premises if the data is sensitive.</p></div>
-      <div><h3>Monitoring and alerts</h3><p>Tracking sources, prices or mentions, with an alert as soon as something changes.</p></div>
-      <div><h3>Connected tools</h3><p>Forms, spreadsheets, emails and CRM linked together to stop re-typing data.</p></div>
+    <div class="flow">
+      <h3>What you'll see on screen</h3>
+      <div class="apercu">
+        <figure><figcaption>The agent's logs</figcaption><pre><b>$ systemctl is-active telegram-agent</b>
+<i>active</i>
+<b>$ sudo journalctl -u telegram-agent -n 1 -o cat</b>
+2026-12-21 07:58:04,702 - INFO - Application started
+<b>$ tail -n 1 actualite.log</b>
+✅ 20 articles parcourus
+<b>$ tail -n 1 resume.log</b>
+✅ Briefing envoyé</pre></figure>
+        <figure><figcaption>The SQLite memory, <code>connaissances</code> table</figcaption><div class="scroll"><table><thead><tr><th>sujet</th><th>source</th></tr></thead><tbody><tr><td>A new sensor for the Raspberry Pi</td><td>rss</td></tr><tr><td>A security update to install</td><td>rss</td></tr><tr><td>Local AI models are improving</td><td>rss</td></tr></tbody></table></div></figure>
+      </div>
+      <p class="note">Examples: the messages come from the tutorial's code (in French), the times and article titles are made up.</p>
     </div>
   </div>
 </section>
@@ -324,7 +381,7 @@ footer a:hover{text-decoration:underline}
     {titre:"EndamAgent path: your AI agent at home", type:"Path", niveau:"Beginner to intermediate", duree:"4 steps", statut:"Online", accent:"cyan", icone:"puce", lien:"course-endamagent.html",
      resume:"Everything about the AI agent, in order: you build it, protect its keys, enrich its briefing, then give it a screen.",
      tags:["Raspberry Pi","Local AI","Telegram","Python"],
-     etapes:[{titre:"Build a self-hosted AI agent on a Raspberry Pi", type:"Course", duree:"A weekend", lien:"course-endamagent.html"},{titre:"Protect your tokens and API keys", type:"Procedure", duree:"15 min", lien:"procedure-tokens.html"},{titre:"Add modules to the morning briefing", type:"Course", duree:"About 2 h", lien:"course-briefing-modules.html"},{titre:"A status screen for your agent on a Pi 5", type:"Course", duree:"About 3 h", lien:"course-status-screen.html"}]},
+     etapes:[{titre:"Build a self-hosted AI agent on a Raspberry Pi", type:"Course", duree:"2 to 4 h", lien:"course-endamagent.html"},{titre:"Protect your tokens and API keys", type:"Procedure", duree:"15 min", lien:"procedure-tokens.html"},{titre:"Add modules to the morning briefing", type:"Course", duree:"About 2 h", lien:"course-briefing-modules.html"},{titre:"A status screen for your agent on a Pi 5", type:"Course", duree:"About 3 h", lien:"course-status-screen.html"}]},
     {titre:"Flipper Zero: myths and reality", type:"Course", niveau:"Beginner", duree:"About 1 hour", statut:"Online", accent:"violet", icone:"flipper", lien:"course-flipper-zero.html",
      resume:"What the Flipper Zero can't do (cars, bank cards, Wi-Fi) and what it really does, on your own hardware. Educational only.",
      tags:["Flipper Zero","Radio","NFC"]},
@@ -333,6 +390,18 @@ footer a:hover{text-decoration:underline}
      tags:["Raspberry Pi","Sense HAT","Scratch","Python"],
      etapes:[{titre:"Sense HAT: first steps with Scratch 3", type:"Course", duree:"About 1 hour", lien:"course-sense-hat-scratch.html"},{titre:"Sense HAT in Python: 4 projects and a weather station", type:"Course", duree:"About 2 hours", lien:"course-sense-hat-python.html"}]}
   ];
+  /* NIVEAU, MATÉRIEL, DURÉE en minutes, par lien : à compléter pour chaque nouveau cours. */
+  const INFO = {
+    "course-discover-raspberry-pi.html":{n:1, m:["pi"], d:60},
+    "course-endamagent.html":{n:1, m:["pi"], d:240},
+    "procedure-tokens.html":{n:1, m:["aucun"], d:15},
+    "course-briefing-modules.html":{n:2, m:["pi"], d:120},
+    "course-status-screen.html":{n:2, m:["pi"], d:180},
+    "course-flipper-zero.html":{n:1, m:["flipper"], d:60},
+    "course-sense-hat-scratch.html":{n:1, m:["pi", "sense"], d:60},
+    "course-sense-hat-python.html":{n:2, m:["pi", "sense"], d:120}
+  };
+  const NIVEAUX = ["", "Beginner", "Intermediate"];
   const ICONES = {
     puce:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><path d="M10 10h4v4h-4z"/>',
     blocs:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/>',
@@ -386,7 +455,7 @@ footer a:hover{text-decoration:underline}
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const grid = document.getElementById("grid");
   const q = document.getElementById("q");
-  const chips = [...document.querySelectorAll(".chip")];
+  const chips = [...document.querySelectorAll(".chip[data-f]")];
   let filtre = "tout";
 
   const carteParcours = c => `<div class="card parcours" style="--a:var(--${esc(c.accent || "cyan")})">
@@ -397,7 +466,7 @@ footer a:hover{text-decoration:underline}
       <div class="kind">${esc(c.type)} · ${esc(c.niveau)} · ${esc(c.duree)}</div>
       <p>${esc(c.resume)}</p>
       <div class="chips">${c.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
-      <ol class="etapes" aria-label="Steps of the path">${c.etapes.map(e => `<li><a href="${esc(e.lien)}"><span><b>${esc(e.titre)}</b><small>${esc(e.type)} · ${esc(e.duree)}</small></span></a></li>`).join("")}</ol>
+      <ol class="etapes" aria-label="Steps of the path">${c.etapes.map(e => `<li${e.hors ? ' class="hors"' : ""}><a href="${esc(e.lien)}"><span><b>${esc(e.titre)}</b><small>${[e.type, NIVEAUX[(INFO[e.lien] || {}).n], e.duree].filter(Boolean).map(esc).join(" · ")}</small></span></a></li>`).join("")}</ol>
       <a class="go" href="${esc(c.lien)}">Start the path <span class="arrow">→</span></a>
     </div>`;
   const carte = c => {
@@ -416,12 +485,29 @@ footer a:hover{text-decoration:underline}
     </${el}>`;
   };
 
+  const fNiv = document.getElementById("f-niv"), fMat = document.getElementById("f-mat"), fDur = document.getElementById("f-dur"), raz = document.getElementById("f-raz");
+  const parts = c => c.etapes || [c];
+  /* Un parcours s'affiche dès qu'une de ses étapes correspond ; les autres étapes sont estompées. */
+  const garde = (c, e, mot) => {
+    const i = INFO[e.lien] || {n:0, m:[], d:0};
+    const [min, max] = fDur.value ? fDur.value.split("-").map(Number) : [0, Infinity];
+    return (filtre === "tout" || e.type === filtre) && (!fNiv.value || i.n === Number(fNiv.value)) &&
+      (!fMat.value || i.m.includes(fMat.value)) && i.d >= min && i.d <= max &&
+      (!mot || [c.titre, c.resume, ...c.tags, e.titre].join(" ").toLowerCase().includes(mot));
+  };
+  const total = COURS.reduce((n, c) => n + parts(c).length, 0);
   const rendre = () => {
     const mot = q.value.trim().toLowerCase();
-    const liste = COURS.filter(c => (filtre === "tout" || c.type === filtre || (c.etapes || []).some(e => e.type === filtre)) &&
-      (!mot || [c.titre, c.resume, ...c.tags, ...(c.etapes || []).map(e => e.titre)].join(" ").toLowerCase().includes(mot)));
+    let n = 0;
+    const liste = COURS.map(c => {
+      const ok = parts(c).map(e => garde(c, e, mot)), k = ok.filter(Boolean).length;
+      n += k;
+      return k ? {...c, etapes: c.etapes && c.etapes.map((e, i) => ({...e, hors: !ok[i]}))} : null;
+    }).filter(Boolean);
     grid.innerHTML = liste.length ? liste.map(carte).join("") :
       `<div class="empty">Nothing matches. Try another word, or show all.</div>`;
+    document.getElementById("compte").textContent = `${n} of ${total} ${total > 1 ? "items" : "item"}`;
+    raz.hidden = n === total;
   };
 
   chips.forEach(b => b.addEventListener("click", () => {
@@ -430,6 +516,14 @@ footer a:hover{text-decoration:underline}
     rendre();
   }));
   q.addEventListener("input", rendre);
+  [fNiv, fMat, fDur].forEach(x => x.addEventListener("change", rendre));
+  raz.addEventListener("click", () => {
+    fNiv.value = fMat.value = fDur.value = q.value = "";
+    filtre = "tout";
+    chips.forEach(x => x.setAttribute("aria-pressed", String(x.dataset.f === "tout")));
+    rendre();
+    q.focus();
+  });
 
   const nb = c => c.etapes ? c.etapes.length : 1;
   const enLigne = COURS.filter(c => c.statut === "Online").reduce((n, c) => n + nb(c), 0);
