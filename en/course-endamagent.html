@@ -242,6 +242,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <td><strong>30 s to over 1 min for 100 words.</strong> Estimate: 4.7 tokens/s in the same measurement, <a href="https://arxiv.org/html/2511.07425v1">2 to 5 tokens/s</a> for models of this size in another study. The first answer takes longer.</td>
 </tr>
 <tr>
+<td>System</td>
+<td><strong>Raspberry Pi OS 64-bit.</strong> Step 1 explains how to install it.</td>
+</tr>
+<tr>
+<td>Linux level</td>
+<td><strong>None.</strong> You copy and paste the commands, and each one is explained.</td>
+</tr>
+<tr>
 <td>Time</td>
 <td><strong>2 to 4 hours.</strong> Downloads included, no coding knowledge needed.</td>
 </tr>
@@ -284,6 +292,45 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 </blockquote>
 <h2 id="how-it-works">How it works</h2>
 <p>You write to the bot from Telegram; it passes your question to the local AI along with the memory of your exchanges and the news. Every morning, the crontab stores the news and then sends you the briefing.</p>
+<p>The example fits in 7 Python files, written in steps 5 and 6:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config.py</code></td>
+<td>Your settings: token, ID, model, town. Stays private.</td>
+</tr>
+<tr>
+<td><code>memoire.py</code></td>
+<td>The SQLite database of conversations and articles.</td>
+</tr>
+<tr>
+<td><code>agent.py</code></td>
+<td>Builds the prompt and queries the local model.</td>
+</tr>
+<tr>
+<td><code>telegram_bot.py</code></td>
+<td>/start, /help, /actu, /status commands and free replies.</td>
+</tr>
+<tr>
+<td><code>actualite.py</code></td>
+<td>Reads the tech RSS feeds every morning.</td>
+</tr>
+<tr>
+<td><code>resume_quotidien.py</code></td>
+<td>Builds and sends the weather and news briefing.</td>
+</tr>
+<tr>
+<td><code>bilan_hebdo.py</code></td>
+<td>Weekly stats and database clean-up.</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="hardware-and-prerequisites">Hardware and prerequisites</h2>
 <p>You need a Raspberry Pi 5 with 8 GB of RAM, a microSD card and a Telegram account. Everything else is free.</p>
 <div class="scroll"><table>
