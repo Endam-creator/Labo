@@ -3,355 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#e3120b">
+<meta name="theme-color" content="#1763a6">
 <title>Les cours Endam Digital</title>
 <link rel="alternate" type="application/rss+xml" title="Les cours Endam Digital" href="feed.xml">
-<meta name="description" content="Apprends l'électronique et l'informatique en manipulant : des cours gratuits pas à pas, du premier Raspberry Pi à ton propre agent IA, avec schémas et code complet.">
-<meta property="og:description" content="Apprends l'électronique et l'informatique en manipulant : des cours gratuits pas à pas, du premier Raspberry Pi à ton propre agent IA, avec schémas et code complet.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap">
-<style>
-/* VOICE celle du labo : tutoiement, direct, un brin joueur
-   IDEA un nouveau projet du labo Endam Digital, au même titre que PronoFoot ou le Grimoire : cours.endam-digital.com
-   PICTURE le Raspberry Pi 5 d'EndamAgent qui envoie le briefing de 8h20 sur un téléphone, en néon cyan-violet
-   COLOUR première version : fond blanc, encre #121212, rouge #e3120b, ardoise #2e6f8e, panneaux #e3ecf0 ; logo du labo
-   TYPE Source Serif 4 pour les titres + Inter
-   LAYOUT barre du labo avec retour, hero centré comme l'accueil, illustration, catalogue en cartes, cours phare, footer identique */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--bg2:light-dark(#e3ecf0,#1a2a32);--card:light-dark(#e3ecf0,#1a2a32);--line:light-dark(#c9d6dc,#2c3f49);--text:light-dark(#121212,#eef3f5);--muted:light-dark(#4a5560,#a9b7bf);--dim:light-dark(#66727c,#7f8f98);--cyan:light-dark(#2e6f8e,#6fb3d2);--blue:light-dark(#24577a,#8cc4e0);--violet:light-dark(#e3120b,#ff5a4f);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#1d4b61);--green:light-dark(#1e8a52,#5ee6a0);--amber:light-dark(#9a5b00,#ffc46b);--grad:var(--red);--r:6px}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:inherit;text-decoration:none}
-svg{max-width:100%}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:700;margin:0;text-wrap:balance}
-p{margin:0}
-.wrap{max-width:1140px;margin:0 auto;padding-inline:20px}
-section[id]{scroll-margin-top:70px}
-nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid color-mix(in srgb,var(--text) 5%,transparent)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;min-height:62px;flex-wrap:wrap}
-.brand{font-family:"Source Serif 4",Georgia,serif;font-weight:700;letter-spacing:.14em;font-size:15px;white-space:nowrap}
-.brand{display:inline-flex;align-items:center;gap:10px}
-.logo{width:46px;height:auto;display:block}
-.brand span{color:var(--red)}
-.brand small{letter-spacing:.04em;font-size:14px;color:var(--muted);font-weight:500;margin-left:8px;padding-left:10px;border-left:1px solid var(--line)}
-nav ul{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted)}
-nav ul a{display:inline-block;padding:8px 0}
-nav ul a:hover{color:var(--text)}
-nav .back{display:inline-flex;align-items:center;gap:6px;color:var(--cyan);padding:6px 12px;border-radius:99px;border:1px solid color-mix(in srgb,var(--cyan) 30%,transparent);background:color-mix(in srgb,var(--cyan) 7%,transparent)}
-.hero{text-align:center;border-top:6px solid var(--red);padding-top:56px;padding-bottom:28px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);border:1px solid color-mix(in srgb,var(--cyan) 25%,transparent);border-radius:99px;padding:6px 14px;margin-bottom:22px}
-.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:none}
-h1{font-size:clamp(32px,5.4vw,58px);line-height:1.08;letter-spacing:-.02em;max-width:940px;margin:0 auto}
-h1 em{font-style:normal;color:var(--red)}
-.nw{white-space:nowrap}
-.lead{color:var(--muted);font-size:17px;max-width:640px;margin:18px auto 0}
-.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-.cta a{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 22px;border-radius:14px;font-weight:600;font-size:15.5px;transition:transform .2s,background .2s}
-.cta a:hover{transform:translateY(-2px)}
-.primary{background:var(--red);color:#fff;box-shadow:0 12px 30px -12px color-mix(in srgb,var(--blue) 60%,transparent)}
-.ghost{border:1px solid var(--line);background:color-mix(in srgb,var(--text) 3%,transparent);color:var(--text)}
-.ghost:hover{background:color-mix(in srgb,var(--text) 7%,transparent)}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 34px;margin-top:30px;color:var(--muted);font-size:14px}
-.stats b{font-family:"Source Serif 4",Georgia,serif;font-size:22px;color:var(--text);margin-right:6px}
-.scene{margin-top:8px;border:1px solid var(--line);border-radius:var(--r);background:radial-gradient(600px 300px at 20% 100%,color-mix(in srgb,var(--cyan) 12%,transparent),transparent 70%),radial-gradient(500px 300px at 90% 0%,color-mix(in srgb,var(--red) 16%,transparent),transparent 70%),var(--bg2);overflow:hidden}
-.scene svg{display:block;width:100%;height:auto}
-.scene p{padding:12px 24px 16px;color:#e6f0f4;background:#1d4b61;font-size:14px}
-section{padding-block:48px}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:24px}
-.tag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:6px}
-h2{font-size:clamp(24px,3.2vw,32px);letter-spacing:-.01em;line-height:1.15}
-.head p{color:var(--muted);max-width:52ch}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
-.chip{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--text) 3%,transparent);color:var(--muted);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
-.chip:hover{color:var(--text)}
-.chip[aria-pressed=true]{color:var(--text);border-color:color-mix(in srgb,var(--cyan) 50%,transparent);background:color-mix(in srgb,var(--cyan) 10%,transparent)}
-#q{min-height:44px;flex:1 1 220px;max-width:360px;font:inherit;font-size:16px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text)}
-#q::placeholder{color:var(--dim)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
-.card{--a:var(--cyan);position:relative;display:flex;flex-direction:column;min-height:280px;padding:26px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 220px at 100% 0%,color-mix(in srgb,var(--a) 22%,transparent),transparent 70%);opacity:.7;transition:opacity .25s;pointer-events:none}
-a.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--a) 55%,var(--line));box-shadow:0 20px 50px -20px color-mix(in srgb,var(--a) 45%,transparent)}
-a.card:hover::before{opacity:1}
-.card>*{position:relative}
-.thumb{margin:-26px -26px 18px;height:150px;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 30%,var(--card)),var(--card) 75%);border-bottom:1px solid var(--line);overflow:hidden}
-.thumb svg{display:block;width:100%;height:100%}
-a.card:hover .thumb svg{transform:scale(1.03)}
-.thumb svg{transition:transform .35s}
-.flow{grid-column:1/-1;border-top:1px solid var(--line);padding-top:24px}
-.flow h3{margin-bottom:16px}
-.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
-.node{position:relative;padding:14px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--text) 3%,transparent)}
-.node b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:16px;color:var(--text)}
-.node code{color:var(--cyan);font-size:13px}
-.node p{font-size:13.5px;color:var(--muted);margin-top:4px}
-.node svg{width:30px;height:30px;margin-bottom:8px;color:var(--a,var(--cyan))}
-.lanes .node:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translate(50%,-50%);color:var(--blue);font-weight:700;z-index:1}
-.below{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
-.below .node{border-style:dashed}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.icon{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;color:var(--a);background:color-mix(in srgb,var(--a) 14%,transparent);border:1px solid color-mix(in srgb,var(--a) 35%,transparent)}
-.icon svg{width:26px;height:26px;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--a) 60%,transparent))}
-.status{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:99px;display:flex;align-items:center;gap:6px;color:var(--green);background:color-mix(in srgb,var(--green) 10%,transparent);border:1px solid color-mix(in srgb,var(--green) 25%,transparent)}
-.status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.status.prep{color:var(--amber);background:color-mix(in srgb,var(--amber) 8%,transparent);border-color:color-mix(in srgb,var(--amber) 25%,transparent)}
-.card h3{font-size:22px;line-height:1.2;margin-bottom:4px}
-.kind{font-size:13px;color:var(--a);font-weight:600;margin-bottom:12px}
-.card p{color:var(--muted);font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 18px}
-.chips span{font-size:12px;color:var(--muted);background:color-mix(in srgb,var(--text) 4%,transparent);border:1px solid var(--line);border-radius:8px;padding:3px 9px}
-.go{margin-top:auto;font-weight:600;font-size:15px;color:var(--text);display:inline-flex;gap:8px}
-.arrow{display:inline-block;transition:transform .2s}
-a.card:hover .arrow{transform:translateX(5px)}
-.soon{margin-top:auto;font-size:14px;color:var(--dim)}
-.notice{margin:22px 0 0;padding:14px 16px;border-radius:var(--r);border:1px solid var(--line);border-left:5px solid var(--cyan);background:var(--card);color:var(--muted);font-size:14.5px;max-width:860px}
-.notice strong{color:var(--text)}
-.flag{width:22px;height:auto;display:block;border-radius:2px;box-shadow:0 0 0 1px var(--line)}
-nav .lang{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--text)}
-nav .kofi{display:inline-flex;align-items:center;gap:6px;color:#fff;background:var(--red);padding:6px 12px;border-radius:99px;font-weight:600}
-nav .kofi svg,.support .btn svg{width:16px;height:16px}
-nav .kofi:hover{filter:brightness(1.08);color:#fff}
-.support{margin-top:22px;padding:22px;border-radius:var(--r);border:1px solid var(--line);border-left:5px solid var(--red);background:var(--card);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;text-align:left}
-.support h3{margin:0 0 4px;font-size:20px}
-.support p{margin:0;color:var(--muted);max-width:60ch}
-.support .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
-.empty{padding:28px;border:1px dashed var(--line);border-radius:var(--r);color:var(--muted)}
-.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 44px;padding:32px;border-radius:var(--r);border:1px solid var(--line);background:radial-gradient(500px 260px at 0% 0%,color-mix(in srgb,var(--blue) 14%,transparent),transparent 70%),var(--card)}
-.feature .lead{margin:14px 0 0;text-align:left}
-.steps{list-style:none;margin:22px 0 0;padding:0}
-.steps li{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
-.steps time{font-family:"Source Serif 4",Georgia,serif;font-size:21px;font-weight:700;line-height:1.2;white-space:nowrap;color:var(--red)}
-.feature .cta{justify-content:flex-start}
-.feature h3{font-size:19px;margin-bottom:12px}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--dim);font-weight:600;font-size:13px}
-td{color:var(--muted)}
-td code{color:var(--cyan);white-space:nowrap;font-size:13.5px}
-.note{font-size:14px;color:var(--dim);margin-top:14px}
-.pme{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 44px;align-items:start}
-.pme .lead{margin:14px 0 0;text-align:left}
-.pme .cta{justify-content:flex-start}
-.uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.uses div{padding:18px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--text) 2%,transparent)}
-.uses h3{font-size:17px;margin-bottom:6px}
-.uses p{color:var(--muted);font-size:14.5px}
-footer{padding:40px 0 50px;background:var(--text);color:var(--bg);font-size:13px;border-top:1px solid color-mix(in srgb,var(--text) 5%,transparent);margin-top:30px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer a:hover{text-decoration:underline}
-.pulse{animation:pulse 2.4s ease-out infinite;transform-origin:center;transform-box:fill-box}
-@keyframes pulse{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.7)}}
-@media(max-width:860px){.feature,.pme{grid-template-columns:minmax(0,1fr)}.lanes{grid-template-columns:repeat(2,minmax(0,1fr))}.lanes .node:nth-child(2)::after{display:none}}
-@media(max-width:480px){.lanes,.below{grid-template-columns:minmax(0,1fr)}.lanes .node:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-12px;transform:translate(50%,50%);display:block}}
-@media(max-width:600px){.brand small{display:none}.uses{grid-template-columns:minmax(0,1fr)}.feature{padding:22px}th,td{padding:6px 4px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none}.card,.cta a,.thumb svg{transition:none}}
-.qui{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.qui>div{display:flex;flex-direction:column;padding:20px;border-radius:var(--r);border:1px solid var(--line);background:var(--card)}
-.qui h3{font-size:19px;margin-bottom:6px}.qui p{color:var(--muted);font-size:15px;margin-bottom:14px}
-.qui a{margin-top:auto;display:inline-flex;gap:8px;align-items:center;min-height:44px;font-weight:600;color:var(--red)}.qui a:hover{text-decoration:underline}
-.fiche{grid-column:1/-1}.fiche h3{margin-bottom:12px}.fiche+.fiche+div .steps{margin-top:0}.fiche .lead{max-width:760px}
-.fiche dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:0}
-.fiche dl div{padding:14px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--text) 3%,transparent)}
-.fiche dt{font-size:13px;color:var(--muted)}.fiche dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
-.fiche dd b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.25;color:var(--text);margin-bottom:4px}
-.fiche .note a,.reflexes a{color:var(--cyan);text-decoration:underline}
-.apercu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.apercu figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
-.apercu figcaption{padding:10px 14px;font-size:13.5px;font-weight:600;border-bottom:1px solid var(--line)}
-.apercu pre{margin:0;padding:14px;font:13px/1.65 ui-monospace,"JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#d7e2ea;background:#0d1117}
-.apercu pre b{color:#6fb3d2;font-weight:600}.apercu pre i{color:#5ee6a0;font-style:normal}
-.filtres{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:-10px 0 16px}
-.filtres label{display:grid;gap:4px;font-size:13px;color:var(--muted);flex:1 1 170px;max-width:240px}
-.filtres select{min-height:44px;font:inherit;font-size:16px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text)}
-.filtres select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.compte{margin:0 0 16px;font-size:14px;color:var(--muted)}
-.etapes li.hors a{border-style:dashed;opacity:.6}
-.reflexes{margin-top:16px;padding:18px 20px;max-width:860px;border:1px solid var(--line);border-radius:var(--r)}
-.reflexes h3{font-size:19px;margin-bottom:8px}.reflexes ul{margin:0;padding-left:20px;color:var(--muted);font-size:15px}.reflexes li{margin:6px 0}.reflexes b{color:var(--text)}
-@media(max-width:860px){.qui,.apercu{grid-template-columns:minmax(0,1fr)}.filtres label{max-width:none}}
-.suivre{margin-top:0;border-left-color:var(--cyan)}.suivre .btn{background:var(--slate)}
-details.reflexes{padding:0}details.reflexes summary{padding:16px 20px;cursor:pointer;font-weight:600}details.reflexes ul{padding:0 20px 18px 40px}details.reflexes summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-.feature .apercu{grid-template-columns:minmax(0,1fr)}
-#grid{grid-auto-flow:dense}@media(min-width:700px){.card.parcours{grid-column:span 2}}.etapes{list-style:none;counter-reset:e;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:4px 0 18px;padding:0}.etapes li{counter-increment:e}.etapes a{display:flex;gap:12px;align-items:flex-start;height:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--text);text-decoration:none;background:color-mix(in srgb,var(--a) 5%,transparent);transition:border-color .2s,transform .2s}.etapes a::before{content:counter(e);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff;background:var(--a)}.etapes a:hover{border-color:var(--a);transform:translateY(-2px)}.etapes b{display:block;font-size:14px;line-height:1.3}.etapes small{color:var(--muted);font-size:12px}.parcours .go{color:var(--a);text-decoration:none}
-</style>
+<meta name="description" content="Apprends l'électronique et l'informatique en manipulant : des cours gratuits pas à pas sur le Raspberry Pi, le Sense HAT et le Flipper Zero, avec schémas et code complet.">
+<meta property="og:description" content="Apprends l'électronique et l'informatique en manipulant : des cours gratuits pas à pas sur le Raspberry Pi, le Sense HAT et le Flipper Zero, avec schémas et code complet.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="style.css">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:image" content="https://labo.endam-digital.com/og-image.png"><link rel="canonical" href="https://labo.endam-digital.com/">
 </head>
-<body>
+<body class="home">
+<header class="site"><div class="wrap">
+  <a class="brand" href="#top"><img class="logo" src="logo.webp" alt="" width="44" height="32">Endam Digital, les cours</a>
+  <nav><ul><li><a href="#catalogue">Les cours</a></li><li><a href="https://endam-digital.com/">Le labo</a></li><li><a href="https://ko-fi.com/endam_digital">Soutenir</a></li><li><a href="en/index.html" hreflang="en" lang="en">English</a></li></ul></nav>
+</div></header>
 
-<nav>
-  <div class="wrap">
-    <a href="#top" class="brand"><img class="logo" src="data:image/webp;base64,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" alt="Logo Endam Digital" width="46" height="33">ENDAM <span>DIGITAL</span><small>Cours</small></a>
-    <ul>
-      <li><a href="#catalogue">Les cours</a></li>
-      <li><a href="#endamagent">Cours phare</a></li>
-      <li><a class="lang" href="en/index.html" hreflang="en" lang="en" title="Read in English"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><path d="M0 0h60v30H0z" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="#C8102E" stroke-width="2.5"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg><span>EN</span></a></li>
-      <li><a class="kofi" href="https://ko-fi.com/endam_digital"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M7 2v3M11 2v3M15 2v3"/></svg>Soutenir</a></li>
-      <li><a class="back" href="https://endam-digital.com/">← Le labo</a></li>
-    </ul>
-  </div>
-</nav>
-
-<header class="hero wrap" id="top">
-  <div class="eyebrow"><i></i> Un projet du labo</div>
-  <h1>Apprends l'électronique et l'informatique <em><span class="nw">en manipulant.</span></em></h1>
-  <p class="lead">Les cours du labo Endam Digital t'emmènent pas à pas, de ton premier Raspberry Pi jusqu'à ton propre agent IA, en passant par le Sense HAT et le Flipper Zero. Chaque parcours a des schémas, le code complet et les commandes une par une. Il est tiré de projets qui tournent vraiment.</p>
-  <div class="cta">
-    <a class="primary" href="#catalogue">Voir les cours <span class="arrow">→</span></a>
-    <a class="ghost" href="#endamagent">Commencer par EndamAgent</a>
-  </div>
-  <div class="stats" id="stats"></div>
-</header>
-
+<div class="hero etabli" id="top"><picture><source media="(max-width:1000px)" srcset="img/etabli2-m-fr.jpg" width="1000" height="860"><img src="img/etabli2-fr.jpg" width="2400" height="1000" alt="Un établi bleu avec un Raspberry Pi 5, un écran météo, un Sense HAT allumé et un Flipper Zero"></picture>
 <div class="wrap">
-  <div class="scene">
-    <svg viewBox="0 0 1000 400" role="img" aria-label="Un Raspberry Pi 5 relié par le réseau à un téléphone qui reçoit le briefing du matin">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a82a5"/><stop offset=".55" stop-color="#2e6f8e"/><stop offset="1" stop-color="#1d4b61"/></linearGradient>
-        <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#2e6f8e"/><stop offset="1" stop-color="#245a74"/></linearGradient>
-        <linearGradient id="pcb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23503b"/><stop offset="1" stop-color="#143122"/></linearGradient>
-        <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f6f8"/><stop offset="1" stop-color="#a3afb7"/></linearGradient>
-        <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f9fb"/><stop offset="1" stop-color="#dfe8ee"/></linearGradient>
-        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0e14" stop-opacity=".0"/><stop offset="1" stop-color="#0b0e14" stop-opacity=".55"/></linearGradient>
-        <pattern id="trace" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 12h10l4-4h10M12 0v6M18 24v-8" stroke="#3a7457" stroke-width="1.4" fill="none"/></pattern>
-        <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#ffffff" opacity=".12"/></pattern>
-        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
-      </defs>
-      <rect width="1000" height="400" fill="url(#sky)"/>
-      <rect width="1000" height="400" fill="url(#dots)"/>
-      <circle cx="300" cy="200" r="190" fill="#ffffff" opacity=".10" filter="url(#glow)"/>
-      <circle cx="860" cy="170" r="150" fill="#e3120b" opacity=".18" filter="url(#glow)"/>
-      <rect y="340" width="1000" height="60" fill="url(#floor)"/>
-      <path d="M0 340H1000" stroke="#ffffff" stroke-opacity=".08"/>
-      <!-- Raspberry Pi 5 -->
-      <g transform="translate(66 76) scale(.92)"><ellipse cx="225" cy="300" rx="245" ry="14" fill="#05070b" opacity=".45"/><rect x="0" y="7" width="430" height="283" rx="14" fill="#0d2418"/><rect x="0" y="0" width="430" height="283" rx="14" fill="url(#pcb)"/><rect x="0" y="0" width="430" height="283" rx="14" fill="url(#trace)" opacity=".6"/><rect x="8" y="0" width="414" height="4" rx="2" fill="#4d8a6c"/><g fill="#0d1d16" stroke="#d4b964" stroke-width="3"><circle cx="18" cy="18" r="7"/><circle cx="311" cy="18" r="7"/><circle cx="18" cy="265" r="7"/><circle cx="311" cy="265" r="7"/></g><rect x="38" y="8" width="256" height="27" rx="3" fill="#111"/><g fill="#d4b964"><rect x="44.0" y="13" width="6" height="6"/><rect x="44.0" y="24" width="6" height="6"/><rect x="56.4" y="13" width="6" height="6"/><rect x="56.4" y="24" width="6" height="6"/><rect x="68.8" y="13" width="6" height="6"/><rect x="68.8" y="24" width="6" height="6"/><rect x="81.2" y="13" width="6" height="6"/><rect x="81.2" y="24" width="6" height="6"/><rect x="93.6" y="13" width="6" height="6"/><rect x="93.6" y="24" width="6" height="6"/><rect x="106.0" y="13" width="6" height="6"/><rect x="106.0" y="24" width="6" height="6"/><rect x="118.4" y="13" width="6" height="6"/><rect x="118.4" y="24" width="6" height="6"/><rect x="130.8" y="13" width="6" height="6"/><rect x="130.8" y="24" width="6" height="6"/><rect x="143.2" y="13" width="6" height="6"/><rect x="143.2" y="24" width="6" height="6"/><rect x="155.6" y="13" width="6" height="6"/><rect x="155.6" y="24" width="6" height="6"/><rect x="168.0" y="13" width="6" height="6"/><rect x="168.0" y="24" width="6" height="6"/><rect x="180.4" y="13" width="6" height="6"/><rect x="180.4" y="24" width="6" height="6"/><rect x="192.8" y="13" width="6" height="6"/><rect x="192.8" y="24" width="6" height="6"/><rect x="205.2" y="13" width="6" height="6"/><rect x="205.2" y="24" width="6" height="6"/><rect x="217.6" y="13" width="6" height="6"/><rect x="217.6" y="24" width="6" height="6"/><rect x="230.0" y="13" width="6" height="6"/><rect x="230.0" y="24" width="6" height="6"/><rect x="242.4" y="13" width="6" height="6"/><rect x="242.4" y="24" width="6" height="6"/><rect x="254.8" y="13" width="6" height="6"/><rect x="254.8" y="24" width="6" height="6"/><rect x="267.2" y="13" width="6" height="6"/><rect x="267.2" y="24" width="6" height="6"/><rect x="279.6" y="13" width="6" height="6"/><rect x="279.6" y="24" width="6" height="6"/></g><rect x="104" y="80" width="104" height="104" rx="7" fill="#0f2019"/><rect x="110" y="86" width="92" height="92" rx="5" fill="url(#metal)"/><rect x="110" y="86" width="92" height="6" rx="3" fill="#fff" opacity=".7"/><text x="156" y="138" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12" fill="#52616b">BCM2712</text><rect x="226" y="92" width="72" height="54" rx="3" fill="#0b0f0d"/><rect x="232" y="168" width="54" height="54" rx="3" fill="#0b0f0d"/><text x="262" y="124" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#6f8a7c">RAM</text><text x="259" y="199" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12" fill="#6f8a7c">RP1</text><rect x="40" y="96" width="34" height="34" rx="3" fill="#0b0f0d"/><rect x="302" y="46" width="22" height="12" rx="2" fill="#e9e4d6"/><rect x="350" y="42" width="102" height="64" rx="3" fill="url(#metal)"/><rect x="368" y="52" width="72" height="14" rx="2" fill="#1a1a1a"/><rect x="368" y="80" width="72" height="14" rx="2" fill="#1a1a1a"/><rect x="350" y="114" width="102" height="64" rx="3" fill="url(#metal)"/><rect x="368" y="124" width="72" height="14" rx="2" fill="#2b5fd9"/><rect x="368" y="152" width="72" height="14" rx="2" fill="#2b5fd9"/><rect x="344" y="188" width="108" height="88" rx="3" fill="url(#metal)"/><rect x="364" y="204" width="72" height="50" rx="2" fill="#2b3338"/><circle cx="374" cy="266" r="5" fill="#5ee6a0"/><circle cx="374" cy="266" r="9" fill="#5ee6a0" opacity=".3" class="pulse"/><circle cx="426" cy="266" r="5" fill="#f2b84b"/><rect x="36" y="258" width="44" height="30" rx="9" fill="url(#metal)"/><rect x="45" y="268" width="26" height="9" rx="4.5" fill="#2b3338"/><rect x="104" y="260" width="34" height="27" rx="4" fill="url(#metal)"/><rect x="111" y="269" width="20" height="9" rx="2" fill="#2b3338"/><rect x="150" y="260" width="34" height="27" rx="4" fill="url(#metal)"/><rect x="157" y="269" width="20" height="9" rx="2" fill="#2b3338"/><rect x="200" y="262" width="46" height="15" rx="2" fill="#e9e4d6"/><rect x="204" y="266" width="38" height="4" fill="#333"/><rect x="256" y="262" width="46" height="15" rx="2" fill="#e9e4d6"/><rect x="260" y="266" width="38" height="4" fill="#333"/><rect x="-5" y="150" width="17" height="80" rx="2" fill="#e9e4d6"/><rect x="0" y="156" width="4" height="68" fill="#333"/><rect x="-9" y="240" width="13" height="16" rx="3" fill="#c9ced3"/><text x="30" y="70" font-family="Inter,sans-serif" font-weight="700" font-size="18" fill="#ffffff" opacity=".92">Raspberry Pi 5</text><text x="156" y="208" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#cfe6d9">Ollama · llama3.2:3b</text></g>
-      <!-- ondes réseau -->
-      <g transform="translate(600 205)" fill="none" stroke-linecap="round">
-        <path d="M0 0 C45 -46 110 -46 155 0" stroke="#ffffff" stroke-opacity=".85" stroke-width="3" stroke-dasharray="2 11"/>
-        <circle cx="78" cy="-34" r="16" stroke="#ffd2cf" stroke-width="2.5" class="pulse"/>
-        <g transform="translate(78 -70)" stroke="#ffffff" stroke-width="3" opacity=".9"><path d="M-16 0a22 22 0 0 1 32 0"/><path d="M-9 8a12 12 0 0 1 18 0"/><circle cx="0" cy="16" r="1.5" fill="#fff"/></g>
-      </g>
-      <!-- téléphone -->
-      <g transform="translate(770 30)">
-        <ellipse cx="95" cy="318" rx="112" ry="12" fill="#05070b" opacity=".45"/>
-        <rect x="0" y="0" width="190" height="310" rx="26" fill="#111"/>
-        <rect x="9" y="9" width="172" height="292" rx="19" fill="url(#scr)"/>
-        <rect x="70" y="16" width="50" height="8" rx="4" fill="#111"/>
-        <rect x="9" y="32" width="172" height="36" fill="url(#g)"/>
-        <circle cx="31" cy="50" r="11" fill="#e3120b"/>
-        <text x="31" y="55" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="12" fill="#fff">E</text>
-        <text x="50" y="55" font-family="Inter,sans-serif" font-weight="700" font-size="14" fill="#fff">EndamAgent</text>
-        <g font-family="Inter,sans-serif" font-size="13" fill="#1d2a30">
-          <rect x="18" y="80" width="152" height="88" rx="12" fill="#ffffff"/>
-          <text x="28" y="100" font-weight="700">Briefing 8h20</text>
-          <text x="28" y="120">Météo : 6°, nuageux</text>
-          <text x="28" y="139">8 actus tech du jour</text>
-          <text x="28" y="158" fill="#2e6f8e">Numerama, Korben…</text>
-          <rect x="70" y="180" width="100" height="34" rx="12" fill="#e3120b"/>
-          <text x="86" y="202" fill="#fff">/status</text>
-          <rect x="18" y="224" width="142" height="56" rx="12" fill="#ffffff"/>
-          <text x="28" y="246">Tout tourne.</text>
-          <text x="28" y="266" fill="#5a6870">Bilan dimanche 9h</text>
-        </g>
-      </g>
-    </svg>
-    <p>Le cours phare : EndamAgent, un agent IA hébergé à la maison sur un Raspberry Pi 5, qui t'écrit sur Telegram chaque matin. Message d'exemple.</p>
-  </div>
-</div>
+  <h1>Apprends l'électronique et l'informatique en manipulant</h1>
+  <p class="lead">Des tutos pas à pas pour découvrir le Raspberry Pi, le programmer avec un Sense HAT et comprendre ce que fait vraiment le Flipper Zero. Chaque cours donne ses schémas, son code et ses commandes.</p>
+  <p class="info">Tout est gratuit et sans inscription.</p>
+  <a class="btn" href="#catalogue">Voir les cours</a>
+</div></div>
 
-<section id="pour-qui" class="wrap" style="padding-bottom:0">
-  <div class="head"><h2>Par où commencer ?</h2></div>
-  <div class="qui">
-    <div><h3>Tu débutes</h3><p>Tu n'as jamais touché un Raspberry Pi. Tu découvres la carte, le matériel utile et la première installation en 1 h environ.</p><a href="cours-decouvrir-raspberry-pi.html">Découvrir le Raspberry Pi <span class="arrow">→</span></a></div>
-    <div><h3>Tu bidouilles ou tu étudies</h3><p>Tu veux un vrai projet à construire et à montrer. Tu montes un agent IA qui tourne chez toi, en 2 à 4 h.</p><a href="cours-endampi.html">Tester le tuto EndamAgent <span class="arrow">→</span></a></div>
-    <div><h3>Tu as déjà du code en ligne</h3><p>Un bot, un script, un dépôt GitHub ? Vérifie en 15 min que tes clés ne traînent pas dedans.</p><a href="procedure-tokens.html">Protéger mes clés <span class="arrow">→</span></a></div>
-  </div>
+<main class="wrap">
+<section id="pour-qui">
+  <h2>Par où commencer ?</h2>
+  <div class="start"><div><h3>Tu débutes</h3><p>Tu n'as jamais touché un Raspberry Pi. Tu découvres la carte, le matériel utile et la première installation en 1 h environ.</p><a href="cours-decouvrir-raspberry-pi.html">Découvrir le Raspberry Pi</a></div><div><h3>Tu veux programmer</h3><p>Tu as un Pi et un Sense HAT. Tu fais tes premiers projets avec des blocs Scratch, seul ou en famille, en 1 h environ.</p><a href="cours-sense-hat-scratch.html">Commencer avec Scratch</a></div><div><h3>Tu as un Flipper Zero</h3><p>Ou tu en as vu un en vidéo. Tu fais le tri entre les légendes et ce qu'il sait faire, sur ton propre matériel.</p><a href="cours-flipper-zero.html">Mythes et réalité</a></div></div></div>
 </section>
 
-<section id="catalogue" class="wrap">
-  <div class="head">
-    <div><span class="tag">Catalogue</span><h2>Les cours et procédures</h2></div>
-    <p>Un cours, c'est un projet de A à Z. Une procédure, c'est une tâche précise réglée en quelques étapes. Dans les deux cas, ce sont des exemples à adapter, pas la seule façon de faire.</p>
-  </div>
-  <div class="tools" role="group" aria-label="Filtrer les cours">
-    <button class="chip" type="button" data-f="tout" aria-pressed="true">Tout</button>
-    <button class="chip" type="button" data-f="Cours" aria-pressed="false">Cours</button>
-    <button class="chip" type="button" data-f="Procédure" aria-pressed="false">Procédures</button>
-    <input id="q" type="search" placeholder="Chercher : Raspberry, Telegram, sécurité…" aria-label="Chercher un cours">
-  </div>
-  <div class="filtres" role="group" aria-label="Affiner la liste">
-    <label for="f-niv">Niveau<select id="f-niv"><option value="">Tous</option><option value="1">Débutant</option><option value="2">Intermédiaire</option></select></label>
-    <label for="f-mat">Matériel<select id="f-mat"><option value="">Tous</option><option value="pi">Raspberry Pi</option><option value="sense">Sense HAT</option><option value="flipper">Flipper Zero</option><option value="aucun">Sans matériel dédié</option></select></label>
-    <label for="f-dur">Durée<select id="f-dur"><option value="">Toutes</option><option value="0-60">1 h ou moins</option><option value="61-180">2 à 3 h</option><option value="181-9999">Jusqu'à 4 h</option></select></label>
-    <button class="chip" type="button" id="f-raz" hidden>Effacer les filtres</button>
+<section id="catalogue">
+  <h2>Les cours</h2>
+  <p class="intro">Chaque cours est un exemple à adapter à ton matériel et à tes envies, pas la seule façon de faire.</p>
+  <div class="outils">
+    <label class="cherche" for="q">Chercher<input id="q" type="search" placeholder="Raspberry, capteur…"></label>
+    <label for="f-type" hidden>Type<select id="f-type"><option value="tout">Tous</option><option value="Cours">Cours</option><option value="Procédure">Procédures</option></select></label>
+    <label for="f-niv">Niveau<select id="f-niv"><option value="">Tous</option><option value="1">Débutant</option><option value="2">Intermédiaire</option></select></label><label for="f-mat">Matériel<select id="f-mat"><option value="">Tous</option><option value="pi">Raspberry Pi</option><option value="sense">Sense HAT</option><option value="flipper">Flipper Zero</option></select></label><label for="f-dur">Durée<select id="f-dur"><option value="">Toutes</option><option value="0-60">1 h ou moins</option><option value="61-180">Plus d'1 h</option></select></label>
+    <button type="button" id="f-raz" hidden>Effacer les filtres</button>
   </div>
   <p class="compte" id="compte" role="status"></p>
-  <div class="grid" id="grid"></div>
-  <p class="notice" role="note"><strong>À titre informatif.</strong> Les cours et procédures présentent des exemples de configuration utilisés dans le labo. Adapte-les à ton matériel et à tes besoins, vérifie la documentation officielle des outils cités, et garde à l'esprit que tu restes responsable de ce que tu installes et de la sécurité de tes clés.</p>
-  <details class="reflexes">
-    <summary>Les réflexes avant de brancher</summary>
-    <ul>
-      <li><b>N'ouvre aucun port sur ta box.</b> Le bot va chercher ses messages chez Telegram, rien n'a besoin d'entrer. SSH et l'écran de statut restent sur ton réseau local.</li>
-      <li><b>Reste léger avec les services des autres.</b> Une lecture des flux RSS par jour suffit, et Telegram recommande de ne pas dépasser <a href="https://core.telegram.org/bots/faq">un message par seconde</a> dans une même conversation.</li>
-      <li><b>Respecte les contenus.</b> Le briefing garde des titres, de courts extraits et des liens, pour ton usage personnel. Avant de republier quoi que ce soit, lis les conditions du site source.</li>
-      <li><b>Radio et NFC : ton matériel, ou une autorisation écrite.</b> Les fréquences permises et la loi changent selon le pays. <a href="cours-flipper-zero.html">Le cours Flipper Zero</a> détaille le cadre en France.</li>
-    </ul>
-  </details>
+  <div class="liste" id="grid"></div>
+  <p class="legende">La résistance devant chaque cours donne sa durée en minutes, dans le code des couleurs. Marron, rouge, marron : 12 × 10, donc 120 minutes, soit 2 h. L'anneau doré, c'est la tolérance.</p>
 </section>
 
-<section id="endamagent" class="wrap">
-  <div class="feature">
-    <div class="fiche">
-      <span class="tag">Cours phare</span>
-      <h2>EndamAgent : ton agent IA auto-hébergé sur Raspberry Pi 5</h2>
-      <p class="lead">On part d'une carte nue et on arrive à un assistant qui répond sur Telegram, garde la mémoire des échanges et envoie tout seul ses messages programmés. Zéro cloud pour l'IA, et chaque commande est donnée.</p>
-    </div>
-    <div class="fiche">
-      <h3>Avant de te lancer</h3>
-      <dl>
-        <div><dt>Carte</dt><dd><b>Raspberry Pi 5, 8 Go</b>4 Go de RAM, c'est trop juste pour ce modèle.</dd></div>
-        <div><dt>Stockage</dt><dd><b>microSD 64 Go</b>Environ 10 Go utilisés. Un SSD est plus rapide.</dd></div>
-        <div><dt>Refroidissement</dt><dd><b>Ventilateur actif</b>L'IA fait chauffer le processeur.</dd></div>
-        <div><dt>Vitesse de réponse</dt><dd><b>30 s à plus d'1 min</b>Pour une réponse d'environ 100 mots.</dd></div>
-        <div><dt>Temps à prévoir</dt><dd><b>2 à 4 h</b>Niveau débutant, téléchargements compris.</dd></div>
-      </dl>
-      <p class="note">La vitesse est une estimation à partir de mesures publiées sur Pi 5 (<a href="https://stratospherelinuxips.readthedocs.io/en/develop/immune/research_rpi_llm_performance.html">4,7 tokens/s pour llama3.2:3b</a>, <a href="https://arxiv.org/html/2511.07425v1">2 à 5 tokens/s pour les modèles de cette taille</a>). La première réponse est plus longue, le temps de charger le modèle.</p>
-    </div>
-    <div>
-      <ol class="steps">
-        <li><time>8h00</time><div>Le script de veille lit les flux RSS tech et range les articles en base SQLite, sans doublons.</div></li>
-        <li><time>8h20</time><div>Le briefing part sur Telegram : la météo et 8 actus avec leurs liens.</div></li>
-        <li><time>Dim. 9h</time><div>Le bilan de la semaine arrive, et la base fait le ménage des vieux articles.</div></li>
-        <li><time>24h/24</time><div>Le bot répond à tes questions avec un modèle local, et à toi seul.</div></li>
-      </ol>
-      <div class="cta"><a class="primary" href="cours-endampi.html">Ouvrir le tuto complet <span class="arrow">→</span></a></div>
-      <p class="note">Le schéma complet, les 7 fichiers et le dépannage sont dans le tuto.</p>
-    </div>
-    <div>
-      <h3>Ce que tu verras à l'écran</h3>
-      <div class="apercu">
-        <figure><figcaption>Les journaux de l'agent</figcaption><pre><b>$ systemctl is-active telegram-agent</b>
-<i>active</i>
-<b>$ sudo journalctl -u telegram-agent -n 1 -o cat</b>
-2026-12-21 07:58:04,702 - INFO - Application started
-<b>$ tail -n 1 actualite.log</b>
-✅ 20 articles parcourus
-<b>$ tail -n 1 resume.log</b>
-✅ Briefing envoyé</pre></figure>
-      </div>
-      <p class="note">Exemple : les messages sont ceux du code du tuto, les horaires sont fictifs.</p>
-    </div>
+<section id="avant" class="avant">
+  <div><img src="img/carte-sd.jpg" width="1080" height="720" loading="lazy" alt="Le dos d'un Raspberry Pi avec sa carte microSD, sur un tapis de découpe bleu"></div>
+  <div><h2>Avant de brancher</h2><ul><li><b>Câble toujours le Pi éteint.</b> L'alimentation est débranchée avant de toucher à quoi que ce soit.</li><li><b>Les broches GPIO fonctionnent en 3,3 V.</b> Ne relie jamais une broche 5 V à une broche GPIO : c'est la façon la plus sûre de détruire la puce.</li><li><b>Vérifie deux fois ton câblage.</b> Compare-le au schéma avant d'allumer. <a href="cours-decouvrir-raspberry-pi.html">Le premier cours</a> donne toutes les règles.</li><li><b>Radio et NFC : ton matériel, ou une autorisation écrite.</b> Les fréquences permises et la loi changent selon le pays. <a href="cours-flipper-zero.html">Le cours Flipper Zero</a> détaille le cadre en France.</li></ul>
   </div>
 </section>
 
-<section id="suivre" class="wrap" style="padding-block:8px 0"><div class="support suivre"><div><h3>Suivre le labo</h3><p>Abonne-toi au flux RSS pour voir passer les nouveaux cours, sans compte ni adresse e-mail. Colle le lien dans ton lecteur, ou dans <code>FLUX_RSS</code> si tu as construit EndamAgent.</p></div><a class="btn" href="feed.xml">Flux RSS</a></div></section>
+<section class="fin">
+  <div><h2>Suivre le labo</h2><p>Abonne-toi au flux RSS pour voir passer les nouveaux cours, sans compte ni adresse e-mail. Colle le lien dans ton lecteur.</p><a href="feed.xml">Flux RSS</a></div>
+  <div><h2>Soutenir le labo</h2><p>Les cours sont gratuits. Si un tuto t'a aidé, un petit don sur Ko-fi aide à acheter du matériel à tester et à préparer de nouveaux tutos.</p><a href="https://ko-fi.com/endam_digital">Faire un don sur Ko-fi</a></div>
+  <p class="avis" style="grid-column:1/-1;margin:0"><strong>À titre informatif.</strong> Les cours présentent des exemples de configuration utilisés dans le labo. Adapte-les à ton matériel et à tes besoins, vérifie la documentation officielle des outils cités, et garde à l'esprit que tu restes responsable de ce que tu installes et de la sécurité de tes clés.</p>
+</section>
+</main>
 
-<section id="soutenir" class="wrap" style="padding-block:8px 24px"><div class="support"><div><h3>Soutenir le labo</h3><p>Les cours sont gratuits. Si un tuto t'a aidé, un petit don sur Ko-fi aide à acheter du matériel à tester et à préparer de nouveaux tutos.</p></div><a class="btn" href="https://ko-fi.com/endam_digital"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M7 2v3M11 2v3M15 2v3"/></svg>Faire un don sur Ko-fi</a></div></section>
-
-<footer id="contact">
-  <div class="wrap">
+<footer>
+  <div class="wrap"><p class="credit">Photos : <a href="https://github.com/raspberrypi/documentation">Raspberry Pi Ltd</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>. Détourage, montage et textes à l'écran : Endam Digital, messages d'exemple. Photo : <a href="https://github.com/raspberrypilearning/build-your-own-weather-station">Raspberry Pi Foundation</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>, recadrée.</p>
     <span>© 2026 Endam Digital · Les cours, un projet du labo · Contenus à titre informatif</span>
     <span><a href="https://endam-digital.com/">Le labo</a> · <a href="https://endam-digital.com/#projets">Les projets</a> · <a href="https://endam-digital.com/soutenir/">Soutenir</a> · <a href="https://endam-digital.com/mentions-legales/">Mentions légales</a></span>
   </div>
@@ -360,116 +70,55 @@ details.reflexes{padding:0}details.reflexes summary{padding:16px 20px;cursor:poi
 <script>
 {
   /* AJOUTER UN COURS : copie un bloc { … } dans COURS et remplis les champs.
-     type : "Cours" ou "Procédure". statut : "En ligne" (avec lien) ou "En préparation".
-     accent : couleur de la carte (cyan, blue, violet). icone : clé de ICONES. */
+     type : "Cours" ou "Procédure". statut : "En ligne" (avec lien) ou "En préparation". */
   const COURS = [
     {titre:"Découvrir le Raspberry Pi : c'est quoi, et qu'est-ce qu'on en fait ?", type:"Cours", niveau:"Débutant", duree:"1 h environ", statut:"En ligne", accent:"cyan", icone:"intro", lien:"cours-decouvrir-raspberry-pi.html",
      resume:"Le point de départ : ce qu'est un Raspberry Pi, son histoire, les modèles, ce qu'il permet de faire, le matériel et la première installation.",
      tags:["Raspberry Pi","Raspberry Pi OS","Imager"]},
-    {titre:"Parcours EndamAgent : ton agent IA à la maison", type:"Parcours", niveau:"Débutant à intermédiaire", duree:"4 étapes", statut:"En ligne", accent:"cyan", icone:"puce", lien:"cours-endampi.html",
-     resume:"Tout ce qui concerne l'agent IA, dans l'ordre : tu le construis, tu protèges ses clés, tu enrichis son briefing, puis tu lui donnes un écran.",
-     tags:["Raspberry Pi","IA locale","Telegram","Python"],
-     etapes:[{titre:"Créer un agent IA auto-hébergé sur Raspberry Pi", type:"Cours", duree:"2 à 4 h", lien:"cours-endampi.html"},{titre:"Protéger ses tokens et clés API", type:"Procédure", duree:"15 min", lien:"procedure-tokens.html"},{titre:"Ajouter des modules au briefing du matin", type:"Cours", duree:"2 h environ", lien:"cours-modules-briefing.html"},{titre:"Un écran de statut pour ton agent sur Pi 5", type:"Cours", duree:"3 h environ", lien:"cours-ecran-statut.html"}]},
-    {titre:"Flipper Zero : mythes et réalité", type:"Cours", niveau:"Débutant", duree:"1 h environ", statut:"En ligne", accent:"violet", icone:"flipper", lien:"cours-flipper-zero.html",
-     resume:"Ce que le Flipper Zero ne peut pas faire (voitures, cartes bancaires, Wi-Fi) et ce qu'il fait vraiment, sur ton propre matériel. À titre éducatif.",
-     tags:["Flipper Zero","Radio","NFC"]},
     {titre:"Parcours Sense HAT : capteurs et LED en Scratch puis en Python", type:"Parcours", niveau:"Débutant à intermédiaire", duree:"2 étapes", statut:"En ligne", accent:"blue", icone:"sensehat", lien:"cours-sense-hat-scratch.html",
      resume:"Le Sense HAT de A à Z : tu commences en blocs avec Scratch 3, puis tu passes au vrai code en Python jusqu'à une station météo qui tient son journal.",
      tags:["Raspberry Pi","Sense HAT","Scratch","Python"],
-     etapes:[{titre:"Sense HAT : premiers pas avec Scratch 3", type:"Cours", duree:"1 h environ", lien:"cours-sense-hat-scratch.html"},{titre:"Sense HAT en Python : 4 projets et une station météo", type:"Cours", duree:"2 h environ", lien:"cours-sense-hat-python.html"}]}
+     etapes:[{titre:"Sense HAT : premiers pas avec Scratch 3", type:"Cours", duree:"1 h environ", lien:"cours-sense-hat-scratch.html"},{titre:"Sense HAT en Python : 4 projets et une station météo", type:"Cours", duree:"2 h environ", lien:"cours-sense-hat-python.html"}]},
+    {titre:"Flipper Zero : mythes et réalité", type:"Cours", niveau:"Débutant", duree:"1 h environ", statut:"En ligne", accent:"violet", icone:"flipper", lien:"cours-flipper-zero.html",
+     resume:"Ce que le Flipper Zero ne peut pas faire (voitures, cartes bancaires, Wi-Fi) et ce qu'il fait vraiment, sur ton propre matériel. À titre éducatif.",
+     tags:["Flipper Zero","Radio","NFC"]}
   ];
   /* NIVEAU, MATÉRIEL, DURÉE en minutes, par lien : à compléter pour chaque nouveau cours. */
   const INFO = {
     "cours-decouvrir-raspberry-pi.html":{n:1, m:["pi"], d:60},
-    "cours-endampi.html":{n:1, m:["pi"], d:240},
-    "procedure-tokens.html":{n:1, m:["aucun"], d:15},
-    "cours-modules-briefing.html":{n:2, m:["pi"], d:120},
-    "cours-ecran-statut.html":{n:2, m:["pi"], d:180},
     "cours-flipper-zero.html":{n:1, m:["flipper"], d:60},
     "cours-sense-hat-scratch.html":{n:1, m:["pi", "sense"], d:60},
     "cours-sense-hat-python.html":{n:2, m:["pi", "sense"], d:120}
   };
   const NIVEAUX = ["", "Débutant", "Intermédiaire"];
-  const ICONES = {
-    puce:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><path d="M10 10h4v4h-4z"/>',
-    blocs:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/>',
-    cadenas:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 15v2"/>',
-    ecran:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M7 12l3-3 2 2 4-4"/>',
-    flipper:'<rect x="2" y="7" width="20" height="10" rx="4"/><rect x="5" y="9.5" width="7" height="5" rx="1"/><circle cx="17" cy="12" r="2.2"/>',
-    sensehat:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 7h2v2H7zM11 7h2v2h-2zM15 7h2v2h-2zM7 11h2v2H7zM15 11h2v2h-2zM7 15h2v2H7zM11 15h2v2h-2zM15 15h2v2h-2z"/>',
-    sensepy:'<path d="M8 6l-5 6 5 6"/><path d="M16 6l5 6-5 6"/><path d="M13.5 4l-3 16"/>',
-    intro:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01"/>'
-  };
-  const V = 'viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"';
-  const THUMBS = {
-    puce:`<svg ${V}><defs><linearGradient id="tp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23503b"/><stop offset="1" stop-color="#143122"/></linearGradient></defs>
-      <g transform="translate(26 24) scale(.4)"><ellipse cx="225" cy="300" rx="245" ry="14" fill="#05070b" opacity=".45"/><rect x="0" y="7" width="430" height="283" rx="14" fill="#0d2418"/><rect x="0" y="0" width="430" height="283" rx="14" fill="url(#tp)"/><rect x="8" y="0" width="414" height="4" rx="2" fill="#4d8a6c"/><g fill="#0d1d16" stroke="#d4b964" stroke-width="3"><circle cx="18" cy="18" r="7"/><circle cx="311" cy="18" r="7"/><circle cx="18" cy="265" r="7"/><circle cx="311" cy="265" r="7"/></g><rect x="38" y="8" width="256" height="27" rx="3" fill="#111"/><g fill="#d4b964"><rect x="44" y="13" width="244" height="6"/><rect x="44" y="24" width="244" height="6"/></g><rect x="104" y="80" width="104" height="104" rx="7" fill="#0f2019"/><rect x="110" y="86" width="92" height="92" rx="5" fill="#dfe6ee"/><rect x="110" y="86" width="92" height="6" rx="3" fill="#fff" opacity=".7"/><rect x="226" y="92" width="72" height="54" rx="3" fill="#0b0f0d"/><rect x="232" y="168" width="54" height="54" rx="3" fill="#0b0f0d"/><rect x="40" y="96" width="34" height="34" rx="3" fill="#0b0f0d"/><rect x="302" y="46" width="22" height="12" rx="2" fill="#e9e4d6"/><rect x="350" y="42" width="102" height="64" rx="3" fill="#dfe6ee"/><rect x="368" y="52" width="72" height="14" rx="2" fill="#1a1a1a"/><rect x="368" y="80" width="72" height="14" rx="2" fill="#1a1a1a"/><rect x="350" y="114" width="102" height="64" rx="3" fill="#dfe6ee"/><rect x="368" y="124" width="72" height="14" rx="2" fill="#2b5fd9"/><rect x="368" y="152" width="72" height="14" rx="2" fill="#2b5fd9"/><rect x="344" y="188" width="108" height="88" rx="3" fill="#dfe6ee"/><rect x="364" y="204" width="72" height="50" rx="2" fill="#2b3338"/><circle cx="374" cy="266" r="5" fill="#5ee6a0"/><circle cx="374" cy="266" r="9" fill="#5ee6a0" opacity=".3" class="pulse"/><circle cx="426" cy="266" r="5" fill="#f2b84b"/><rect x="36" y="258" width="44" height="30" rx="9" fill="#dfe6ee"/><rect x="45" y="268" width="26" height="9" rx="4.5" fill="#2b3338"/><rect x="104" y="260" width="34" height="27" rx="4" fill="#dfe6ee"/><rect x="111" y="269" width="20" height="9" rx="2" fill="#2b3338"/><rect x="150" y="260" width="34" height="27" rx="4" fill="#dfe6ee"/><rect x="157" y="269" width="20" height="9" rx="2" fill="#2b3338"/><rect x="200" y="262" width="46" height="15" rx="2" fill="#e9e4d6"/><rect x="204" y="266" width="38" height="4" fill="#333"/><rect x="256" y="262" width="46" height="15" rx="2" fill="#e9e4d6"/><rect x="260" y="266" width="38" height="4" fill="#333"/><rect x="-5" y="150" width="17" height="80" rx="2" fill="#e9e4d6"/><rect x="0" y="156" width="4" height="68" fill="#333"/><rect x="-9" y="240" width="13" height="16" rx="3" fill="#c9ced3"/><text x="30" y="70" font-family="Inter,sans-serif" font-weight="700" font-size="44" fill="#ffffff" opacity=".92">Pi 5</text></g>
-      <rect x="226" y="30" width="54" height="96" rx="10" fill="#111"/><rect x="230" y="34" width="46" height="88" rx="7" fill="#f3f7f9"/>
-      <rect x="235" y="48" width="36" height="16" rx="4" fill="#fff" stroke="#d5dee4"/><rect x="241" y="70" width="30" height="12" rx="4" fill="#2e6f8e"/><rect x="235" y="88" width="32" height="14" rx="4" fill="#fff" stroke="#d5dee4"/>
-      <path d="M210 70 Q218 58 226 66" stroke="#fff" stroke-width="2" fill="none" stroke-dasharray="2 5"/></svg>`,
-    blocs:`<svg ${V}><rect x="70" y="18" width="160" height="118" rx="12" fill="#f3f7f9"/><rect x="70" y="18" width="160" height="24" rx="12" fill="#2e6f8e"/><rect x="70" y="30" width="160" height="12" fill="#2e6f8e"/>
-      <text x="84" y="35" font-family="Inter,sans-serif" font-weight="700" font-size="11" fill="#fff">Briefing du matin</text>
-      <g font-family="Inter,sans-serif" font-size="10" fill="#1d2a30">
-        <circle cx="90" cy="60" r="7" fill="#6fb3d2"/><rect x="104" y="56" width="90" height="8" rx="4" fill="#cfd9e0"/>
-        <circle cx="90" cy="82" r="7" fill="#5ee6a0"/><path d="M86 82h8M90 78v8" stroke="#fff" stroke-width="2"/><rect x="104" y="78" width="70" height="8" rx="4" fill="#cfd9e0"/>
-        <circle cx="90" cy="104" r="7" fill="#ffc46b"/><rect x="104" y="100" width="100" height="8" rx="4" fill="#cfd9e0"/>
-        <circle cx="90" cy="124" r="7" fill="#e3120b"/><rect x="104" y="120" width="60" height="8" rx="4" fill="#cfd9e0"/></g>
-      <rect x="236" y="62" width="40" height="40" rx="10" fill="none" stroke="#9fe9ff" stroke-width="2" stroke-dasharray="4 4"/><path d="M256 72v20M246 82h20" stroke="#9fe9ff" stroke-width="2.5" stroke-linecap="round"/></svg>`,
-    cadenas:`<svg ${V}><g transform="rotate(-4 120 80)"><rect x="50" y="22" width="130" height="110" rx="8" fill="#1a2130" stroke="#2f3a4d"/>
-      <rect x="50" y="22" width="130" height="20" rx="8" fill="#232c3d"/><text x="60" y="36" font-family="ui-monospace,monospace" font-size="11" fill="#8e98ab">.gitignore</text>
-      <g font-family="ui-monospace,monospace" font-size="12"><text x="62" y="62" fill="#6fb3d2">config.py</text><text x="62" y="80" fill="#6fb3d2">memoire.db</text><text x="62" y="98" fill="#6fb3d2">*.log</text><text x="62" y="116" fill="#6fb3d2">venv/</text></g></g>
-      <g transform="translate(206 44)"><path d="M10 34V22a20 20 0 0 1 40 0v12" fill="none" stroke="#c9d3dc" stroke-width="8"/><rect x="0" y="32" width="60" height="50" rx="9" fill="#e3120b"/><rect x="0" y="32" width="60" height="8" rx="4" fill="#ff6a60"/><circle cx="30" cy="54" r="6" fill="#2a1452"/><rect x="27" y="56" width="6" height="14" rx="3" fill="#2a1452"/></g></svg>`,
-    ecran:`<svg ${V}><rect x="60" y="16" width="170" height="104" rx="9" fill="#111"/><rect x="66" y="22" width="158" height="92" rx="5" fill="#0b1a24"/>
-      <text x="76" y="40" font-family="ui-monospace,monospace" font-size="11" fill="#5ee6a0">● EndamAgent en ligne</text>
-      <polyline points="76,98 96,84 114,90 134,66 152,74 172,52 192,60 212,44" fill="none" stroke="#6fb3d2" stroke-width="2.5"/>
-      <polyline points="76,104 96,100 114,102 134,94 152,98 172,90 192,94 212,86" fill="none" stroke="#e3120b" stroke-width="2"/>
-      <rect x="130" y="120" width="30" height="10" fill="#222"/><rect x="110" y="130" width="70" height="6" rx="3" fill="#2a2a2a"/>
-      <rect x="236" y="96" width="50" height="32" rx="4" fill="#23503b"/><rect x="248" y="104" width="22" height="16" rx="2" fill="#dfe6ee"/></svg>`,
-    flipper:`<svg ${V}><g transform="translate(40 30) scale(.62)"><ellipse cx="140" cy="158" rx="150" ry="11" fill="#05070b" opacity=".4"/><rect x="0" y="6" width="280" height="140" rx="42" fill="#b9bdb8"/><rect x="0" y="0" width="280" height="140" rx="42" fill="#f4f4ef"/><rect x="10" y="4" width="260" height="6" rx="3" fill="#fff" opacity=".9"/><rect x="200" y="-5" width="46" height="9" rx="3" fill="#2b2b2b"/><g fill="#9aa09a"><circle cx="40" cy="-1" r="2.2"/><circle cx="49" cy="-1" r="2.2"/><circle cx="58" cy="-1" r="2.2"/><circle cx="67" cy="-1" r="2.2"/><circle cx="76" cy="-1" r="2.2"/><circle cx="85" cy="-1" r="2.2"/><circle cx="94" cy="-1" r="2.2"/><circle cx="103" cy="-1" r="2.2"/><circle cx="112" cy="-1" r="2.2"/><circle cx="121" cy="-1" r="2.2"/></g><rect x="20" y="20" width="156" height="100" rx="12" fill="#1c1c1c"/><rect x="30" y="30" width="136" height="80" rx="4" fill="#ff8a1e"/><g fill="#1c1c1c"><rect x="38" y="40" width="90" height="10"/><rect x="38" y="58" width="70" height="8"/><rect x="38" y="74" width="80" height="8"/><rect x="38" y="90" width="60" height="8"/></g><circle cx="224" cy="62" r="36" fill="#e6e6df" stroke="#c9cbc4" stroke-width="2"/><g fill="#8d918b"><path d="M224 32l6 8h-12z"/><path d="M224 92l6-8h-12z"/><path d="M194 62l8-6v12z"/><path d="M254 62l-8-6v12z"/></g><circle cx="224" cy="62" r="14" fill="#ff8200"/><circle cx="224" cy="62" r="14" fill="none" stroke="#c66500" stroke-width="2"/><circle cx="254" cy="114" r="9" fill="#e6e6df" stroke="#c9cbc4" stroke-width="2"/><path d="M248 114h8m-8 0l3-3m-3 3l3 3" stroke="#8d918b" stroke-width="1.8" fill="none"/><rect x="0" y="62" width="6" height="24" rx="2" fill="#ff8200"/></g><g fill="none" stroke="#2e6f8e" stroke-width="4" stroke-linecap="round"><path d="M232 52a26 26 0 0 1 0 40"/><path d="M248 40a46 46 0 0 1 0 64" opacity=".55"/></g></svg>`,
-    sensehat:`<svg ${V}><g transform="translate(18 10) scale(.44)"><ellipse cx="200" cy="298" rx="220" ry="13" fill="#05070b" opacity=".45"/><rect x="0" y="8" width="400" height="280" rx="14" fill="#0d2418"/><rect x="0" y="0" width="400" height="280" rx="14" fill="#1f4a36"/><rect x="8" y="0" width="384" height="4" rx="2" fill="#4d8a6c"/><g fill="#0d1d16" stroke="#d4b964" stroke-width="3"><circle cx="18" cy="18" r="7"/><circle cx="382" cy="18" r="7"/><circle cx="18" cy="262" r="7"/><circle cx="382" cy="262" r="7"/></g><rect x="70" y="8" width="256" height="20" rx="3" fill="#111"/><rect x="26" y="44" width="220" height="220" rx="6" fill="#0d0f12"/><rect x="31" y="49" width="28" height="28" rx="6" fill="#34c759" opacity=".25"/><rect x="34" y="52" width="22" height="22" rx="3" fill="#34c759"/><rect x="31" y="75" width="28" height="28" rx="6" fill="#ff3b30" opacity=".25"/><rect x="34" y="78" width="22" height="22" rx="3" fill="#ff3b30"/><rect x="31" y="101" width="28" height="28" rx="6" fill="#ffcc00" opacity=".25"/><rect x="34" y="104" width="22" height="22" rx="3" fill="#ffcc00"/><rect x="31" y="127" width="28" height="28" rx="6" fill="#ff3b30" opacity=".25"/><rect x="34" y="130" width="22" height="22" rx="3" fill="#ff3b30"/><rect x="34" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="31" y="179" width="28" height="28" rx="6" fill="#ffcc00" opacity=".25"/><rect x="34" y="182" width="22" height="22" rx="3" fill="#ffcc00"/><rect x="31" y="205" width="28" height="28" rx="6" fill="#ffcc00" opacity=".25"/><rect x="34" y="208" width="22" height="22" rx="3" fill="#ffcc00"/><rect x="31" y="231" width="28" height="28" rx="6" fill="#5ac8fa" opacity=".25"/><rect x="34" y="234" width="22" height="22" rx="3" fill="#5ac8fa"/><rect x="57" y="49" width="28" height="28" rx="6" fill="#ffcc00" opacity=".25"/><rect x="60" y="52" width="22" height="22" rx="3" fill="#ffcc00"/><rect x="60" y="78" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="60" y="104" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="60" y="130" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="57" y="153" width="28" height="28" rx="6" fill="#5ac8fa" opacity=".25"/><rect x="60" y="156" width="22" height="22" rx="3" fill="#5ac8fa"/><rect x="57" y="179" width="28" height="28" rx="6" fill="#0a84ff" opacity=".25"/><rect x="60" y="182" width="22" height="22" rx="3" fill="#0a84ff"/><rect x="57" y="205" width="28" height="28" rx="6" fill="#34c759" opacity=".25"/><rect x="60" y="208" width="22" height="22" rx="3" fill="#34c759"/><rect x="57" y="231" width="28" height="28" rx="6" fill="#34c759" opacity=".25"/><rect x="60" y="234" width="22" height="22" rx="3" fill="#34c759"/><rect x="83" y="49" width="28" height="28" rx="6" fill="#bf5af2" opacity=".25"/><rect x="86" y="52" width="22" height="22" rx="3" fill="#bf5af2"/><rect x="86" y="78" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="86" y="104" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="83" y="127" width="28" height="28" rx="6" fill="#0a84ff" opacity=".25"/><rect x="86" y="130" width="22" height="22" rx="3" fill="#0a84ff"/><rect x="83" y="153" width="28" height="28" rx="6" fill="#ffcc00" opacity=".25"/><rect x="86" y="156" width="22" height="22" rx="3" fill="#ffcc00"/><rect x="86" y="182" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="86" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="83" y="231" width="28" height="28" rx="6" fill="#5ac8fa" opacity=".25"/><rect x="86" y="234" width="22" height="22" rx="3" fill="#5ac8fa"/><rect x="112" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="109" y="75" width="28" height="28" rx="6" fill="#ffffff" opacity=".25"/><rect x="112" y="78" width="22" height="22" rx="3" fill="#ffffff"/><rect x="109" y="101" width="28" height="28" rx="6" fill="#0a84ff" opacity=".25"/><rect x="112" y="104" width="22" height="22" rx="3" fill="#0a84ff"/><rect x="112" y="130" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="112" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="109" y="179" width="28" height="28" rx="6" fill="#bf5af2" opacity=".25"/><rect x="112" y="182" width="22" height="22" rx="3" fill="#bf5af2"/><rect x="109" y="205" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="112" y="208" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="112" y="234" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="135" y="49" width="28" height="28" rx="6" fill="#ffcc00" opacity=".25"/><rect x="138" y="52" width="22" height="22" rx="3" fill="#ffcc00"/><rect x="135" y="75" width="28" height="28" rx="6" fill="#5ac8fa" opacity=".25"/><rect x="138" y="78" width="22" height="22" rx="3" fill="#5ac8fa"/><rect x="135" y="101" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="138" y="104" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="135" y="127" width="28" height="28" rx="6" fill="#ffffff" opacity=".25"/><rect x="138" y="130" width="22" height="22" rx="3" fill="#ffffff"/><rect x="135" y="153" width="28" height="28" rx="6" fill="#ffcc00" opacity=".25"/><rect x="138" y="156" width="22" height="22" rx="3" fill="#ffcc00"/><rect x="138" y="182" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="138" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="138" y="234" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="161" y="49" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="164" y="52" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="164" y="78" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="164" y="104" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="161" y="127" width="28" height="28" rx="6" fill="#ffcc00" opacity=".25"/><rect x="164" y="130" width="22" height="22" rx="3" fill="#ffcc00"/><rect x="164" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="161" y="179" width="28" height="28" rx="6" fill="#ffcc00" opacity=".25"/><rect x="164" y="182" width="22" height="22" rx="3" fill="#ffcc00"/><rect x="161" y="205" width="28" height="28" rx="6" fill="#bf5af2" opacity=".25"/><rect x="164" y="208" width="22" height="22" rx="3" fill="#bf5af2"/><rect x="164" y="234" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="190" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="190" y="78" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="187" y="101" width="28" height="28" rx="6" fill="#5ac8fa" opacity=".25"/><rect x="190" y="104" width="22" height="22" rx="3" fill="#5ac8fa"/><rect x="190" y="130" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="187" y="153" width="28" height="28" rx="6" fill="#ffffff" opacity=".25"/><rect x="190" y="156" width="22" height="22" rx="3" fill="#ffffff"/><rect x="187" y="179" width="28" height="28" rx="6" fill="#ffcc00" opacity=".25"/><rect x="190" y="182" width="22" height="22" rx="3" fill="#ffcc00"/><rect x="187" y="205" width="28" height="28" rx="6" fill="#0a84ff" opacity=".25"/><rect x="190" y="208" width="22" height="22" rx="3" fill="#0a84ff"/><rect x="190" y="234" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="213" y="49" width="28" height="28" rx="6" fill="#0a84ff" opacity=".25"/><rect x="216" y="52" width="22" height="22" rx="3" fill="#0a84ff"/><rect x="213" y="75" width="28" height="28" rx="6" fill="#ffffff" opacity=".25"/><rect x="216" y="78" width="22" height="22" rx="3" fill="#ffffff"/><rect x="213" y="101" width="28" height="28" rx="6" fill="#ffffff" opacity=".25"/><rect x="216" y="104" width="22" height="22" rx="3" fill="#ffffff"/><rect x="213" y="127" width="28" height="28" rx="6" fill="#bf5af2" opacity=".25"/><rect x="216" y="130" width="22" height="22" rx="3" fill="#bf5af2"/><rect x="216" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="182" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="213" y="231" width="28" height="28" rx="6" fill="#5ac8fa" opacity=".25"/><rect x="216" y="234" width="22" height="22" rx="3" fill="#5ac8fa"/><rect x="270" y="60" width="34" height="34" rx="3" fill="#0b0f0d"/><rect x="318" y="60" width="26" height="26" rx="3" fill="#0b0f0d"/><rect x="270" y="110" width="26" height="26" rx="3" fill="#0b0f0d"/><rect x="312" y="110" width="40" height="22" rx="3" fill="#0b0f0d"/><rect x="296" y="182" width="56" height="56" rx="6" fill="#20262c"/><circle cx="324" cy="210" r="17" fill="#3b444d"/><circle cx="324" cy="210" r="9" fill="#5b6670"/></g><g transform="translate(206 26)"><rect width="84" height="96" rx="8" fill="#fff" stroke="#d5dee4"/><rect width="84" height="16" rx="8" fill="#855CD6"/><rect y="8" width="84" height="8" fill="#855CD6"/><rect x="8" y="26" width="52" height="14" rx="4" fill="#FFBF00"/><rect x="8" y="42" width="64" height="14" rx="3" fill="#FFAB19"/><rect x="16" y="58" width="50" height="14" rx="3" fill="#0FBD8C"/><rect x="16" y="74" width="44" height="14" rx="3" fill="#4C97FF"/></g></svg>`,
-    sensepy:`<svg ${V}><g transform="translate(18 10) scale(.44)"><ellipse cx="200" cy="298" rx="220" ry="13" fill="#05070b" opacity=".45"/><rect x="0" y="8" width="400" height="280" rx="14" fill="#0d2418"/><rect x="0" y="0" width="400" height="280" rx="14" fill="#1f4a36"/><rect x="8" y="0" width="384" height="4" rx="2" fill="#4d8a6c"/><g fill="#0d1d16" stroke="#d4b964" stroke-width="3"><circle cx="18" cy="18" r="7"/><circle cx="382" cy="18" r="7"/><circle cx="18" cy="262" r="7"/><circle cx="382" cy="262" r="7"/></g><rect x="70" y="8" width="256" height="20" rx="3" fill="#111"/><rect x="26" y="44" width="220" height="220" rx="6" fill="#0d0f12"/><rect x="34" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="60" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="86" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="112" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="138" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="164" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="190" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="52" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="31" y="75" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="34" y="78" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="57" y="75" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="60" y="78" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="83" y="75" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="86" y="78" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="112" y="78" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="138" y="78" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="161" y="75" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="164" y="78" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="190" y="78" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="78" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="34" y="104" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="60" y="104" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="83" y="101" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="86" y="104" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="112" y="104" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="135" y="101" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="138" y="104" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="161" y="101" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="164" y="104" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="190" y="104" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="104" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="31" y="127" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="34" y="130" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="57" y="127" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="60" y="130" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="83" y="127" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="86" y="130" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="112" y="130" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="138" y="130" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="161" y="127" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="164" y="130" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="190" y="130" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="130" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="31" y="153" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="34" y="156" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="60" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="86" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="112" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="138" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="161" y="153" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="164" y="156" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="190" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="156" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="31" y="179" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="34" y="182" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="57" y="179" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="60" y="182" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="83" y="179" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="86" y="182" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="112" y="182" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="135" y="179" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="138" y="182" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="161" y="179" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="164" y="182" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="187" y="179" width="28" height="28" rx="6" fill="#ff9f0a" opacity=".25"/><rect x="190" y="182" width="22" height="22" rx="3" fill="#ff9f0a"/><rect x="216" y="182" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="34" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="60" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="86" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="112" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="138" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="164" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="190" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="208" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="31" y="231" width="28" height="28" rx="6" fill="#0a84ff" opacity=".25"/><rect x="34" y="234" width="22" height="22" rx="3" fill="#0a84ff"/><rect x="57" y="231" width="28" height="28" rx="6" fill="#0a84ff" opacity=".25"/><rect x="60" y="234" width="22" height="22" rx="3" fill="#0a84ff"/><rect x="83" y="231" width="28" height="28" rx="6" fill="#5ac8fa" opacity=".25"/><rect x="86" y="234" width="22" height="22" rx="3" fill="#5ac8fa"/><rect x="109" y="231" width="28" height="28" rx="6" fill="#34c759" opacity=".25"/><rect x="112" y="234" width="22" height="22" rx="3" fill="#34c759"/><rect x="135" y="231" width="28" height="28" rx="6" fill="#ffcc00" opacity=".25"/><rect x="138" y="234" width="22" height="22" rx="3" fill="#ffcc00"/><rect x="164" y="234" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="190" y="234" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="216" y="234" width="22" height="22" rx="3" fill="#2a2f36"/><rect x="270" y="60" width="34" height="34" rx="3" fill="#0b0f0d"/><rect x="318" y="60" width="26" height="26" rx="3" fill="#0b0f0d"/><rect x="270" y="110" width="26" height="26" rx="3" fill="#0b0f0d"/><rect x="312" y="110" width="40" height="22" rx="3" fill="#0b0f0d"/><rect x="296" y="182" width="56" height="56" rx="6" fill="#20262c"/><circle cx="324" cy="210" r="17" fill="#3b444d"/><circle cx="324" cy="210" r="9" fill="#5b6670"/><text x="270" y="160" font-family="Inter,sans-serif" font-weight="700" font-size="15" fill="#fff" opacity=".92">Sense HAT</text><text x="276" y="262" font-family="Inter,sans-serif" font-size="11" fill="#cfe6d9">joystick</text></g><g transform="translate(206 26)"><rect width="84" height="96" rx="8" fill="#1e2128"/><g fill="none" stroke-width="5" stroke-linecap="round"><path d="M12 26h40" stroke="#c678dd"/><path d="M12 40h56" stroke="#61afef"/><path d="M20 54h44" stroke="#98c379"/><path d="M20 68h30" stroke="#d19a66"/><path d="M12 82h48" stroke="#7f848e"/></g></g></svg>`,
-    intro:`<svg ${V}><g transform="translate(14 22) scale(.38)"><ellipse cx="225" cy="300" rx="245" ry="14" fill="#05070b" opacity=".45"/><rect x="0" y="7" width="430" height="283" rx="14" fill="#0d2418"/><rect x="0" y="0" width="430" height="283" rx="14" fill="#1f4a36"/><rect x="8" y="0" width="414" height="4" rx="2" fill="#4d8a6c"/><g fill="#0d1d16" stroke="#d4b964" stroke-width="3"><circle cx="18" cy="18" r="7"/><circle cx="311" cy="18" r="7"/><circle cx="18" cy="265" r="7"/><circle cx="311" cy="265" r="7"/></g><rect x="38" y="8" width="256" height="27" rx="3" fill="#111"/><g fill="#d4b964"><rect x="44" y="13" width="244" height="6"/><rect x="44" y="24" width="244" height="6"/></g><rect x="104" y="80" width="104" height="104" rx="7" fill="#0f2019"/><rect x="110" y="86" width="92" height="92" rx="5" fill="#dfe6ee"/><rect x="110" y="86" width="92" height="6" rx="3" fill="#fff" opacity=".7"/><rect x="226" y="92" width="72" height="54" rx="3" fill="#0b0f0d"/><rect x="232" y="168" width="54" height="54" rx="3" fill="#0b0f0d"/><rect x="40" y="96" width="34" height="34" rx="3" fill="#0b0f0d"/><rect x="302" y="46" width="22" height="12" rx="2" fill="#e9e4d6"/><rect x="350" y="42" width="102" height="64" rx="3" fill="#dfe6ee"/><rect x="368" y="52" width="72" height="14" rx="2" fill="#1a1a1a"/><rect x="368" y="80" width="72" height="14" rx="2" fill="#1a1a1a"/><rect x="350" y="114" width="102" height="64" rx="3" fill="#dfe6ee"/><rect x="368" y="124" width="72" height="14" rx="2" fill="#2b5fd9"/><rect x="368" y="152" width="72" height="14" rx="2" fill="#2b5fd9"/><rect x="344" y="188" width="108" height="88" rx="3" fill="#dfe6ee"/><rect x="364" y="204" width="72" height="50" rx="2" fill="#2b3338"/><circle cx="374" cy="266" r="5" fill="#5ee6a0"/><circle cx="374" cy="266" r="9" fill="#5ee6a0" opacity=".3" class="pulse"/><circle cx="426" cy="266" r="5" fill="#f2b84b"/><rect x="36" y="258" width="44" height="30" rx="9" fill="#dfe6ee"/><rect x="45" y="268" width="26" height="9" rx="4.5" fill="#2b3338"/><rect x="104" y="260" width="34" height="27" rx="4" fill="#dfe6ee"/><rect x="111" y="269" width="20" height="9" rx="2" fill="#2b3338"/><rect x="150" y="260" width="34" height="27" rx="4" fill="#dfe6ee"/><rect x="157" y="269" width="20" height="9" rx="2" fill="#2b3338"/><rect x="200" y="262" width="46" height="15" rx="2" fill="#e9e4d6"/><rect x="204" y="266" width="38" height="4" fill="#333"/><rect x="256" y="262" width="46" height="15" rx="2" fill="#e9e4d6"/><rect x="260" y="266" width="38" height="4" fill="#333"/><rect x="-5" y="150" width="17" height="80" rx="2" fill="#e9e4d6"/><rect x="0" y="156" width="4" height="68" fill="#333"/><rect x="-9" y="240" width="13" height="16" rx="3" fill="#c9ced3"/></g><g transform="translate(236 75)"><circle r="34" fill="#e3120b"/><text y="9" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="26" fill="#fff">?</text></g></svg>`
-  };
+  const IMG = "", RES = "Résistance de %s ohms", EN_LIGNE = "En ligne";
+  const VISUEL = {"cours-decouvrir-raspberry-pi.html": "decouvrir-fr.jpg", "cours-flipper-zero.html": "flipper-fr.jpg", "cours-sense-hat-scratch.html": "sense-fr.jpg", "cours-sense-hat-python.html": "meteo.jpg"};
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const grid = document.getElementById("grid");
-  const q = document.getElementById("q");
-  const chips = [...document.querySelectorAll(".chip[data-f]")];
-  let filtre = "tout";
-
-  const carteParcours = c => `<div class="card parcours" style="--a:var(--${esc(c.accent || "cyan")})">
-      <div class="thumb">${THUMBS[c.icone] || THUMBS.puce}</div>
-      <div class="top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[c.icone] || ICONES.puce}</svg></div>
-      <span class="status">${esc(c.statut)}</span></div>
-      <h3>${esc(c.titre)}</h3>
-      <div class="kind">${esc(c.type)} · ${esc(c.niveau)} · ${esc(c.duree)}</div>
-      <p>${esc(c.resume)}</p>
-      <div class="chips">${c.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
-      <ol class="etapes" aria-label="Les étapes du parcours">${c.etapes.map(e => `<li${e.hors ? ' class="hors"' : ""}><a href="${esc(e.lien)}"><span><b>${esc(e.titre)}</b><small>${[e.type, NIVEAUX[(INFO[e.lien] || {}).n], e.duree].filter(Boolean).map(esc).join(" · ")}</small></span></a></li>`).join("")}</ol>
-      <a class="go" href="${esc(c.lien)}">Commencer le parcours <span class="arrow">→</span></a>
-    </div>`;
-  const carte = c => {
-    if (c.etapes) return carteParcours(c);
-    const ok = c.statut === "En ligne" && c.lien;
-    const el = ok ? "a" : "div";
-    return `<${el} class="card"${ok ? ` href="${esc(c.lien)}"` : ""} style="--a:var(--${esc(c.accent || "cyan")})">
-      <div class="thumb">${THUMBS[c.icone] || THUMBS.puce}</div>
-      <div class="top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[c.icone] || ICONES.puce}</svg></div>
-      <span class="status${ok ? "" : " prep"}">${esc(c.statut)}</span></div>
-      <h3>${esc(c.titre)}</h3>
-      <div class="kind">${esc(c.type)} · ${esc(c.niveau)} · ${esc(c.duree)}</div>
-      <p>${esc(c.resume)}</p>
-      <div class="chips">${c.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
-      ${ok ? `<span class="go">Suivre le cours <span class="arrow">→</span></span>` : `<span class="soon">Bientôt dans le labo</span>`}
-    </${el}>`;
+  /* La durée en minutes devient une résistance : deux chiffres, un multiplicateur, la tolérance. */
+  const ANNEAUX = ["#1a1a1a", "#7a4a21", "#d0100a", "#ee7a10", "#f2cd13", "#2f8f3a", "#2156b8", "#7d3fa8", "#8b8f91", "#ffffff"];
+  const resistance = min => {
+    let v = min, m = 0;
+    while (v >= 100) { v = Math.round(v / 10); m++; }
+    const c = [Math.floor(v / 10), v % 10, m].map(x => ANNEAUX[x]).concat("#c09a3e");
+    return `<svg viewBox="0 0 96 26" role="img" aria-label="${RES.replace("%s", min)}"><path d="M0 13h96" stroke="#8b8f91" stroke-width="2.5"/><path d="M22 3h9q3 0 5 2h24q2-2 5-2h9q5 0 5 5v10q0 5-5 5h-9q-3 0-5-2H36q-2 2-5 2h-9q-5 0-5-5V8q0-5 5-5z" fill="#dcc59a"/>${c.map((x, i) => `<path d="M${[24, 38, 48, 68][i]} ${i % 3 ? 5 : 3}v${i % 3 ? 16 : 20}" stroke="${x}" stroke-width="5"/>`).join("")}</svg>`;
   };
+  const image = lien => { const v = VISUEL[lien]; return v ? `${IMG}img/${v}` : ""; };
+  const tuile = (e, resume) => {
+    const i = INFO[e.lien] || {};
+    return `<a class="tuile${e.hors ? " hors" : ""}" href="${esc(e.lien)}"><img src="${image(e.lien)}" width="1500" height="1000" alt="" loading="lazy"><div><b>${esc(e.titre)}</b>${resume ? `<small>${esc(resume)}</small>` : ""}<span class="meta">${i.d ? resistance(i.d) : ""}${[NIVEAUX[i.n], e.duree.replace(/^About/, "about")].filter(Boolean).map(esc).join(", ")}</span></div></a>`;
+  };
+  const carte = c => c.etapes
+    ? `<section class="groupe"><h3>${esc(c.titre)}</h3><p>${esc(c.resume)}</p><div class="${c.etapes.length > 2 ? "suite" : "paire"}">${c.etapes.map(e => tuile(e)).join("")}</div></section>`
+    : `<section class="groupe seul">${c.statut === EN_LIGNE && c.lien ? tuile(c, c.resume) : `<h3>${esc(c.titre)}</h3><p>${esc(c.resume)} (${esc(c.statut)})</p>`}</section>`;
 
+  const q = document.getElementById("q"), grid = document.getElementById("grid"), fType = document.getElementById("f-type");
   const fNiv = document.getElementById("f-niv"), fMat = document.getElementById("f-mat"), fDur = document.getElementById("f-dur"), raz = document.getElementById("f-raz");
   const parts = c => c.etapes || [c];
   /* Un parcours s'affiche dès qu'une de ses étapes correspond ; les autres étapes sont estompées. */
   const garde = (c, e, mot) => {
     const i = INFO[e.lien] || {n:0, m:[], d:0};
     const [min, max] = fDur.value ? fDur.value.split("-").map(Number) : [0, Infinity];
-    return (filtre === "tout" || e.type === filtre) && (!fNiv.value || i.n === Number(fNiv.value)) &&
+    return (fType.value === "tout" || e.type === fType.value) && (!fNiv.value || i.n === Number(fNiv.value)) &&
       (!fMat.value || i.m.includes(fMat.value)) && i.d >= min && i.d <= max &&
       (!mot || [c.titre, c.resume, ...c.tags, e.titre].join(" ").toLowerCase().includes(mot));
   };
@@ -483,30 +132,19 @@ details.reflexes{padding:0}details.reflexes summary{padding:16px 20px;cursor:poi
       return k ? {...c, etapes: c.etapes && c.etapes.map((e, i) => ({...e, hors: !ok[i]}))} : null;
     }).filter(Boolean);
     grid.innerHTML = liste.length ? liste.map(carte).join("") :
-      `<div class="empty">Rien ne correspond. Essaie un autre mot, ou efface les filtres.</div>`;
-    document.getElementById("compte").textContent = `${n} ${n > 1 ? "contenus" : "contenu"} sur ${total}`;
+      `<p class="groupe">Rien ne correspond. Essaie un autre mot, ou efface les filtres.</p>`;
+    document.getElementById("compte").textContent = `${n} cours sur ${total}`;
     raz.hidden = n === total;
   };
 
-  chips.forEach(b => b.addEventListener("click", () => {
-    filtre = b.dataset.f;
-    chips.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-    rendre();
-  }));
   q.addEventListener("input", rendre);
-  [fNiv, fMat, fDur].forEach(x => x.addEventListener("change", rendre));
+  [fType, fNiv, fMat, fDur].forEach(x => x.addEventListener("change", rendre));
   raz.addEventListener("click", () => {
     fNiv.value = fMat.value = fDur.value = q.value = "";
-    filtre = "tout";
-    chips.forEach(x => x.setAttribute("aria-pressed", String(x.dataset.f === "tout")));
+    fType.value = "tout";
     rendre();
     q.focus();
   });
-
-  const nb = c => c.etapes ? c.etapes.length : 1;
-  const enLigne = COURS.filter(c => c.statut === "En ligne").reduce((n, c) => n + nb(c), 0);
-  document.getElementById("stats").innerHTML =
-    `<span><b>${enLigne}</b>en ligne</span>${COURS.reduce((n, c) => n + nb(c), 0) - enLigne ? `<span><b>${COURS.reduce((n, c) => n + nb(c), 0) - enLigne}</b>en préparation</span>` : ""}<span><b>100 %</b>gratuit</span>`;
   rendre();
 }
 </script>
