@@ -3,151 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1763a6">
-<title>Les cours Endam Digital</title>
+<meta name="theme-color" content="#17343b">
+<title>Cours d'électronique | Endam Digital</title>
 <link rel="alternate" type="application/rss+xml" title="Les cours Endam Digital" href="feed.xml">
 <meta name="description" content="Apprends l'électronique et l'informatique en manipulant : des cours gratuits pas à pas sur le Raspberry Pi, le Sense HAT et le Flipper Zero, avec schémas et code complet.">
 <meta property="og:description" content="Apprends l'électronique et l'informatique en manipulant : des cours gratuits pas à pas sur le Raspberry Pi, le Sense HAT et le Flipper Zero, avec schémas et code complet.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono&display=swap">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:image" content="https://labo.endam-digital.com/og-image.png"><link rel="canonical" href="https://labo.endam-digital.com/">
 </head>
 <body class="home">
 <header class="site"><div class="wrap">
-  <a class="brand" href="#top"><img class="logo" src="logo.webp" alt="" width="44" height="32">Endam Digital, les cours</a>
-  <nav><ul><li><a href="#catalogue">Les cours</a></li><li><a href="https://endam-digital.com/">Le labo</a></li><li><a href="https://ko-fi.com/endam_digital">Soutenir</a></li><li><a href="en/index.html" hreflang="en" lang="en">English</a></li></ul></nav>
+  <a class="brand" href="index.html"><img src="logo.webp" alt="" width="44" height="32"><span>Endam Digital<small>Cours d'électronique</small></span></a>
+  <nav aria-label="Les cours"><ul><li><a href="cours-decouvrir-raspberry-pi.html">Raspberry Pi</a></li><li><a href="cours-sense-hat-scratch.html">Sense HAT avec Scratch</a></li><li><a href="cours-sense-hat-python.html">Sense HAT en Python</a></li><li><a href="cours-flipper-zero.html">Flipper Zero</a></li></ul></nav>
+  <a class="langue" href="en/index.html" hreflang="en" lang="en">English</a>
 </div></header>
 
-<div class="hero etabli" id="top"><picture><source media="(max-width:1000px)" srcset="img/etabli2-m-fr.jpg" width="1000" height="860"><img src="img/etabli2-fr.jpg" width="2400" height="1000" alt="Un établi bleu avec un Raspberry Pi 5, un écran météo, un Sense HAT allumé et un Flipper Zero"></picture>
-<div class="wrap">
-  <h1>Apprends l'électronique et l'informatique en manipulant</h1>
-  <p class="lead">Des tutos pas à pas pour découvrir le Raspberry Pi, le programmer avec un Sense HAT et comprendre ce que fait vraiment le Flipper Zero. Chaque cours donne ses schémas, son code et ses commandes.</p>
-  <p class="info">Tout est gratuit et sans inscription.</p>
-  <a class="btn" href="#catalogue">Voir les cours</a>
+<main>
+<div class="ouverture"><div class="wrap">
+  <h1>Cours gratuits de Raspberry Pi et d'électronique</h1>
+  <p class="lead">Quatre cours pas à pas pour apprendre en fabriquant. Choisis le tien : le matériel, les schémas et le code sont dans la page.</p>
+  <ul class="tuiles">
+    <li><a href="cours-decouvrir-raspberry-pi.html"><img src="img/decouvrir-fr.jpg" width="1500" height="1000" alt=""><b>Découvrir le Raspberry Pi</b><span>Débutant, 1 h</span></a></li>
+    <li><a href="cours-sense-hat-scratch.html"><img src="img/sense-fr.jpg" width="1500" height="1000" alt=""><b>Sense HAT avec Scratch</b><span>Débutant, 1 h</span></a></li>
+    <li><a href="cours-sense-hat-python.html"><img src="img/python-fr.jpg" width="1500" height="1000" alt=""><b>Sense HAT en Python</b><span>Intermédiaire, 2 h</span></a></li>
+    <li><a href="cours-flipper-zero.html"><img src="img/flipper-fr.jpg" width="1500" height="1000" alt=""><b>Flipper Zero, mythes et réalité</b><span>Débutant, 1 h</span></a></li>
+  </ul>
 </div></div>
 
-<main class="wrap">
-<section id="pour-qui">
-  <h2>Par où commencer ?</h2>
-  <div class="start"><div><h3>Tu débutes</h3><p>Tu n'as jamais touché un Raspberry Pi. Tu découvres la carte, le matériel utile et la première installation en 1 h environ.</p><a href="cours-decouvrir-raspberry-pi.html">Découvrir le Raspberry Pi</a></div><div><h3>Tu veux programmer</h3><p>Tu as un Pi et un Sense HAT. Tu fais tes premiers projets avec des blocs Scratch, seul ou en famille, en 1 h environ.</p><a href="cours-sense-hat-scratch.html">Commencer avec Scratch</a></div><div><h3>Tu as un Flipper Zero</h3><p>Ou tu en as vu un en vidéo. Tu fais le tri entre les légendes et ce qu'il sait faire, sur ton propre matériel.</p><a href="cours-flipper-zero.html">Mythes et réalité</a></div></div></div>
+<section class="wrap choix">
+  <h2>Quel cours choisir ?</h2>
+  <p class="aide">Si tu n'as jamais touché un Raspberry Pi, commence par le premier. Les deux cours Sense HAT se suivent. Le Flipper Zero est à part.</p>
+  <table>
+    <thead><tr><th scope="col">Cours</th><th scope="col">Ce que tu fais</th><th scope="col">Ce qu'il te faut</th><th scope="col">Niveau</th><th scope="col">Durée</th></tr></thead>
+    <tbody>
+    <tr><th scope="row"><a href="cours-decouvrir-raspberry-pi.html">Découvrir le Raspberry Pi</a></th><td data-l="Ce que tu fais">Tu choisis ton modèle, tu l'installes et tu allumes ta première LED.</td><td data-l="Ce qu'il te faut">Un Raspberry Pi 5</td><td data-l="Niveau">Débutant</td><td data-l="Durée">1 h</td></tr>
+    <tr><th scope="row"><a href="cours-sense-hat-scratch.html">Sense HAT avec Scratch</a></th><td data-l="Ce que tu fais">Tu fais réagir des capteurs et 64 LED en assemblant des blocs, sans écrire de code.</td><td data-l="Ce qu'il te faut">Un Raspberry Pi 5 ou 4, un Sense HAT</td><td data-l="Niveau">Débutant</td><td data-l="Durée">1 h</td></tr>
+    <tr><th scope="row"><a href="cours-sense-hat-python.html">Sense HAT en Python</a></th><td data-l="Ce que tu fais">Tu passes au vrai code avec quatre projets, puis une station météo qui tient son journal.</td><td data-l="Ce qu'il te faut">Un Raspberry Pi 5 ou 4, un Sense HAT</td><td data-l="Niveau">Intermédiaire</td><td data-l="Durée">2 h</td></tr>
+    <tr><th scope="row"><a href="cours-flipper-zero.html">Flipper Zero, mythes et réalité</a></th><td data-l="Ce que tu fais">Tu apprends ce qu'il sait vraiment faire, sur ton propre matériel et dans le cadre de la loi.</td><td data-l="Ce qu'il te faut">Un Flipper Zero, une carte microSD</td><td data-l="Niveau">Débutant</td><td data-l="Durée">1 h</td></tr>
+    </tbody>
+  </table>
 </section>
 
-<section id="catalogue">
-  <h2>Les cours</h2>
-  <p class="intro">Chaque cours est un exemple à adapter à ton matériel et à tes envies, pas la seule façon de faire.</p>
-  <div class="outils">
-    <label class="cherche" for="q">Chercher<input id="q" type="search" placeholder="Raspberry, capteur…"></label>
-    <label for="f-type" hidden>Type<select id="f-type"><option value="tout">Tous</option><option value="Cours">Cours</option><option value="Procédure">Procédures</option></select></label>
-    <label for="f-niv">Niveau<select id="f-niv"><option value="">Tous</option><option value="1">Débutant</option><option value="2">Intermédiaire</option></select></label><label for="f-mat">Matériel<select id="f-mat"><option value="">Tous</option><option value="pi">Raspberry Pi</option><option value="sense">Sense HAT</option><option value="flipper">Flipper Zero</option></select></label><label for="f-dur">Durée<select id="f-dur"><option value="">Toutes</option><option value="0-60">1 h ou moins</option><option value="61-180">Plus d'1 h</option></select></label>
-    <button type="button" id="f-raz" hidden>Effacer les filtres</button>
-  </div>
-  <p class="compte" id="compte" role="status"></p>
-  <div class="liste" id="grid"></div>
-  <p class="legende">La résistance devant chaque cours donne sa durée en minutes, dans le code des couleurs. Marron, rouge, marron : 12 × 10, donc 120 minutes, soit 2 h. L'anneau doré, c'est la tolérance.</p>
-</section>
+<div class="etabli"><img src="img/etabli-fr.jpg" width="2400" height="900" loading="lazy" alt="Sur un fond bleu pétrole : un Sense HAT allumé, un Raspberry Pi 5, un Flipper Zero et un écran météo"></div>
 
-<section id="avant" class="avant">
-  <div><img src="img/carte-sd.jpg" width="1080" height="720" loading="lazy" alt="Le dos d'un Raspberry Pi avec sa carte microSD, sur un tapis de découpe bleu"></div>
-  <div><h2>Avant de brancher</h2><ul><li><b>Câble toujours le Pi éteint.</b> L'alimentation est débranchée avant de toucher à quoi que ce soit.</li><li><b>Les broches GPIO fonctionnent en 3,3 V.</b> Ne relie jamais une broche 5 V à une broche GPIO : c'est la façon la plus sûre de détruire la puce.</li><li><b>Vérifie deux fois ton câblage.</b> Compare-le au schéma avant d'allumer. <a href="cours-decouvrir-raspberry-pi.html">Le premier cours</a> donne toutes les règles.</li><li><b>Radio et NFC : ton matériel, ou une autorisation écrite.</b> Les fréquences permises et la loi changent selon le pays. <a href="cours-flipper-zero.html">Le cours Flipper Zero</a> détaille le cadre en France.</li></ul>
-  </div>
-</section>
-
-<section class="fin">
-  <div><h2>Suivre le labo</h2><p>Abonne-toi au flux RSS pour voir passer les nouveaux cours, sans compte ni adresse e-mail. Colle le lien dans ton lecteur.</p><a href="feed.xml">Flux RSS</a></div>
-  <div><h2>Soutenir le labo</h2><p>Les cours sont gratuits. Si un tuto t'a aidé, un petit don sur Ko-fi aide à acheter du matériel à tester et à préparer de nouveaux tutos.</p><a href="https://ko-fi.com/endam_digital">Faire un don sur Ko-fi</a></div>
-  <p class="avis" style="grid-column:1/-1;margin:0"><strong>À titre informatif.</strong> Les cours présentent des exemples de configuration utilisés dans le labo. Adapte-les à ton matériel et à tes besoins, vérifie la documentation officielle des outils cités, et garde à l'esprit que tu restes responsable de ce que tu installes et de la sécurité de tes clés.</p>
+<section class="wrap apropos">
+  <h2>À propos de ces cours</h2>
+  <div><p>Ces cours font partie d'<a href="https://endam-digital.com/">Endam Digital</a>, un labo de projets web. Ils sont gratuits et sans inscription.</p><p>Ils montrent des exemples de configuration utilisés dans le labo. Adapte-les à ton matériel et vérifie la documentation officielle : tu restes responsable de ce que tu installes.</p><p>Pour être prévenu des nouveaux cours, abonne-toi au <a href="feed.xml">flux RSS</a>. Pour aider à acheter du matériel à tester, tu peux <a href="https://ko-fi.com/endam_digital">faire un don sur Ko-fi</a>.</p></div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap"><p class="credit">Photos : <a href="https://github.com/raspberrypi/documentation">Raspberry Pi Ltd</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>. Détourage, montage et textes à l'écran : Endam Digital, messages d'exemple. Photo : <a href="https://github.com/raspberrypilearning/build-your-own-weather-station">Raspberry Pi Foundation</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>, recadrée.</p>
+  <div class="wrap"><p class="credit">Photos : <a href="https://github.com/raspberrypi/documentation">Raspberry Pi Ltd</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>. Détourage, montage et textes à l'écran : Endam Digital, messages d'exemple.</p>
     <span>© 2026 Endam Digital · Les cours, un projet du labo · Contenus à titre informatif</span>
     <span><a href="https://endam-digital.com/">Le labo</a> · <a href="https://endam-digital.com/#projets">Les projets</a> · <a href="https://endam-digital.com/soutenir/">Soutenir</a> · <a href="https://endam-digital.com/mentions-legales/">Mentions légales</a></span>
   </div>
 </footer>
-
-<script>
-{
-  /* AJOUTER UN COURS : copie un bloc { … } dans COURS et remplis les champs.
-     type : "Cours" ou "Procédure". statut : "En ligne" (avec lien) ou "En préparation". */
-  const COURS = [
-    {titre:"Découvrir le Raspberry Pi : c'est quoi, et qu'est-ce qu'on en fait ?", type:"Cours", niveau:"Débutant", duree:"1 h environ", statut:"En ligne", accent:"cyan", icone:"intro", lien:"cours-decouvrir-raspberry-pi.html",
-     resume:"Le point de départ : ce qu'est un Raspberry Pi, son histoire, les modèles, ce qu'il permet de faire, le matériel et la première installation.",
-     tags:["Raspberry Pi","Raspberry Pi OS","Imager"]},
-    {titre:"Parcours Sense HAT : capteurs et LED en Scratch puis en Python", type:"Parcours", niveau:"Débutant à intermédiaire", duree:"2 étapes", statut:"En ligne", accent:"blue", icone:"sensehat", lien:"cours-sense-hat-scratch.html",
-     resume:"Le Sense HAT de A à Z : tu commences en blocs avec Scratch 3, puis tu passes au vrai code en Python jusqu'à une station météo qui tient son journal.",
-     tags:["Raspberry Pi","Sense HAT","Scratch","Python"],
-     etapes:[{titre:"Sense HAT : premiers pas avec Scratch 3", type:"Cours", duree:"1 h environ", lien:"cours-sense-hat-scratch.html"},{titre:"Sense HAT en Python : 4 projets et une station météo", type:"Cours", duree:"2 h environ", lien:"cours-sense-hat-python.html"}]},
-    {titre:"Flipper Zero : mythes et réalité", type:"Cours", niveau:"Débutant", duree:"1 h environ", statut:"En ligne", accent:"violet", icone:"flipper", lien:"cours-flipper-zero.html",
-     resume:"Ce que le Flipper Zero ne peut pas faire (voitures, cartes bancaires, Wi-Fi) et ce qu'il fait vraiment, sur ton propre matériel. À titre éducatif.",
-     tags:["Flipper Zero","Radio","NFC"]}
-  ];
-  /* NIVEAU, MATÉRIEL, DURÉE en minutes, par lien : à compléter pour chaque nouveau cours. */
-  const INFO = {
-    "cours-decouvrir-raspberry-pi.html":{n:1, m:["pi"], d:60},
-    "cours-flipper-zero.html":{n:1, m:["flipper"], d:60},
-    "cours-sense-hat-scratch.html":{n:1, m:["pi", "sense"], d:60},
-    "cours-sense-hat-python.html":{n:2, m:["pi", "sense"], d:120}
-  };
-  const NIVEAUX = ["", "Débutant", "Intermédiaire"];
-  const IMG = "", RES = "Résistance de %s ohms", EN_LIGNE = "En ligne";
-  const VISUEL = {"cours-decouvrir-raspberry-pi.html": "decouvrir-fr.jpg", "cours-flipper-zero.html": "flipper-fr.jpg", "cours-sense-hat-scratch.html": "sense-fr.jpg", "cours-sense-hat-python.html": "meteo.jpg"};
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  /* La durée en minutes devient une résistance : deux chiffres, un multiplicateur, la tolérance. */
-  const ANNEAUX = ["#1a1a1a", "#7a4a21", "#d0100a", "#ee7a10", "#f2cd13", "#2f8f3a", "#2156b8", "#7d3fa8", "#8b8f91", "#ffffff"];
-  const resistance = min => {
-    let v = min, m = 0;
-    while (v >= 100) { v = Math.round(v / 10); m++; }
-    const c = [Math.floor(v / 10), v % 10, m].map(x => ANNEAUX[x]).concat("#c09a3e");
-    return `<svg viewBox="0 0 96 26" role="img" aria-label="${RES.replace("%s", min)}"><path d="M0 13h96" stroke="#8b8f91" stroke-width="2.5"/><path d="M22 3h9q3 0 5 2h24q2-2 5-2h9q5 0 5 5v10q0 5-5 5h-9q-3 0-5-2H36q-2 2-5 2h-9q-5 0-5-5V8q0-5 5-5z" fill="#dcc59a"/>${c.map((x, i) => `<path d="M${[24, 38, 48, 68][i]} ${i % 3 ? 5 : 3}v${i % 3 ? 16 : 20}" stroke="${x}" stroke-width="5"/>`).join("")}</svg>`;
-  };
-  const image = lien => { const v = VISUEL[lien]; return v ? `${IMG}img/${v}` : ""; };
-  const tuile = (e, resume) => {
-    const i = INFO[e.lien] || {};
-    return `<a class="tuile${e.hors ? " hors" : ""}" href="${esc(e.lien)}"><img src="${image(e.lien)}" width="1500" height="1000" alt="" loading="lazy"><div><b>${esc(e.titre)}</b>${resume ? `<small>${esc(resume)}</small>` : ""}<span class="meta">${i.d ? resistance(i.d) : ""}${[NIVEAUX[i.n], e.duree.replace(/^About/, "about")].filter(Boolean).map(esc).join(", ")}</span></div></a>`;
-  };
-  const carte = c => c.etapes
-    ? `<section class="groupe"><h3>${esc(c.titre)}</h3><p>${esc(c.resume)}</p><div class="${c.etapes.length > 2 ? "suite" : "paire"}">${c.etapes.map(e => tuile(e)).join("")}</div></section>`
-    : `<section class="groupe seul">${c.statut === EN_LIGNE && c.lien ? tuile(c, c.resume) : `<h3>${esc(c.titre)}</h3><p>${esc(c.resume)} (${esc(c.statut)})</p>`}</section>`;
-
-  const q = document.getElementById("q"), grid = document.getElementById("grid"), fType = document.getElementById("f-type");
-  const fNiv = document.getElementById("f-niv"), fMat = document.getElementById("f-mat"), fDur = document.getElementById("f-dur"), raz = document.getElementById("f-raz");
-  const parts = c => c.etapes || [c];
-  /* Un parcours s'affiche dès qu'une de ses étapes correspond ; les autres étapes sont estompées. */
-  const garde = (c, e, mot) => {
-    const i = INFO[e.lien] || {n:0, m:[], d:0};
-    const [min, max] = fDur.value ? fDur.value.split("-").map(Number) : [0, Infinity];
-    return (fType.value === "tout" || e.type === fType.value) && (!fNiv.value || i.n === Number(fNiv.value)) &&
-      (!fMat.value || i.m.includes(fMat.value)) && i.d >= min && i.d <= max &&
-      (!mot || [c.titre, c.resume, ...c.tags, e.titre].join(" ").toLowerCase().includes(mot));
-  };
-  const total = COURS.reduce((n, c) => n + parts(c).length, 0);
-  const rendre = () => {
-    const mot = q.value.trim().toLowerCase();
-    let n = 0;
-    const liste = COURS.map(c => {
-      const ok = parts(c).map(e => garde(c, e, mot)), k = ok.filter(Boolean).length;
-      n += k;
-      return k ? {...c, etapes: c.etapes && c.etapes.map((e, i) => ({...e, hors: !ok[i]}))} : null;
-    }).filter(Boolean);
-    grid.innerHTML = liste.length ? liste.map(carte).join("") :
-      `<p class="groupe">Rien ne correspond. Essaie un autre mot, ou efface les filtres.</p>`;
-    document.getElementById("compte").textContent = `${n} cours sur ${total}`;
-    raz.hidden = n === total;
-  };
-
-  q.addEventListener("input", rendre);
-  [fType, fNiv, fMat, fDur].forEach(x => x.addEventListener("change", rendre));
-  raz.addEventListener("click", () => {
-    fNiv.value = fMat.value = fDur.value = q.value = "";
-    fType.value = "tout";
-    rendre();
-    q.focus();
-  });
-  rendre();
-}
-</script>
 <script data-goatcounter="https://labo-endam.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1763a6">
+<meta name="theme-color" content="#17343b">
 <title>Sense HAT en Python</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta property="og:image" content="https://labo.endam-digital.com/og-image.png"><link rel="canonical" href="https://labo.endam-digital.com/cours-sense-hat-python.html">
@@ -14,14 +14,15 @@
 <body>
 <div id="prog"></div>
 <header class="site"><div class="wrap">
-  <a class="brand" href="index.html"><img class="logo" src="logo.webp" alt="" width="44" height="32">Endam Digital, les cours</a>
-  <nav><ul><li><a href="#preparer-python-sur-le-pi-5">Préparer Python</a></li><li><a href="#etape-6-la-station-meteo-avec-journal-csv">Station météo</a></li><li><a href="index.html">Tous les cours</a></li><li><a href="https://endam-digital.com/">Le labo</a></li><li><a href="https://ko-fi.com/endam_digital">Soutenir</a></li><li><a href="en/course-sense-hat-python.html" hreflang="en" lang="en">English</a></li></ul></nav>
+  <a class="brand" href="index.html"><img src="logo.webp" alt="" width="44" height="32"><span>Endam Digital<small>Cours d'électronique</small></span></a>
+  <nav aria-label="Les cours"><ul><li><a href="cours-decouvrir-raspberry-pi.html">Raspberry Pi</a></li><li><a href="cours-sense-hat-scratch.html">Sense HAT avec Scratch</a></li><li><a href="cours-sense-hat-python.html" aria-current="page">Sense HAT en Python</a></li><li><a href="cours-flipper-zero.html">Flipper Zero</a></li></ul></nav>
+  <a class="langue" href="en/course-sense-hat-python.html" hreflang="en" lang="en">English</a>
 </div></header>
 
-<div class="hero cours encre plein"><div class="wrap"><p class="kind">Cours, intermédiaire</p>
+<div class="titre"><div class="wrap"><div><p class="kind">Cours, intermédiaire</p>
 <h1>Sense HAT en Python : 4 projets et une station météo</h1>
 <p class="lead">Passe des blocs au vrai code : une bille qui roule, un dé qu'on secoue, un thermomètre qui corrige la chaleur du Pi, une disco au joystick, puis une station météo qui tient son journal dans un fichier CSV.</p>
-<p class="info">7 étapes, 2 h environ, Raspberry Pi 5 ou 4, Sense HAT, Python, Suite du cours Scratch</p></div><img src="img/meteo.jpg" width="1500" height="1000" alt=""></div>
+<p class="info">7 étapes, 2 h environ, Raspberry Pi 5 ou 4, Sense HAT, Python, Suite du cours Scratch</p></div></div><img src="img/python-fr.jpg" width="1500" height="1000" alt=""></div>
 
 <div class="wrap layout">
   <aside class="toc" aria-label="Sommaire">
@@ -256,7 +257,7 @@ finally:
 <p><strong>À ta façon.</strong> Garde seulement des couleurs vives en tirant dans une liste, par exemple <code>choice([(255, 0, 80), (0, 200, 255), (255, 220, 0)])</code> avec <code>from random import choice</code>. Ou fais clignoter toute la matrice d'une couleur au rythme d'une musique que tu comptes à la main.</p>
 </blockquote>
 <h2 id="etape-6-la-station-meteo-avec-journal-csv" class=step>Étape 6 : La station météo avec journal CSV</h2>
-<figure class="photo"><img src="img/capteurs.jpg" width="800" height="598" loading="lazy" alt=""><figcaption>Pour aller plus loin un jour : une station complète, avec anémomètre, girouette et pluviomètre reliés au Pi.</figcaption></figure>
+<figure class="photo"><img src="img/meteo.jpg" width="1200" height="800" loading="lazy" alt=""><figcaption>Pour aller plus loin un jour : une station complète fixée au mur, avec son boîtier et ses capteurs de vent.</figcaption></figure>
 <p>Le grand final : une station qui mesure température, humidité et pression toutes les minutes, les affiche sur la matrice, et les ajoute à un fichier <code>meteo.csv</code> dans ton dossier personnel. Le joystick, à gauche ou à droite, choisit la mesure affichée.</p>
 <div class="code"><div class="bar"><span>python</span><button type="button" class="copy">Copier</button></div><pre><code class="language-python">from sense_hat import SenseHat
 from datetime import datetime
